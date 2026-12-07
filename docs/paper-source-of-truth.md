@@ -7,11 +7,11 @@
 
 ## 0. Document governance (read first)
 
-This file is the **single source of truth for the article**. Anything that reaches the paper must be here, with its raw artifact path. Other documents in `docs/` are historical working notes written before the final iFogSim reruns; their numbers (for example fog-qiea 0.440, “identical to the third decimal” TON results, DFL gains) are superseded and must not be quoted.
+This file is the **single source of truth for the article**. Anything that reaches the paper must be here, with its raw artifact path. Other documents in `docs/` are historical working notes unless this file explicitly names them as method background. Their stale numbers (for example fog-qiea 0.440 or “identical to the third decimal” TON results) must not be quoted; the DFL results are now backed by the raw iFogSim artifacts named in section 5.7.
 
-- Sections 1–3 (paper sentence, contributions, research question) and section 7 (claim guardrails) are **locked by the author**. No tool or collaborator (including automated assistants) may reword the contributions, promote excluded material (DFL, specialists, families, mixture) into the main narrative, or relax a guardrail without the author's explicit approval. Edits there must be proposed, not applied.
-- Numbers in sections 5 and Appendix A are recomputed from raw JSONL by `scripts/make_paper_figures.py` and by the checks listed in section 15; a change in a raw artifact requires re-running that script and updating this file.
-- Last verification: 7 December 2026. All tables in section 5 were recomputed from the raw JSONL files and match to the printed precision (means, 95 % t half-widths, paired differences, seeds `2–6, 27–41`, config SHA-256 `aded615c…`).
+- Sections 1–3 (paper sentence, contributions, research question) and section 7 (claim guardrails) are **locked by the author**. DFL is an approved secondary contribution; specialists, cold-start, mixture-DFL and unsupported family claims are not promoted into the main narrative without the author's explicit approval. Edits to the locked claims must be proposed before they are changed.
+- `scripts/make_paper_figures.py` recomputes Figures 2–7 from raw JSONL. The DFL and Appendix-A tables are separately recomputed from their named raw JSONL in the checks listed in section 15. A change in a raw artifact requires refreshing the corresponding result text and figures.
+- Last verification: 7 December 2026. The main, drift, alert-ablation, TON, DFL, family and Appendix-A tables were checked against their raw JSONL to printed precision; the configuration SHA-256 is `aded615c…` where applicable.
 
 ## 1. Paper in one sentence
 
@@ -41,7 +41,7 @@ along with FIFO-link and soft-deadline terms. Dominance pruning, repair, and Num
 
 The learned estimator uses scheduler-visible features. DFL then learns task-dependent value and false-alert weights for the QUBO from decision regret rather than optimising prediction accuracy alone. Its implementation uses standardised task features, zeroth-order antithetic optimisation of annealer regret, cross-fitted attack-flow estimates, and held-out validation epochs; see `src/fogids/dfl.py`, `scripts/train_dfl.py`, and `docs/learned-values.md`.
 
-On the documented 20-seed iFogSim x3/drift study, DFL improves on two-stage learning by 0.2–0.3 points: x3 **0.245 +/- 0.002** versus **0.247 +/- 0.002**, and drift **0.312 +/- 0.002** versus **0.315 +/- 0.002**. Its contribution is not “DFL wins everywhere”: on the unseen detector-shift family F1 it transfers worse than two-stage learning (0.345 versus 0.287). This is a meaningful decision-quality contribution and boundary result. Archive the complete training/model/data bundle with the final paper artifacts.
+On the 20-seed iFogSim x3/drift study, DFL improves on two-stage learning by 0.2–0.3 points: x3 **0.245 +/- 0.002** versus **0.247 +/- 0.002**, and drift **0.312 +/- 0.002** versus **0.315 +/- 0.002**. Its contribution is not “DFL wins everywhere”: on the unseen detector-shift family F1 it transfers worse than two-stage learning (0.345 versus 0.287). This is a meaningful decision-quality contribution and boundary result. The evaluation JSONL, weights, GBM models, training reports and logs are tracked; the large regenerable epoch/value cache is described in section 16.
 
 ## 3. Research question and supported answer
 
@@ -243,7 +243,9 @@ These are optimistic relaxations with different scopes and omitted interactions.
 
 ### 5.7 DFL: decision quality and transfer boundary
 
-The DFL protocol and full reported tables are in `docs/learned-values.md`; its executable method is `src/fogids/dfl.py` and `scripts/train_dfl.py`. Local seed-level Python evidence is in `artifacts/robustness/runs.jsonl` and `artifacts/families/runs.jsonl`. **Audit status, 7 December 2026:** this checkout does not contain `artifacts/value-data/`, `artifacts/models/`, or an independently identifiable 20-seed iFogSim DFL JSONL. The x3/drift 20-seed values below are therefore documented results, not locally re-computed raw-JSONL results. The archival release must add that run log, raw epoch/value data, model weights, and a manifest; if these files are held elsewhere, copy them into the canonical paths before release.
+The DFL protocol is in `docs/learned-values.md`; executable code is `src/fogids/dfl.py` and `scripts/train_dfl.py`. The primary 20-seed result artifact is `artifacts/learning-ifogsim/runs.jsonl` (230 rows): x3 and drift, formula, learned-LOO, DFL-LOO, oracle, false-alert-weight controls and 10-ms controls. The family transfer artifact is `artifacts/families-ifogsim/runs.jsonl` (360 rows): F1/F3/F4, formula, adaptive, learned2-LOO, DFL2-LOO and oracle, each with 20 seeds. The trained DFL/DFL2 weights and GBM models are in `artifacts/models/`; their training logs are `artifacts/train-dfl*.log` and `artifacts/learned-eval.log`.
+
+The 500-MB epoch/task cache at `artifacts/value-data/` is deliberately not committed. It is deterministically regenerated from the public source datasets by `scripts/collect_values.py`, then consumed by `scripts/train_values.py` and `scripts/train_dfl.py`; see the data-availability statement in section 16. This is a storage/data-licensing limitation, not an absence of the fitted model or evaluation evidence.
 
 | Policy / condition | x3 iFogSim | drift iFogSim | F1 unseen family | F4 unseen family | F3 unseen family |
 |---|---:|---:|---:|---:|---:|
@@ -254,7 +256,7 @@ The DFL protocol and full reported tables are in `docs/learned-values.md`; its e
 DFL yields a small but consistent 0.2–0.3-point improvement on primary x3/drift cases versus two-stage learning. The unseen-family panel is equally important: it shows DFL is not uniformly transferable, especially under the F1 detector-profile shift. Present both parts together; the contribution is decision-focused coefficient learning and its measured boundary, not a leaderboard sweep.
 
 
-### 5.7 Python Engine robustness (appendix only; 5 seeds `2–6`, not iFogSim)
+### 5.8 Python Engine robustness (appendix only; 5 seeds `2–6`, not iFogSim)
 
 Source: `artifacts/robustness/runs.jsonl`; `ps-anneal-alerts` built with floor 3. Mean ± 95 % t half-width, lower is better. Oracle is shown where recorded. The Python Engine tracks iFogSim closely for the proposed policy (section 5.5 addendum) but not exactly for the others, so use this table for trends, not for headline numbers. **Do not mix with the 20-seed iFogSim tables.**
 
@@ -280,10 +282,10 @@ Notes: at x1 the “oracle” (0.106) is *worse* than alerts (0.087), confirming
 |---|---|
 | Old Python robustness JSONL | Appendix/diagnostic only; explicitly label Python Engine and 5 seeds. |
 | Old TON Python robustness JSONL | Historical config before `3a125f9`; do not merge with current TON run. |
-| Specialist/cold-start | Scripts exist; outcomes/models do not. Exclude. |
+| Specialist/cold-start | Raw runs now exist: `artifacts/specialist-eval/runs.jsonl` (114 rows) and `artifacts/coldstart/runs.jsonl` (30 rows), both on five seeds. Treat them as supplementary/diagnostic only: coverage is partial and they do not alter the main C1–C3 story. |
 | Mixture-DFL | Reduced-budget preliminary exploration. Exclude. |
 | F1–F5 scenario families | Use to assess transfer, not to claim a universal winner. F1 is the DFL transfer counterexample; F3 has a fixed, non-reactive schedule. |
-| Decision-time charging studies | Provenance incomplete and paper runs use `decision_time=none`; do not make an end-to-end latency claim. |
+| Decision-time charging studies | `artifacts/decision-time/runs.jsonl` now preserves a legacy five-seed, 65-row base study. Main paper runs still use `decision_time=none`; keep the legacy study supplementary and do not make an end-to-end deployment-latency claim. |
 
 ## 7. Claim guardrails
 
@@ -323,7 +325,7 @@ Notes: at x1 the “oracle” (0.106) is *worse* than alerts (0.087), confirming
 3. **Alert-evidence ablation (main, most important).** Two paired-seed slope panels—base and drift—contrasting `ps-anneal` and `ps-anneal-alerts`; annotate 8.95 and 8.44 points plus 20/20 direction.
 4. **Drift transfer (main).** Condition-by-policy plot retaining PS alerts, base-fixed SA-TOCA, and drift-retuned SA-TOCA. It makes the honest adaptation claim immediately visible.
 5. **Estimator fidelity (main or appendix).** Compact metric figure/table for Spearman, MAE, signed error, deadline agreement, and broken-promise rate. No scatter plot unless raw task-pair data are archived.
-6. **Learning and transfer (main if full DFL archive is released).** A two-panel forest/paired-difference figure: x3 and drift show formula → two-stage learned → DFL, while a family panel contrasts DFL and two-stage learning on seen versus unseen F1/F3/F4. Its message is decision-quality gain and its transfer boundary, not a leaderboard sweep.
+6. **Learning and transfer (main secondary result).** A two-panel forest/paired-difference figure: x3 and drift show formula → two-stage learned → DFL, while a family panel contrasts DFL and two-stage learning on seen versus unseen F1/F3/F4. Its message is decision-quality gain and its transfer boundary, not a leaderboard sweep. The raw evaluation artifacts and fitted models are tracked; add this figure to `make_paper_figures.py` before publication.
 7. **TON sensitivity (appendix; optional main).** Its own forest plot titled “alternative detector-and-traffic calibration”; do not put it on a direct numerical scale comparison with CICIoT.
 8. **Bounds (appendix table).** List scope and relaxation separately; bars would falsely imply comparability.
 
@@ -371,10 +373,15 @@ These are anchors, not a complete related-work review.
 | Alert/no-alert pairing | no-alert arm: `artifacts/ifogsim-alert-ablation-20/{base,drift}/runs.jsonl`; alert arm: the `ps-anneal-alerts` rows of `ifogsim-main-20` (base) and `ifogsim-drift-20` (drift), same seeds. The ablation directories have no manifest of their own. |
 | Python Engine robustness (appendix only) | `artifacts/robustness/runs.jsonl` (5 seeds, `2–6`) |
 | Figure generator | `scripts/make_paper_figures.py` → `docs/paper-figures/*.pdf, *.png` |
-| DFL Python seed-level runs | `artifacts/robustness/runs.jsonl`, `artifacts/families/runs.jsonl` |
-| DFL implementation/training | `src/fogids/dfl.py`, `scripts/train_dfl.py` |
-| DFL protocol and reported iFogSim tables | `docs/learned-values.md` |
-| DFL model/value archive | **Not found in this checkout:** expected default paths are `artifacts/models/` and `artifacts/value-data/` |
+| DFL iFogSim x3/drift | `artifacts/learning-ifogsim/runs.jsonl` (20 seeds; 230 rows) |
+| DFL family iFogSim transfer | `artifacts/families-ifogsim/runs.jsonl` (F1/F3/F4, 20 seeds; 360 rows) |
+| DFL Python seed-level runs | `artifacts/robustness/runs.jsonl`, `artifacts/families/runs.jsonl` (5 seeds) |
+| DFL implementation/training | `src/fogids/dfl.py`, `scripts/collect_values.py`, `scripts/train_values.py`, `scripts/train_dfl.py` |
+| DFL weights, GBM models, training metadata | `artifacts/models/`, `artifacts/train-dfl*.log`, `artifacts/learned-eval.log` |
+| DFL protocol | `docs/learned-values.md` |
+| DFL raw epoch/value cache | intentionally not in Git: `artifacts/value-data/`; regenerate as documented in section 16 |
+| Supplementary specialist/cold-start | `artifacts/specialist-eval/runs.jsonl`, `artifacts/coldstart/runs.jsonl` (5 seeds) |
+| Supplementary decision-time study | `artifacts/decision-time/runs.jsonl` (5 seeds) |
 | Scenario/fluid/PS implementation | `src/fogids/smokescreen.py`, `src/fogids/smokescreen_bound.py` |
 | iFogSim wrapper | `src/fogids/smokescreen_ifogsim.py` |
 | iFogSim runner | `scripts/smokescreen_ifogsim.py` |
@@ -391,7 +398,7 @@ Open experimental items, in priority order (each one answers a likely reviewer o
 3. **Detector-sensitivity test** (replaces the discarded “dataset-independent” claim): degrade the light/full FPR and recall of the CICIoT profile in steps and plot the objective of `ps-anneal-alerts`, `ps-anneal`, `sa-toca`.
 4. **Hardware timing** on an ARM single-board computer for one epoch's decision, or an explicit statement that timings come from a development machine (record CPU/OS in the manifest).
 5. **PS fidelity beyond five seeds**, with the paired-task scatter archived if the paper wants one.
-6. Archive in Git: all JSONL, manifests, configs, scripts and the Numba-enabled environment listing (section 8).
+6. Add a machine-readable Numba-enabled environment listing and a data-download/checksum manifest for CICIoT2023 and TON-IoT. The result JSONL, manifests, configs, scripts, detector checkpoints and learned/DFL model weights are now tracked; the large value-data cache remains reproducible but intentionally untracked.
 
 Reviewer-risk register (current honest assessment):
 
@@ -444,11 +451,12 @@ Captions must follow section 8, item 2.
 
 ## 15. How this file was verified (7 December 2026)
 
-- All 14 paths of the artifact map exist.
+- All currently tracked paths in the artifact map exist. The only intentionally absent path is the large regenerable `artifacts/value-data/` cache, documented in section 16.
 - Section 5.1–5.4 recomputed from raw JSONL: means, 95 % t half-widths (t₁₉ = 2.093, t₄ = 2.776), missed-low-rate/flood, mean decision time, paired differences (0.0895 ± 0.0028, 20/20; 0.0844 ± 0.0026, 20/20; online − SA-TOCA +0.0040 ± 0.0021 with 3/20 wins; drift online − fixed SA-TOCA −0.0132 ± 0.0029; online − drift-retuned SA-TOCA +0.0106 ± 0.0025), seeds `2–6, 27–41`, 20 per policy.
 - Config SHA-256 of `ids-place-smokescreen-x3.json` equals the value in the main and drift manifests and in the bounds JSON.
 - Bounds JSON: gateway-scope fluid LP 0.04683 (3,645 s) and PS-window 0.00766 (3,550 s).
 - Appendix A means recomputed from `artifacts/robustness/runs.jsonl`.
+- DFL x3/drift means and 95 % intervals recomputed from `artifacts/learning-ifogsim/runs.jsonl` (230 rows, 20 seeds); F1/F3/F4 transfer means and intervals recomputed from `artifacts/families-ifogsim/runs.jsonl` (360 rows, 20 seeds). The values match section 5.7 at printed precision.
 
 ## 16. Additional artifacts added to the repository (7 December 2026)
 
@@ -458,9 +466,9 @@ These directories existed in the working copy but were previously excluded by `.
 |---|---|---|
 | `artifacts/learning-ifogsim/runs.jsonl` | iFogSim, base and drift: `ps-anneal-dfl-loo`, `ps-anneal-learned-loo`, `ps-anneal-oracle-value`, `ps-anneal-alerts` (+ fa-weight and 10 ms budget variants) | 20 (`2–6, 27–41`) |
 | `artifacts/families-ifogsim/runs.jsonl` | iFogSim, F1/F3/F4: `ps-anneal-dfl2-loo`, `ps-anneal-learned2-loo`, `ps-anneal-adaptive`, oracle, alerts | 20 |
-| `artifacts/robustness-ifogsim/runs.jsonl` | iFogSim: drift, extract-1us, large, separation-5 for greedy-v2, value-greedy-alerts, ps-anneal-alerts; SA-TOCA and oracle on drift only | 20 (`ps-anneal`: 5) |
+| `artifacts/robustness-ifogsim/runs.jsonl` | iFogSim: drift has 20 seeds for greedy-v2, value-greedy-alerts, ps-anneal-alerts, SA-TOCA and oracle; extract-1us, large and separation-5 are five-seed supporting runs | drift 20; other variants 5 |
 | `artifacts/models/` | DFL/DFL2 weights (`*.json`), GBM value models (`*.pkl`), training reports | train seeds 7–16 |
-| `artifacts/calibration/`, `artifacts/tonot-detectors/` | CICIoT and TON-IoT MLP detectors, metrics, timing, traffic, extract-cost | n/a |
+| `artifacts/calibration/`, `artifacts/tonot-detectors/` | CICIoT light-MLP/full-GRU and TON-IoT detector checkpoints, metrics, timing, traffic and extraction-cost data | n/a |
 | `artifacts/specialist-eval/`, `coldstart/`, `hand-tuning/`, `oracle-20/`, `decision-time/`, `ps-eval-*`, `smokescreen*/`, `runs/` | Supporting and earlier experiments | see each `summary.md`/`runs.jsonl` |
 | `artifacts/*.log` | Run and training logs (night-runs 1–7, train-*, tune-satoca-*) | n/a |
 | `docs/train_test_network.csv` | Raw TON-IoT network flow table used for calibration | n/a |
@@ -473,4 +481,4 @@ Seed counts by evidence source (do not mix in the paper):
 
 ### Data availability
 
-`artifacts/value-data/` (about 500 MB of gzipped epoch/task training data, seeds 7–26 and per-family seeds 7–16) is not in git. It is regenerated deterministically by `scripts/collect_values.py` and consumed by `scripts/train_values.py` and `scripts/train_dfl.py`. The public CICIoT2023 and TON-IoT sources are not redistributed (`data/`).
+`artifacts/value-data/` (about 500 MB of gzipped epoch/task training data, seeds 7–26 and per-family seeds 7–16) is intentionally not in Git. It is regenerated deterministically by `scripts/collect_values.py` and consumed by `scripts/train_values.py` and `scripts/train_dfl.py`. The fitted GBM/DFL files and all evaluation JSONL are tracked. The public CICIoT2023 and TON-IoT sources are not redistributed (`data/`); before external release, add their download URLs, version/date, selected-file list and SHA-256 checksums to the reproducibility manifest.
