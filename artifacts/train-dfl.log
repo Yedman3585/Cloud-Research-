@@ -1,0 +1,25 @@
+5279 epochs from 30 runs (base, load-x1, load-x5, separation-5, drift); 339 s
+cross-fitted attack-flow estimates; 354 s
+4399 training and 880 validation epochs; x* solved; 378 s
+validation regret in the epoch model (exact values, lower is better):
+  alert formula (as recorded)  base 0.0578  drift 0.0631  load-x1 0.0153  load-x5 0.0401  separation-5 0.0872
+  learned, fa 1e-3 (start)     base 0.0603  drift 0.0668  load-x1 0.0215  load-x5 0.0454  separation-5 0.0645
+  step 10                      base 0.0558  drift 0.0606  load-x1 0.0183  load-x5 0.0409  separation-5 0.0597
+    493 s
+  step 20                      base 0.0531  drift 0.0631  load-x1 0.0150  load-x5 0.0367  separation-5 0.0492
+    589 s
+  step 30                      base 0.0520  drift 0.0609  load-x1 0.0140  load-x5 0.0351  separation-5 0.0466
+    684 s
+  step 40                      base 0.0541  drift 0.0550  load-x1 0.0138  load-x5 0.0325  separation-5 0.0438
+    781 s
+  step 50                      base 0.0535  drift 0.0555  load-x1 0.0147  load-x5 0.0327  separation-5 0.0477
+    877 s
+  step 60                      base 0.0535  drift 0.0557  load-x1 0.0167  load-x5 0.0340  separation-5 0.0478
+    971 s
+  step 70                      base 0.0536  drift 0.0555  load-x1 0.0134  load-x5 0.0333  separation-5 0.0483
+    1065 s
+  step 80                      base 0.0512  drift 0.0551  load-x1 0.0148  load-x5 0.0315  separation-5 0.0426
+    1159 s
+kept the weights with the lowest validation regret (0.0391)
+weights: bias s=+0.10 l=-6.97, flood s=-0.13 l=+0.12, prefilter_score s=-0.07 l=+0.08, log_flows s=-0.06 l=+0.08, log_packets s=-0.10 l=+0.17, criticality s=-0.26 l=+0.10, deadline_s s=-0.05 l=-0.11, share_10 s=+0.06 l=-0.10, share_20 s=+0.07 l=-0.08, share_40 s=+0.10 l=+0.01, z_10 s=+0.09 l=-0.07, z_20 s=+0.08 l=-0.08, z_40 s=+0.09 l=-0.06, log_alerts_40 s=-0.05 l=+0.04, log_expected_false_40 s=-0.09 l=+0.03, log_attack s=+0.05 l=+0.06
+/Users/yedige.mussabayev/Documents/ChatGPT/mahmud/artifacts/models/dfl.json

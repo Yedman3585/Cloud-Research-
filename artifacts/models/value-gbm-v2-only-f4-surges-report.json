@@ -1,0 +1,18 @@
+{
+ "all": {
+  "f4-surges/flood": {
+   "tasks": 12117,
+   "mae_model": 2.0494083749149983,
+   "mae_formula": 67.04839397446744,
+   "spearman_model": 0.9991499174397517,
+   "spearman_formula": 0.6122073397900676
+  },
+  "f4-surges/residual": {
+   "tasks": 7738,
+   "mae_model": 0.9522328875569505,
+   "mae_formula": 4.994231983382215,
+   "spearman_model": 0.9086297986245616,
+   "spearman_formula": 0.5055392542388879
+  }
+ }
+}

@@ -1,0 +1,53 @@
+=== Training specialist models for f1-detectors ===
+  GBM: value-gbm-v2-only-f1-detectors
+held-out               tasks  MAE model  MAE formula  rho model  rho formula
+f1-detectors/flood     10567       0.53        59.26      0.999        0.450
+f1-detectors/residual    5323       1.88        58.34      0.856        0.077
+  DFL: dfl2-only-f1-detectors
+  step 80                      f1-detectors 0.0159
+    558 s
+kept the weights with the lowest validation regret (0.0148)
+weights: bias s=+0.10 l=-6.92, flood s=-0.09 l=+0.10, prefilter_score s=-0.04 l=+0.05, log_flows s=-0.06 l=+0.01, log_packets s=-0.07 l=+0.06, criticality s=-0.02 l=-0.03, deadline_s s=+0.07 l=-0.13, share_10 s=+0.02 l=+0.02, share_20 s=-0.01 l=+0.00, share_40 s=+0.03 l=+0.07, z_10 s=+0.04 l=+0.02, z_20 s=+0.02 l=+0.11, z_40 s=-0.03 l=+0.05, log_alerts_40 s=+0.05 l=-0.04, log_expected_false_40 s=+0.15 l=-0.05, log_attack s=-0.03 l=-0.01, device_camera s=+0.01 l=+0.05, device_hub s=-0.01 l=+0.03, device_sensor s=+0.02 l=-0.06, nb_share_40 s=+0.02 l=+0.03, log_bytes_per_packet s=+0.03 l=-0.04
+artifacts/models/dfl2-only-f1-detectors.json
+
+=== Training specialist models for f2-botnet ===
+  GBM: value-gbm-v2-only-f2-botnet
+held-out               tasks  MAE model  MAE formula  rho model  rho formula
+f2-botnet/flood        11668       0.61        58.47      0.999        0.525
+f2-botnet/residual      5227       1.35         5.28      0.593        0.385
+  DFL: dfl2-only-f2-botnet
+  step 80                      f2-botnet 0.0897
+    690 s
+kept the weights with the lowest validation regret (0.0897)
+weights: bias s=+0.09 l=-6.99, flood s=+0.05 l=+0.11, prefilter_score s=+0.04 l=+0.16, log_flows s=+0.02 l=+0.10, log_packets s=+0.04 l=+0.10, criticality s=+0.01 l=-0.08, deadline_s s=-0.01 l=-0.05, share_10 s=+0.25 l=-0.27, share_20 s=-0.00 l=-0.10, share_40 s=+0.06 l=-0.10, z_10 s=+0.13 l=-0.17, z_20 s=+0.12 l=-0.16, z_40 s=+0.07 l=-0.05, log_alerts_40 s=-0.04 l=-0.04, log_expected_false_40 s=+0.09 l=-0.03, log_attack s=+0.22 l=+0.01, device_camera s=+0.05 l=-0.05, device_hub s=+0.06 l=+0.05, device_sensor s=+0.08 l=+0.02, nb_share_40 s=+0.09 l=-0.01, log_bytes_per_packet s=+0.04 l=-0.11
+artifacts/models/dfl2-only-f2-botnet.json
+
+=== Training specialist models for f3-evasive ===
+  GBM: value-gbm-v2-only-f3-evasive
+held-out               tasks  MAE model  MAE formula  rho model  rho formula
+f3-evasive/flood       10564       0.29        58.50      1.000        0.436
+f3-evasive/residual     5286       0.05         3.11      0.281       -0.033
+  DFL: dfl2-only-f3-evasive
+  step 80                      f3-evasive 0.1010
+    639 s
+kept the weights with the lowest validation regret (0.1010)
+weights: bias s=+0.08 l=-6.92, flood s=-0.08 l=+0.07, prefilter_score s=-0.04 l=+0.08, log_flows s=-0.09 l=+0.02, log_packets s=-0.11 l=+0.04, criticality s=-0.04 l=+0.07, deadline_s s=+0.16 l=-0.08, share_10 s=-0.01 l=-0.03, share_20 s=+0.02 l=+0.01, share_40 s=-0.03 l=-0.01, z_10 s=+0.04 l=+0.02, z_20 s=-0.04 l=+0.05, z_40 s=-0.01 l=-0.03, log_alerts_40 s=+0.01 l=-0.02, log_expected_false_40 s=-0.03 l=-0.01, log_attack s=-0.15 l=-0.01, device_camera s=+0.03 l=+0.02, device_hub s=+0.06 l=+0.00, device_sensor s=-0.01 l=-0.01, nb_share_40 s=+0.04 l=-0.02, log_bytes_per_packet s=+0.09 l=-0.04
+artifacts/models/dfl2-only-f3-evasive.json
+
+=== Training specialist models for f4-surges ===
+  GBM: value-gbm-v2-only-f4-surges
+held-out               tasks  MAE model  MAE formula  rho model  rho formula
+f4-surges/flood        12117       2.05        67.05      0.999        0.612
+f4-surges/residual      7738       0.95         4.99      0.909        0.506
+  DFL: dfl2-only-f4-surges
+  step 80                      f4-surges 0.0454
+    1269 s
+kept the weights with the lowest validation regret (0.0454)
+weights: bias s=-0.19 l=-6.99, flood s=-0.10 l=+0.07, prefilter_score s=+0.08 l=+0.05, log_flows s=-0.03 l=+0.10, log_packets s=+0.04 l=+0.06, criticality s=-0.34 l=+0.08, deadline_s s=+0.09 l=-0.13, share_10 s=+0.01 l=-0.04, share_20 s=+0.14 l=+0.03, share_40 s=+0.03 l=-0.03, z_10 s=-0.12 l=-0.09, z_20 s=-0.01 l=-0.03, z_40 s=-0.04 l=-0.11, log_alerts_40 s=-0.04 l=-0.02, log_expected_false_40 s=-0.08 l=+0.01, log_attack s=+0.24 l=+0.02, device_camera s=+0.06 l=+0.05, device_hub s=-0.03 l=+0.00, device_sensor s=-0.01 l=-0.01, nb_share_40 s=-0.06 l=+0.03, log_bytes_per_packet s=-0.07 l=-0.07
+artifacts/models/dfl2-only-f4-surges.json
+
+=== Training specialist models for f5-infra ===
+  GBM: value-gbm-v2-only-f5-infra
+
+Current thread 0x00000001fdea2500 (most recent call first):
+  <no Python frame>

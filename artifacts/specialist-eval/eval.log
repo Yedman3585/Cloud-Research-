@@ -1,0 +1,153 @@
+0 runs kept, 170 to do
+[1/170] f1-detectors           ps-anneal-alerts       seed 2 objective 0.3355 (34 s)
+[2/170] f1-detectors           ps-anneal-alerts       seed 3 objective 0.3703 (37 s)
+[3/170] f1-detectors           ps-anneal-alerts       seed 4 objective 0.3909 (34 s)
+[4/170] f1-detectors           ps-anneal-alerts       seed 5 objective 0.3051 (35 s)
+[5/170] f1-detectors           ps-anneal-alerts       seed 6 objective 0.3398 (34 s)
+[6/170] f1-detectors           ps-anneal-adaptive     seed 2 objective 0.2803 (33 s)
+[7/170] f1-detectors           ps-anneal-adaptive     seed 3 objective 0.2795 (35 s)
+[8/170] f1-detectors           ps-anneal-adaptive     seed 4 objective 0.2886 (34 s)
+[9/170] f1-detectors           ps-anneal-adaptive     seed 5 objective 0.2676 (35 s)
+[10/170] f1-detectors           ps-anneal-adaptive     seed 6 objective 0.2752 (34 s)
+[11/170] f1-detectors           ps-anneal-dfl2-loo     seed 2 objective 0.3075 (35 s)
+[12/170] f1-detectors           ps-anneal-dfl2-loo     seed 3 objective 0.3090 (37 s)
+[13/170] f1-detectors           ps-anneal-dfl2-loo     seed 4 objective 0.3668 (36 s)
+[14/170] f1-detectors           ps-anneal-dfl2-loo     seed 5 objective 0.3060 (36 s)
+[15/170] f1-detectors           ps-anneal-dfl2-loo     seed 6 objective 0.3550 (36 s)
+[16/170] f1-detectors           ps-anneal-dfl2-specialist seed 2 objective 0.2527 (34 s)
+[17/170] f1-detectors           ps-anneal-dfl2-specialist seed 3 objective 0.2611 (36 s)
+[18/170] f1-detectors           ps-anneal-dfl2-specialist seed 4 objective 0.2685 (35 s)
+[19/170] f1-detectors           ps-anneal-dfl2-specialist seed 6 objective 0.2621 (35 s)
+[20/170] f1-detectors           ps-anneal-dfl2-specialist seed 5 objective 0.2515 (36 s)
+[21/170] f1-detectors           ps-anneal-oracle-value seed 3 objective 0.2429 (23 s)
+[22/170] f1-detectors           ps-anneal-oracle-value seed 2 objective 0.2349 (24 s)
+[23/170] f1-detectors           ps-anneal-oracle-value seed 4 objective 0.2436 (26 s)
+[24/170] f1-detectors           ps-anneal-oracle-value seed 5 objective 0.2291 (25 s)
+[25/170] f1-detectors           ps-anneal-oracle-value seed 6 objective 0.2378 (25 s)
+[26/170] f2-botnet              ps-anneal-alerts       seed 2 objective 0.3441 (32 s)
+[27/170] f2-botnet              ps-anneal-alerts       seed 3 objective 0.3647 (35 s)
+[28/170] f2-botnet              ps-anneal-alerts       seed 4 objective 0.3907 (34 s)
+[29/170] f2-botnet              ps-anneal-alerts       seed 5 objective 0.3296 (34 s)
+[30/170] f2-botnet              ps-anneal-alerts       seed 6 objective 0.3544 (34 s)
+[31/170] f2-botnet              ps-anneal-adaptive     seed 2 objective 0.3640 (33 s)
+[32/170] f2-botnet              ps-anneal-adaptive     seed 3 objective 0.3721 (35 s)
+[33/170] f2-botnet              ps-anneal-adaptive     seed 4 objective 0.3956 (34 s)
+[34/170] f2-botnet              ps-anneal-adaptive     seed 5 objective 0.3415 (35 s)
+[35/170] f2-botnet              ps-anneal-adaptive     seed 6 objective 0.3611 (34 s)
+[36/170] f2-botnet              ps-anneal-dfl2-loo     seed 2 objective 0.3570 (34 s)
+[37/170] f2-botnet              ps-anneal-dfl2-loo     seed 3 objective 0.3655 (36 s)
+[38/170] f2-botnet              ps-anneal-dfl2-loo     seed 4 objective 0.3901 (36 s)
+[39/170] f2-botnet              ps-anneal-dfl2-loo     seed 5 objective 0.3339 (36 s)
+[40/170] f2-botnet              ps-anneal-dfl2-loo     seed 6 objective 0.3593 (36 s)
+[41/170] f2-botnet              ps-anneal-dfl2-specialist seed 2 objective 0.3414 (34 s)
+[42/170] f2-botnet              ps-anneal-dfl2-specialist seed 3 objective 0.3622 (36 s)
+[43/170] f2-botnet              ps-anneal-dfl2-specialist seed 4 objective 0.3867 (36 s)
+[44/170] f2-botnet              ps-anneal-dfl2-specialist seed 5 objective 0.3218 (36 s)
+[45/170] f2-botnet              ps-anneal-oracle-value seed 2 objective 0.3020 (20 s)
+[46/170] f2-botnet              ps-anneal-dfl2-specialist seed 6 objective 0.3510 (36 s)
+[47/170] f2-botnet              ps-anneal-oracle-value seed 3 objective 0.3253 (24 s)
+[48/170] f2-botnet              ps-anneal-oracle-value seed 4 objective 0.3518 (26 s)
+[49/170] f2-botnet              ps-anneal-oracle-value seed 5 objective 0.2811 (24 s)
+[50/170] f2-botnet              ps-anneal-oracle-value seed 6 objective 0.3159 (22 s)
+[51/170] f3-evasive             ps-anneal-alerts       seed 2 objective 0.2975 (32 s)
+[52/170] f3-evasive             ps-anneal-alerts       seed 3 objective 0.3316 (35 s)
+[53/170] f3-evasive             ps-anneal-alerts       seed 4 objective 0.3228 (34 s)
+[54/170] f3-evasive             ps-anneal-alerts       seed 5 objective 0.3112 (34 s)
+[55/170] f3-evasive             ps-anneal-alerts       seed 6 objective 0.3100 (34 s)
+[56/170] f3-evasive             ps-anneal-adaptive     seed 2 objective 0.3943 (33 s)
+[57/170] f3-evasive             ps-anneal-adaptive     seed 3 objective 0.4168 (35 s)
+[58/170] f3-evasive             ps-anneal-adaptive     seed 4 objective 0.3895 (34 s)
+[59/170] f3-evasive             ps-anneal-adaptive     seed 5 objective 0.3974 (34 s)
+[60/170] f3-evasive             ps-anneal-adaptive     seed 6 objective 0.4183 (34 s)
+[61/170] f3-evasive             ps-anneal-dfl2-loo     seed 2 objective 0.3177 (34 s)
+[62/170] f3-evasive             ps-anneal-dfl2-loo     seed 3 objective 0.3578 (36 s)
+[63/170] f3-evasive             ps-anneal-dfl2-loo     seed 4 objective 0.3395 (36 s)
+[64/170] f3-evasive             ps-anneal-dfl2-loo     seed 5 objective 0.3244 (36 s)
+[65/170] f3-evasive             ps-anneal-dfl2-loo     seed 6 objective 0.3194 (36 s)
+[66/170] f3-evasive             ps-anneal-dfl2-specialist seed 2 objective 0.2968 (33 s)
+[67/170] f3-evasive             ps-anneal-dfl2-specialist seed 3 objective 0.3287 (36 s)
+[68/170] f3-evasive             ps-anneal-dfl2-specialist seed 4 objective 0.3177 (35 s)
+[69/170] f3-evasive             ps-anneal-dfl2-specialist seed 5 objective 0.3123 (35 s)
+[70/170] f3-evasive             ps-anneal-dfl2-specialist seed 6 objective 0.3105 (35 s)
+[71/170] f3-evasive             ps-anneal-oracle-value seed 2 objective 0.2485 (17 s)
+[72/170] f3-evasive             ps-anneal-oracle-value seed 3 objective 0.2715 (20 s)
+[73/170] f3-evasive             ps-anneal-oracle-value seed 4 objective 0.2683 (18 s)
+[74/170] f3-evasive             ps-anneal-oracle-value seed 5 objective 0.2605 (20 s)
+[75/170] f3-evasive             ps-anneal-oracle-value seed 6 objective 0.2596 (19 s)
+[76/170] f4-surges              ps-anneal-alerts       seed 2 objective 0.3899 (35 s)
+[77/170] f4-surges              ps-anneal-alerts       seed 3 objective 0.3805 (37 s)
+[78/170] f4-surges              ps-anneal-alerts       seed 4 objective 0.3763 (37 s)
+[79/170] f4-surges              ps-anneal-alerts       seed 5 objective 0.3608 (37 s)
+[80/170] f4-surges              ps-anneal-alerts       seed 6 objective 0.3538 (36 s)
+[81/170] f4-surges              ps-anneal-adaptive     seed 2 objective 0.3670 (34 s)
+[82/170] f4-surges              ps-anneal-adaptive     seed 3 objective 0.3569 (37 s)
+[83/170] f4-surges              ps-anneal-adaptive     seed 4 objective 0.3613 (37 s)
+[84/170] f4-surges              ps-anneal-adaptive     seed 5 objective 0.3462 (37 s)
+[85/170] f4-surges              ps-anneal-adaptive     seed 6 objective 0.3355 (37 s)
+[86/170] f4-surges              ps-anneal-dfl2-loo     seed 2 objective 0.3727 (36 s)
+[87/170] f4-surges              ps-anneal-dfl2-loo     seed 3 objective 0.3974 (39 s)
+[88/170] f4-surges              ps-anneal-dfl2-loo     seed 4 objective 0.3784 (39 s)
+[89/170] f4-surges              ps-anneal-dfl2-loo     seed 5 objective 0.3636 (39 s)
+[90/170] f4-surges              ps-anneal-dfl2-loo     seed 6 objective 0.3539 (38 s)
+[91/170] f4-surges              ps-anneal-dfl2-specialist seed 2 objective 0.4022 (36 s)
+[92/170] f4-surges              ps-anneal-dfl2-specialist seed 3 objective 0.3844 (39 s)
+[93/170] f4-surges              ps-anneal-dfl2-specialist seed 4 objective 0.3846 (39 s)
+[94/170] f4-surges              ps-anneal-dfl2-specialist seed 5 objective 0.3629 (39 s)
+[95/170] f4-surges              ps-anneal-dfl2-specialist seed 6 objective 0.3437 (38 s)
+[96/170] f4-surges              ps-anneal-oracle-value seed 2 objective 0.3376 (24 s)
+[97/170] f4-surges              ps-anneal-oracle-value seed 3 objective 0.3415 (23 s)
+[98/170] f4-surges              ps-anneal-oracle-value seed 4 objective 0.3360 (26 s)
+[99/170] f4-surges              ps-anneal-oracle-value seed 5 objective 0.3220 (26 s)
+[100/170] f4-surges              ps-anneal-oracle-value seed 6 objective 0.3187 (26 s)
+[101/170] f5-infra               ps-anneal-alerts       seed 2 objective 0.2724 (24 s)
+[102/170] f5-infra               ps-anneal-alerts       seed 3 objective 0.0437 (34 s)
+[103/170] f5-infra               ps-anneal-alerts       seed 4 objective 0.0718 (37 s)
+[104/170] f5-infra               ps-anneal-alerts       seed 5 objective 0.0659 (36 s)
+[105/170] f5-infra               ps-anneal-alerts       seed 6 objective 0.3347 (35 s)
+[106/170] f5-infra               ps-anneal-adaptive     seed 2 objective 0.2775 (24 s)
+[107/170] f5-infra               ps-anneal-adaptive     seed 3 objective 0.0393 (35 s)
+[108/170] f5-infra               ps-anneal-adaptive     seed 4 objective 0.0788 (37 s)
+[109/170] f5-infra               ps-anneal-adaptive     seed 5 objective 0.0713 (36 s)
+[110/170] f5-infra               ps-anneal-adaptive     seed 6 objective 0.3301 (35 s)
+[111/170] f5-infra               ps-anneal-dfl2-loo     seed 2 objective 0.2734 (25 s)
+[112/170] f5-infra               ps-anneal-dfl2-loo     seed 3 objective 0.0308 (36 s)
+[113/170] f5-infra               ps-anneal-dfl2-loo     seed 4 objective 0.0646 (38 s)
+[114/170] f5-infra               ps-anneal-dfl2-loo     seed 5 objective 0.0643 (38 s)
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/Users/yedige.mussabayev/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/process.py", line 264, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yedige.mussabayev/Documents/ChatGPT/mahmud/scripts/robustness.py", line 178, in run
+    p = policy_for(base, variant, {**extra, **kw})
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yedige.mussabayev/Documents/ChatGPT/mahmud/scripts/robustness.py", line 153, in policy_for
+    return DFLPSAnneal(ROOT / f'artifacts/models/value-gbm-v2-only-{variant}.pkl',
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yedige.mussabayev/Documents/ChatGPT/mahmud/src/fogids/dfl.py", line 52, in __init__
+    super().__init__(model_path, **kw)
+  File "/Users/yedige.mussabayev/Documents/ChatGPT/mahmud/src/fogids/learned.py", line 66, in __init__
+    bundle = load_model(model_path)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yedige.mussabayev/Documents/ChatGPT/mahmud/src/fogids/learned.py", line 56, in load_model
+    with open(path, 'rb') as fh:
+         ^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/yedige.mussabayev/Documents/ChatGPT/mahmud/artifacts/models/value-gbm-v2-only-f5-infra.pkl'
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/yedige.mussabayev/Documents/ChatGPT/mahmud/scripts/robustness.py", line 303, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/Users/yedige.mussabayev/Documents/ChatGPT/mahmud/scripts/robustness.py", line 289, in main
+    r = future.result()
+        ^^^^^^^^^^^^^^^
+  File "/Users/yedige.mussabayev/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/yedige.mussabayev/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/yedige.mussabayev/Documents/ChatGPT/mahmud/artifacts/models/value-gbm-v2-only-f5-infra.pkl'

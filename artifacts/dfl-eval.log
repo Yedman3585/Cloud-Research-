@@ -1,0 +1,167 @@
+
+=== A. train (15:08)
+--- artifacts/train-dfl-without-base.log
+  step 40                      drift 0.0570  load-x1 0.0181  load-x5 0.0369  separation-5 0.0495
+    709 s
+  step 50                      drift 0.0593  load-x1 0.0117  load-x5 0.0319  separation-5 0.0455
+    806 s
+  step 60                      drift 0.0605  load-x1 0.0119  load-x5 0.0322  separation-5 0.0447
+    902 s
+  step 70                      drift 0.0593  load-x1 0.0131  load-x5 0.0316  separation-5 0.0467
+    1000 s
+  step 80                      drift 0.0591  load-x1 0.0154  load-x5 0.0318  separation-5 0.0454
+    1098 s
+kept the weights with the lowest validation regret (0.0371)
+/Users/yedige.mussabayev/Documents/ChatGPT/mahmud/artifacts/models/dfl-without-base.json
+--- artifacts/train-dfl-without-drift.log
+  step 40                      base 0.0568  load-x1 0.0157  load-x5 0.0366  separation-5 0.0436
+    478 s
+  step 50                      base 0.0516  load-x1 0.0207  load-x5 0.0355  separation-5 0.0442
+    569 s
+  step 60                      base 0.0525  load-x1 0.0167  load-x5 0.0349  separation-5 0.0439
+    659 s
+  step 70                      base 0.0537  load-x1 0.0184  load-x5 0.0328  separation-5 0.0412
+    750 s
+  step 80                      base 0.0526  load-x1 0.0185  load-x5 0.0347  separation-5 0.0428
+    837 s
+kept the weights with the lowest validation regret (0.0365)
+/Users/yedige.mussabayev/Documents/ChatGPT/mahmud/artifacts/models/dfl-without-drift.json
+--- artifacts/train-dfl-without-load-x1.log
+  step 40                      base 0.0536  drift 0.0593  load-x5 0.0343  separation-5 0.0420
+    624 s
+  step 50                      base 0.0517  drift 0.0562  load-x5 0.0336  separation-5 0.0414
+    727 s
+  step 60                      base 0.0532  drift 0.0578  load-x5 0.0348  separation-5 0.0444
+    831 s
+  step 70                      base 0.0548  drift 0.0558  load-x5 0.0333  separation-5 0.0455
+    933 s
+  step 80                      base 0.0526  drift 0.0589  load-x5 0.0317  separation-5 0.0480
+    1033 s
+kept the weights with the lowest validation regret (0.0457)
+/Users/yedige.mussabayev/Documents/ChatGPT/mahmud/artifacts/models/dfl-without-load-x1.json
+--- artifacts/train-dfl-without-load-x5.log
+  step 40                      base 0.0556  drift 0.0591  load-x1 0.0134  separation-5 0.0450
+    533 s
+  step 50                      base 0.0550  drift 0.0578  load-x1 0.0136  separation-5 0.0462
+    617 s
+  step 60                      base 0.0563  drift 0.0553  load-x1 0.0147  separation-5 0.0491
+    700 s
+  step 70                      base 0.0567  drift 0.0586  load-x1 0.0144  separation-5 0.0474
+    785 s
+  step 80                      base 0.0563  drift 0.0611  load-x1 0.0146  separation-5 0.0471
+    867 s
+kept the weights with the lowest validation regret (0.0432)
+/Users/yedige.mussabayev/Documents/ChatGPT/mahmud/artifacts/models/dfl-without-load-x5.json
+--- artifacts/train-dfl-without-separation-5.log
+  step 40                      base 0.0533  drift 0.0573  load-x1 0.0123  load-x5 0.0336
+    532 s
+  step 50                      base 0.0511  drift 0.0630  load-x1 0.0129  load-x5 0.0327
+    628 s
+  step 60                      base 0.0539  drift 0.0583  load-x1 0.0104  load-x5 0.0356
+    724 s
+  step 70                      base 0.0526  drift 0.0572  load-x1 0.0109  load-x5 0.0351
+    820 s
+  step 80                      base 0.0534  drift 0.0601  load-x1 0.0104  load-x5 0.0336
+    914 s
+kept the weights with the lowest validation regret (0.0389)
+/Users/yedige.mussabayev/Documents/ChatGPT/mahmud/artifacts/models/dfl-without-separation-5.json
+--- artifacts/train-dfl.log
+  step 40                      base 0.0541  drift 0.0550  load-x1 0.0138  load-x5 0.0325  separation-5 0.0438
+    781 s
+  step 50                      base 0.0535  drift 0.0555  load-x1 0.0147  load-x5 0.0327  separation-5 0.0477
+    877 s
+  step 60                      base 0.0535  drift 0.0557  load-x1 0.0167  load-x5 0.0340  separation-5 0.0478
+    971 s
+  step 70                      base 0.0536  drift 0.0555  load-x1 0.0134  load-x5 0.0333  separation-5 0.0483
+    1065 s
+  step 80                      base 0.0512  drift 0.0551  load-x1 0.0148  load-x5 0.0315  separation-5 0.0426
+    1159 s
+kept the weights with the lowest validation regret (0.0391)
+/Users/yedige.mussabayev/Documents/ChatGPT/mahmud/artifacts/models/dfl.json
+
+=== B. evaluate, seeds 2-6 (16:00)
+340 runs kept, 50 to do
+[1/50] base                   ps-anneal-dfl          seed 2 objective 0.2379 (35 s)
+[2/50] base                   ps-anneal-dfl          seed 3 objective 0.2490 (38 s)
+[3/50] base                   ps-anneal-dfl          seed 4 objective 0.2579 (37 s)
+[4/50] base                   ps-anneal-dfl          seed 5 objective 0.2405 (37 s)
+[5/50] base                   ps-anneal-dfl          seed 6 objective 0.2499 (37 s)
+[6/50] base                   ps-anneal-dfl-loo      seed 2 objective 0.2419 (35 s)
+[7/50] base                   ps-anneal-dfl-loo      seed 3 objective 0.2502 (37 s)
+[8/50] base                   ps-anneal-dfl-loo      seed 4 objective 0.2579 (37 s)
+[9/50] base                   ps-anneal-dfl-loo      seed 6 objective 0.2463 (37 s)
+[10/50] base                   ps-anneal-dfl-loo      seed 5 objective 0.2420 (37 s)
+[11/50] load-x1                ps-anneal-dfl          seed 2 objective 0.0999 (35 s)
+[12/50] load-x1                ps-anneal-dfl          seed 3 objective 0.0997 (37 s)
+[13/50] load-x1                ps-anneal-dfl          seed 4 objective 0.0851 (37 s)
+[14/50] load-x1                ps-anneal-dfl          seed 5 objective 0.1062 (37 s)
+[15/50] load-x1                ps-anneal-dfl          seed 6 objective 0.1028 (37 s)
+[16/50] load-x1                ps-anneal-dfl-loo      seed 2 objective 0.0962 (35 s)
+[17/50] load-x1                ps-anneal-dfl-loo      seed 3 objective 0.0927 (37 s)
+[18/50] load-x1                ps-anneal-dfl-loo      seed 4 objective 0.0879 (37 s)
+[19/50] load-x1                ps-anneal-dfl-loo      seed 5 objective 0.0963 (37 s)
+[20/50] load-x1                ps-anneal-dfl-loo      seed 6 objective 0.1058 (36 s)
+[21/50] load-x5                ps-anneal-dfl          seed 2 objective 0.3404 (36 s)
+[22/50] load-x5                ps-anneal-dfl          seed 3 objective 0.3419 (39 s)
+[23/50] load-x5                ps-anneal-dfl          seed 4 objective 0.3528 (38 s)
+[24/50] load-x5                ps-anneal-dfl          seed 5 objective 0.3415 (39 s)
+[25/50] load-x5                ps-anneal-dfl          seed 6 objective 0.3462 (38 s)
+[26/50] load-x5                ps-anneal-dfl-loo      seed 2 objective 0.3379 (36 s)
+[27/50] load-x5                ps-anneal-dfl-loo      seed 3 objective 0.3508 (39 s)
+[28/50] load-x5                ps-anneal-dfl-loo      seed 4 objective 0.3481 (38 s)
+[29/50] load-x5                ps-anneal-dfl-loo      seed 5 objective 0.3456 (39 s)
+[30/50] load-x5                ps-anneal-dfl-loo      seed 6 objective 0.3428 (38 s)
+[31/50] separation-5           ps-anneal-dfl          seed 2 objective 0.3158 (35 s)
+[32/50] separation-5           ps-anneal-dfl          seed 3 objective 0.3290 (37 s)
+[33/50] separation-5           ps-anneal-dfl          seed 4 objective 0.3315 (37 s)
+[34/50] separation-5           ps-anneal-dfl          seed 5 objective 0.3179 (37 s)
+[35/50] separation-5           ps-anneal-dfl          seed 6 objective 0.3305 (37 s)
+[36/50] separation-5           ps-anneal-dfl-loo      seed 2 objective 0.3195 (35 s)
+[37/50] separation-5           ps-anneal-dfl-loo      seed 3 objective 0.3282 (37 s)
+[38/50] separation-5           ps-anneal-dfl-loo      seed 4 objective 0.3349 (37 s)
+[39/50] separation-5           ps-anneal-dfl-loo      seed 5 objective 0.3192 (37 s)
+[40/50] separation-5           ps-anneal-dfl-loo      seed 6 objective 0.3306 (37 s)
+[41/50] drift                  ps-anneal-dfl          seed 2 objective 0.3244 (36 s)
+[42/50] drift                  ps-anneal-dfl          seed 3 objective 0.3231 (39 s)
+[43/50] drift                  ps-anneal-dfl          seed 4 objective 0.3274 (38 s)
+[44/50] drift                  ps-anneal-dfl          seed 5 objective 0.3327 (38 s)
+[45/50] drift                  ps-anneal-dfl          seed 6 objective 0.3345 (38 s)
+[46/50] drift                  ps-anneal-dfl-loo      seed 2 objective 0.3124 (36 s)
+[47/50] drift                  ps-anneal-dfl-loo      seed 3 objective 0.3118 (39 s)
+[48/50] drift                  ps-anneal-dfl-loo      seed 4 objective 0.3096 (38 s)
+[49/50] drift                  ps-anneal-dfl-loo      seed 5 objective 0.3163 (38 s)
+[50/50] drift                  ps-anneal-dfl-loo      seed 6 objective 0.3189 (38 s)
+## Variants (one parameter changed from x3)
+
+| Variant | greedy-v2 | value-greedy-alerts | ps-anneal-alerts | ps-anneal-alerts − value-greedy-alerts (paired) |
+|---|---|---|---|---|
+| base | 0.386 ± 0.007 | 0.321 ± 0.013 | 0.255 ± 0.008 | -0.066 ± 0.019 |
+| load-x1 | 0.167 ± 0.012 | 0.200 ± 0.019 | 0.086 ± 0.008 | -0.113 ± 0.023 |
+| load-x1.5 | 0.245 ± 0.015 | 0.231 ± 0.015 | 0.094 ± 0.008 | -0.137 ± 0.017 |
+| load-x2 | 0.309 ± 0.013 | 0.252 ± 0.007 | 0.149 ± 0.010 | -0.103 ± 0.010 |
+| load-x2.5 | 0.349 ± 0.018 | 0.275 ± 0.008 | 0.199 ± 0.010 | -0.076 ± 0.011 |
+| load-x4 | 0.424 ± 0.016 | 0.368 ± 0.015 | 0.340 ± 0.007 | -0.027 ± 0.014 |
+| load-x5 | 0.456 ± 0.015 | 0.412 ± 0.010 | 0.379 ± 0.007 | -0.033 ± 0.009 |
+| extract-1us | 0.408 ± 0.016 | 0.323 ± 0.019 | 0.088 ± 0.010 | -0.235 ± 0.019 |
+| extract-3us | 0.411 ± 0.012 | 0.347 ± 0.010 | 0.154 ± 0.009 | -0.193 ± 0.006 |
+| separation-0 | 0.353 ± 0.005 | 0.285 ± 0.014 | 0.251 ± 0.008 | -0.034 ± 0.015 |
+| separation-5 | 0.497 ± 0.015 | 0.421 ± 0.016 | 0.350 ± 0.010 | -0.071 ± 0.016 |
+| large | 0.378 ± 0.006 | 0.315 ± 0.005 | 0.260 ± 0.003 | -0.055 ± 0.005 |
+| drift | — | — | — | — |
+
+## Ablations of ps-anneal-alerts (x3)
+
+| Change | Objective | Missed low-rate | Missed flood | Decision, ms |
+|---|---|---|---|---|
+| none | 0.255 ± 0.008 | 0.018 ± 0.002 | 0.597 ± 0.017 | 58.378 ± 2.292 |
+| ps-anneal (no alerts) | 0.341 ± 0.010 | 0.216 ± 0.013 | 0.519 ± 0.013 | 60.078 ± 2.324 |
+| no pruning | 0.256 ± 0.008 | 0.018 ± 0.002 | 0.598 ± 0.022 | 54.807 ± 1.686 |
+| no repair | 0.256 ± 0.008 | 0.018 ± 0.003 | 0.599 ± 0.018 | 57.944 ± 1.790 |
+| budget 10 ms | 0.258 ± 0.008 | 0.022 ± 0.004 | 0.597 ± 0.019 | 16.408 ± 0.620 |
+| budget 25 ms | 0.257 ± 0.007 | 0.021 ± 0.001 | 0.597 ± 0.019 | 32.036 ± 1.108 |
+| budget 100 ms | 0.255 ± 0.008 | 0.016 ± 0.002 | 0.599 ± 0.020 | 110.519 ± 3.134 |
+| alert window 10 s | 0.255 ± 0.009 | 0.018 ± 0.003 | 0.596 ± 0.021 | 58.191 ± 1.892 |
+| alert window 20 s | 0.257 ± 0.007 | 0.019 ± 0.003 | 0.599 ± 0.016 | 58.174 ± 1.822 |
+| oracle values | 0.229 ± 0.005 | 0.018 ± 0.001 | 0.540 ± 0.014 | 41.962 ± 2.988 |
+
+=== done (16:16)

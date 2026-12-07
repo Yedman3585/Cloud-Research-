@@ -1,0 +1,25 @@
+5183 epochs from 30 runs (f1-detectors, f2-botnet, f3-evasive, f4-surges, f5-infra); 240 s
+cross-fitted attack-flow estimates; 256 s
+4293 training and 890 validation epochs; x* solved; 288 s
+validation regret in the epoch model (exact values, lower is better):
+  alert formula (as recorded)  f1-detectors 0.0612  f2-botnet 0.0956  f3-evasive 0.1419  f4-surges 0.1041  f5-infra 0.1352
+  learned, fa 1e-3 (start)     f1-detectors 0.0334  f2-botnet 0.1320  f3-evasive 0.1470  f4-surges 0.0707  f5-infra 0.0777
+  step 10                      f1-detectors 0.0344  f2-botnet 0.1336  f3-evasive 0.1652  f4-surges 0.0311  f5-infra 0.0436
+    418 s
+  step 20                      f1-detectors 0.0350  f2-botnet 0.1308  f3-evasive 0.1526  f4-surges 0.0295  f5-infra 0.0462
+    522 s
+  step 30                      f1-detectors 0.0321  f2-botnet 0.1325  f3-evasive 0.1625  f4-surges 0.0392  f5-infra 0.0515
+    627 s
+  step 40                      f1-detectors 0.0315  f2-botnet 0.1250  f3-evasive 0.1557  f4-surges 0.0413  f5-infra 0.0436
+    733 s
+  step 50                      f1-detectors 0.0284  f2-botnet 0.1178  f3-evasive 0.1510  f4-surges 0.0304  f5-infra 0.0456
+    840 s
+  step 60                      f1-detectors 0.0309  f2-botnet 0.1172  f3-evasive 0.1527  f4-surges 0.0307  f5-infra 0.0488
+    946 s
+  step 70                      f1-detectors 0.0306  f2-botnet 0.1176  f3-evasive 0.1570  f4-surges 0.0328  f5-infra 0.0493
+    1052 s
+  step 80                      f1-detectors 0.0290  f2-botnet 0.1176  f3-evasive 0.1484  f4-surges 0.0300  f5-infra 0.0469
+    1157 s
+kept the weights with the lowest validation regret (0.0744)
+weights: bias s=-0.02 l=-6.96, flood s=+0.00 l=+0.04, prefilter_score s=+0.01 l=+0.07, log_flows s=-0.11 l=+0.11, log_packets s=+0.05 l=+0.05, criticality s=-0.24 l=+0.12, deadline_s s=-0.02 l=-0.08, share_10 s=+0.02 l=+0.04, share_20 s=+0.03 l=-0.01, share_40 s=+0.07 l=+0.01, z_10 s=-0.01 l=-0.04, z_20 s=+0.02 l=+0.07, z_40 s=+0.02 l=-0.08, log_alerts_40 s=-0.04 l=-0.03, log_expected_false_40 s=-0.12 l=+0.05, log_attack s=+0.10 l=+0.05, device_camera s=+0.01 l=-0.09, device_hub s=+0.04 l=+0.04, device_sensor s=+0.06 l=-0.05, nb_share_40 s=+0.03 l=-0.00, log_bytes_per_packet s=-0.03 l=-0.09
+/Users/yedige.mussabayev/Documents/ChatGPT/mahmud/artifacts/models/dfl2.json

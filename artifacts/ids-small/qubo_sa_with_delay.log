@@ -1,0 +1,27 @@
+Initialising...
+1.20 : edge : Received tuple 0with tupleType = IDS_0	| Source : ids-driver|Dest : edge
+1.20 : edge : Received tuple 1with tupleType = IDS_1	| Source : ids-driver|Dest : edge
+1.20 : edge : Received tuple 2with tupleType = IDS_2	| Source : ids-driver|Dest : edge
+1.20 : edge : Executing tuple on module ids_edge
+1.20 : edge : Received tuple 3with tupleType = IDS_3	| Source : ids-driver|Dest : edge
+1.20 : edge : Received tuple 4with tupleType = IDS_4	| Source : ids-driver|Dest : edge
+1.20 : edge : Received tuple 5with tupleType = IDS_5	| Source : ids-driver|Dest : edge
+1.27 : fog : Received tuple 0with tupleType = IDS_0	| Source : edge|Dest : fog
+1.27 : fog : Executing tuple on module ids_fog
+1.37 : fog : Received tuple 1with tupleType = IDS_1	| Source : edge|Dest : fog
+1.52 : fog : Received tuple 3with tupleType = IDS_3	| Source : edge|Dest : fog
+1.60 : fog : Received tuple 4with tupleType = IDS_4	| Source : edge|Dest : fog
+1.60 : fog : Executing tuple on module ids_fog
+1.65 : fog : Received tuple 5with tupleType = IDS_5	| Source : edge|Dest : fog
+1.65 : cloud : Received tuple 1with tupleType = IDS_1	| Source : fog|Dest : cloud
+1.65 : cloud : Executing tuple on module ids_cloud
+1.95 : fog : Completed execution of tuple 0on ids_fog
+1.95 : cloud : Received tuple 3with tupleType = IDS_3	| Source : fog|Dest : cloud
+1.95 : cloud : Executing tuple on module ids_cloud
+2.05 : cloud : Received tuple 5with tupleType = IDS_5	| Source : fog|Dest : cloud
+2.05 : cloud : Executing tuple on module ids_cloud
+2.20 : edge : Completed execution of tuple 2on ids_edge
+2.50 : cloud : Completed execution of tuple 1on ids_cloud
+2.78 : fog : Completed execution of tuple 4on ids_fog
+3.60 : cloud : Completed execution of tuple 3on ids_cloud
+3.65 : cloud : Completed execution of tuple 5on ids_cloud

@@ -1,0 +1,18 @@
+{
+ "all": {
+  "f3-evasive/flood": {
+   "tasks": 10564,
+   "mae_model": 0.28528281658937693,
+   "mae_formula": 58.495628184354025,
+   "spearman_model": 0.9997098700468177,
+   "spearman_formula": 0.43585413629427233
+  },
+  "f3-evasive/residual": {
+   "tasks": 5286,
+   "mae_model": 0.04736316896958768,
+   "mae_formula": 3.110887669622298,
+   "spearman_model": 0.2811634826859431,
+   "spearman_formula": -0.03334733617571817
+  }
+ }
+}

@@ -449,3 +449,28 @@ Captions must follow section 8, item 2.
 - Config SHA-256 of `ids-place-smokescreen-x3.json` equals the value in the main and drift manifests and in the bounds JSON.
 - Bounds JSON: gateway-scope fluid LP 0.04683 (3,645 s) and PS-window 0.00766 (3,550 s).
 - Appendix A means recomputed from `artifacts/robustness/runs.jsonl`.
+
+## 16. Additional artifacts added to the repository (7 December 2026)
+
+These directories existed in the working copy but were previously excluded by `.gitignore`. They are now tracked.
+
+| Path | Content | Seeds |
+|---|---|---|
+| `artifacts/learning-ifogsim/runs.jsonl` | iFogSim, base and drift: `ps-anneal-dfl-loo`, `ps-anneal-learned-loo`, `ps-anneal-oracle-value`, `ps-anneal-alerts` (+ fa-weight and 10 ms budget variants) | 20 (`2–6, 27–41`) |
+| `artifacts/families-ifogsim/runs.jsonl` | iFogSim, F1/F3/F4: `ps-anneal-dfl2-loo`, `ps-anneal-learned2-loo`, `ps-anneal-adaptive`, oracle, alerts | 20 |
+| `artifacts/robustness-ifogsim/runs.jsonl` | iFogSim: drift, extract-1us, large, separation-5 for greedy-v2, value-greedy-alerts, ps-anneal-alerts; SA-TOCA and oracle on drift only | 20 (`ps-anneal`: 5) |
+| `artifacts/models/` | DFL/DFL2 weights (`*.json`), GBM value models (`*.pkl`), training reports | train seeds 7–16 |
+| `artifacts/calibration/`, `artifacts/tonot-detectors/` | CICIoT and TON-IoT MLP detectors, metrics, timing, traffic, extract-cost | n/a |
+| `artifacts/specialist-eval/`, `coldstart/`, `hand-tuning/`, `oracle-20/`, `decision-time/`, `ps-eval-*`, `smokescreen*/`, `runs/` | Supporting and earlier experiments | see each `summary.md`/`runs.jsonl` |
+| `artifacts/*.log` | Run and training logs (night-runs 1–7, train-*, tune-satoca-*) | n/a |
+| `docs/train_test_network.csv` | Raw TON-IoT network flow table used for calibration | n/a |
+
+Seed counts by evidence source (do not mix in the paper):
+
+- iFogSim main, drift, alert ablation, TON current, `learning-ifogsim`, `families-ifogsim`, `robustness-ifogsim`: 20 seeds.
+- Python-engine `artifacts/robustness`, `robustness-tonot`, `baselines`, `families`: 5 seeds (`2–6`).
+- CICIoT external baselines in `artifacts/baselines`: `fog-qiea` and `qiea-ps` on base only; `sa-toca` on base, load-x2, extract-1us, drift.
+
+### Data availability
+
+`artifacts/value-data/` (about 500 MB of gzipped epoch/task training data, seeds 7–26 and per-family seeds 7–16) is not in git. It is regenerated deterministically by `scripts/collect_values.py` and consumed by `scripts/train_values.py` and `scripts/train_dfl.py`. The public CICIoT2023 and TON-IoT sources are not redistributed (`data/`).

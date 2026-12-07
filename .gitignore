@@ -1,25 +1,15 @@
 .venv/
 __pycache__/
 *.py[cod]
+*.nbi
+*.nbc
 *.egg-info/
 .DS_Store
+.idea/
 vendor/
 build/
 tmp/
-artifacts/*
-!artifacts/.gitkeep
-!artifacts/robustness/
-!artifacts/robustness-tonot/
-!artifacts/diagnostic/
-!artifacts/baselines/
-!artifacts/families/
-!artifacts/ps-fidelity-smokescreen/
-!artifacts/ps-fidelity-ifogsim/
-!artifacts/ifogsim-refresh-base/
-!artifacts/ifogsim-main-20/
-!artifacts/ifogsim-drift-20/
-!artifacts/tonot-ifogsim-current-20/
-!artifacts/overnight-next/
-!artifacts/ifogsim-alert-ablation-20/
-!artifacts/bounds-smokescreen/
+# public datasets (not redistributed here)
 data/
+# large regenerable training data (see docs/paper-source-of-truth.md, "Data availability")
+artifacts/value-data/

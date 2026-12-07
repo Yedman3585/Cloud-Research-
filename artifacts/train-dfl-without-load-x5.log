@@ -1,0 +1,25 @@
+4169 epochs from 24 runs (base, load-x1, separation-5, drift); 145 s
+cross-fitted attack-flow estimates; 165 s
+3484 training and 685 validation epochs; x* solved; 190 s
+validation regret in the epoch model (exact values, lower is better):
+  alert formula (as recorded)  base 0.0578  drift 0.0631  load-x1 0.0153  separation-5 0.0872
+  learned, fa 1e-3 (start)     base 0.0633  drift 0.0674  load-x1 0.0204  separation-5 0.0687
+  step 10                      base 0.0626  drift 0.0638  load-x1 0.0155  separation-5 0.0604
+    287 s
+  step 20                      base 0.0544  drift 0.0558  load-x1 0.0184  separation-5 0.0584
+    370 s
+  step 30                      base 0.0582  drift 0.0611  load-x1 0.0183  separation-5 0.0462
+    453 s
+  step 40                      base 0.0556  drift 0.0591  load-x1 0.0134  separation-5 0.0450
+    533 s
+  step 50                      base 0.0550  drift 0.0578  load-x1 0.0136  separation-5 0.0462
+    617 s
+  step 60                      base 0.0563  drift 0.0553  load-x1 0.0147  separation-5 0.0491
+    700 s
+  step 70                      base 0.0567  drift 0.0586  load-x1 0.0144  separation-5 0.0474
+    785 s
+  step 80                      base 0.0563  drift 0.0611  load-x1 0.0146  separation-5 0.0471
+    867 s
+kept the weights with the lowest validation regret (0.0432)
+weights: bias s=+0.01 l=-7.03, flood s=-0.08 l=+0.05, prefilter_score s=-0.09 l=+0.06, log_flows s=+0.02 l=+0.03, log_packets s=-0.08 l=+0.06, criticality s=-0.19 l=+0.05, deadline_s s=-0.01 l=-0.11, share_10 s=+0.17 l=-0.07, share_20 s=+0.04 l=-0.07, share_40 s=+0.07 l=-0.00, z_10 s=+0.12 l=-0.03, z_20 s=+0.17 l=-0.02, z_40 s=+0.02 l=+0.03, log_alerts_40 s=-0.02 l=+0.08, log_expected_false_40 s=-0.11 l=+0.03, log_attack s=+0.03 l=+0.05
+/Users/yedige.mussabayev/Documents/ChatGPT/mahmud/artifacts/models/dfl-without-load-x5.json

@@ -1,0 +1,98 @@
+[1/309] Backdoor_Malware: 3200 rows kept of 3218
+[5/309] BenignTraffic: 20000 rows kept of 1098191
+[6/309] BrowserHijacking: 5800 rows kept of 5859
+[7/309] CommandInjection: 5400 rows kept of 5409
+[20/309] DDoS-ACK_Fragmentation: 20000 rows kept of 285075
+[21/309] DDoS-HTTP_Flood: 20000 rows kept of 28790
+[48/309] DDoS-ICMP_Flood: 20000 rows kept of 7200501
+[68/309] DDoS-ICMP_Fragmentation: 20000 rows kept of 452490
+[84/309] DDoS-PSHACK_FLOOD: 20000 rows kept of 4094772
+[100/309] DDoS-RSTFINFLOOD: 20000 rows kept of 4045279
+[116/309] DDoS-SYN_Flood: 20000 rows kept of 4059179
+[117/309] DDoS-SlowLoris: 20000 rows kept of 23426
+[131/309] DDoS-SynonymousIP_Flood: 20000 rows kept of 3598133
+[149/309] DDoS-TCP_Flood: 20000 rows kept of 4497649
+[170/309] DDoS-UDP_Flood: 20000 rows kept of 5412231
+[183/309] DDoS-UDP_Fragmentation: 20000 rows kept of 286925
+[184/309] DNS_Spoofing: 20000 rows kept of 178898
+[185/309] DictionaryBruteForce: 13000 rows kept of 13064
+[187/309] DoS-HTTP_Flood: 20000 rows kept of 71861
+[195/309] DoS-SYN_Flood: 20000 rows kept of 2028836
+[206/309] DoS-TCP_Flood: 20000 rows kept of 2671430
+[223/309] DoS-UDP_Flood: 20000 rows kept of 3072993
+[225/309] MITM-ArpSpoofing: 20000 rows kept of 307560
+[254/309] Mirai-greeth_flood: 20000 rows kept of 991834
+[276/309] Mirai-greip_flood: 20000 rows kept of 751646
+[301/309] Mirai-udpplain: 20000 rows kept of 890574
+[302/309] Recon-HostDiscovery: 20000 rows kept of 134378
+[303/309] Recon-OSScan: 20000 rows kept of 98259
+[304/309] Recon-PingSweep: 2200 rows kept of 2262
+[305/309] Recon-PortScan: 20000 rows kept of 82284
+[306/309] SqlInjection: 5200 rows kept of 5245
+[307/309] Uploading_Attack: 1200 rows kept of 1252
+[308/309] VulnerabilityScan: 20000 rows kept of 373351
+[309/309] XSS: 3800 rows kept of 3846
+{
+  "benign": 20000,
+  "ddos": 240000,
+  "dos": 80000,
+  "mirai": 60000,
+  "recon": 82200,
+  "spoofing": 40000,
+  "web": 24600,
+  "bruteforce": 13000
+}
+light epoch 1/15: loss 1.0964, val balanced accuracy 0.6713
+light epoch 2/15: loss 0.8193, val balanced accuracy 0.6819
+light epoch 3/15: loss 0.7902, val balanced accuracy 0.6978
+light epoch 4/15: loss 0.7716, val balanced accuracy 0.7029
+light epoch 5/15: loss 0.7564, val balanced accuracy 0.7042
+light epoch 6/15: loss 0.7395, val balanced accuracy 0.7094
+light epoch 7/15: loss 0.7248, val balanced accuracy 0.7199
+light epoch 8/15: loss 0.7119, val balanced accuracy 0.7222
+light epoch 9/15: loss 0.7021, val balanced accuracy 0.7219
+light epoch 10/15: loss 0.6937, val balanced accuracy 0.7283
+light epoch 11/15: loss 0.6855, val balanced accuracy 0.7286
+light epoch 12/15: loss 0.6801, val balanced accuracy 0.7253
+light epoch 13/15: loss 0.6752, val balanced accuracy 0.7338
+light epoch 14/15: loss 0.6715, val balanced accuracy 0.7347
+light epoch 15/15: loss 0.6685, val balanced accuracy 0.7348
+{
+  "recall": {
+    "ddos": 1.0,
+    "dos": 1.0,
+    "mirai": 1.0,
+    "recon": 0.854940186087727,
+    "spoofing": 0.8502702702702702,
+    "web": 0.8708392603129446,
+    "bruteforce": 0.8564564564564564
+  },
+  "benign_fpr": 0.25585585585585585,
+  "balanced_accuracy": 0.7158097743990756
+}
+full epoch 1/10: loss 0.8116, val balanced accuracy 0.7518
+full epoch 2/10: loss 0.5053, val balanced accuracy 0.7709
+full epoch 3/10: loss 0.4417, val balanced accuracy 0.7857
+full epoch 4/10: loss 0.3914, val balanced accuracy 0.7905
+full epoch 5/10: loss 0.3639, val balanced accuracy 0.7958
+full epoch 6/10: loss 0.3412, val balanced accuracy 0.8103
+full epoch 7/10: loss 0.3239, val balanced accuracy 0.8164
+full epoch 8/10: loss 0.3072, val balanced accuracy 0.8221
+full epoch 9/10: loss 0.2998, val balanced accuracy 0.8212
+full epoch 10/10: loss 0.2880, val balanced accuracy 0.8211
+{
+  "recall": {
+    "ddos": 0.99996996996997,
+    "dos": 1.0,
+    "mirai": 1.0,
+    "recon": 0.8435976960567124,
+    "spoofing": 0.8627027027027027,
+    "web": 0.9169274537695591,
+    "bruteforce": 0.9087087087087087
+  },
+  "benign_fpr": 0.12684684684684686,
+  "balanced_accuracy": 0.8044084939123766
+}
+light: fixed 25.7 us + 0.149 us/flow (R2 0.9927), load 5.7 ms, weights 0.019 MB, peak RSS increase 4.9 MB
+full: fixed 161.3 us + 12.341 us/flow (R2 0.9987), load 2.5 ms, weights 0.139 MB, peak RSS increase 34.4 MB
+Wrote configs/calibration-mac.json and calibrated configs.

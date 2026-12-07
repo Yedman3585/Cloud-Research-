@@ -1,0 +1,283 @@
+
+=== A. adaptive alert formula (21:37)
+175 runs kept, 50 to do
+[1/50] f1-detectors           ps-anneal-adaptive     seed 2 objective 0.2849 (34 s)
+[2/50] f1-detectors           ps-anneal-adaptive     seed 3 objective 0.2805 (36 s)
+[3/50] f1-detectors           ps-anneal-adaptive     seed 4 objective 0.2903 (34 s)
+[4/50] f1-detectors           ps-anneal-adaptive     seed 5 objective 0.2637 (34 s)
+[5/50] f1-detectors           ps-anneal-adaptive     seed 6 objective 0.2754 (34 s)
+[6/50] f1-detectors           ps-anneal-adaptive@fa_weight=0.001 seed 2 objective 0.2838 (33 s)
+[7/50] f1-detectors           ps-anneal-adaptive@fa_weight=0.001 seed 3 objective 0.2909 (35 s)
+[8/50] f1-detectors           ps-anneal-adaptive@fa_weight=0.001 seed 4 objective 0.3040 (34 s)
+[9/50] f1-detectors           ps-anneal-adaptive@fa_weight=0.001 seed 5 objective 0.2698 (34 s)
+[10/50] f1-detectors           ps-anneal-adaptive@fa_weight=0.001 seed 6 objective 0.2831 (34 s)
+[11/50] f2-botnet              ps-anneal-adaptive     seed 2 objective 0.3611 (33 s)
+[12/50] f2-botnet              ps-anneal-adaptive     seed 3 objective 0.3713 (35 s)
+[13/50] f2-botnet              ps-anneal-adaptive     seed 4 objective 0.4003 (34 s)
+[14/50] f2-botnet              ps-anneal-adaptive     seed 5 objective 0.3409 (35 s)
+[15/50] f2-botnet              ps-anneal-adaptive     seed 6 objective 0.3624 (34 s)
+[16/50] f2-botnet              ps-anneal-adaptive@fa_weight=0.001 seed 2 objective 0.3729 (33 s)
+[17/50] f2-botnet              ps-anneal-adaptive@fa_weight=0.001 seed 3 objective 0.3734 (35 s)
+[18/50] f2-botnet              ps-anneal-adaptive@fa_weight=0.001 seed 4 objective 0.4012 (34 s)
+[19/50] f2-botnet              ps-anneal-adaptive@fa_weight=0.001 seed 5 objective 0.3484 (35 s)
+[20/50] f2-botnet              ps-anneal-adaptive@fa_weight=0.001 seed 6 objective 0.3770 (34 s)
+[21/50] f3-evasive             ps-anneal-adaptive     seed 2 objective 0.3944 (33 s)
+[22/50] f3-evasive             ps-anneal-adaptive     seed 3 objective 0.4300 (34 s)
+[23/50] f3-evasive             ps-anneal-adaptive     seed 4 objective 0.4081 (34 s)
+[24/50] f3-evasive             ps-anneal-adaptive     seed 5 objective 0.4040 (34 s)
+[25/50] f3-evasive             ps-anneal-adaptive     seed 6 objective 0.4103 (34 s)
+[26/50] f3-evasive             ps-anneal-adaptive@fa_weight=0.001 seed 2 objective 0.4532 (33 s)
+[27/50] f3-evasive             ps-anneal-adaptive@fa_weight=0.001 seed 3 objective 0.4709 (34 s)
+[28/50] f3-evasive             ps-anneal-adaptive@fa_weight=0.001 seed 4 objective 0.4511 (34 s)
+[29/50] f3-evasive             ps-anneal-adaptive@fa_weight=0.001 seed 5 objective 0.4397 (34 s)
+[30/50] f3-evasive             ps-anneal-adaptive@fa_weight=0.001 seed 6 objective 0.4522 (34 s)
+[31/50] f4-surges              ps-anneal-adaptive     seed 2 objective 0.3644 (34 s)
+[32/50] f4-surges              ps-anneal-adaptive     seed 3 objective 0.3411 (37 s)
+[33/50] f4-surges              ps-anneal-adaptive     seed 4 objective 0.3553 (37 s)
+[34/50] f4-surges              ps-anneal-adaptive     seed 5 objective 0.3581 (37 s)
+[35/50] f4-surges              ps-anneal-adaptive     seed 6 objective 0.3254 (36 s)
+[36/50] f4-surges              ps-anneal-adaptive@fa_weight=0.001 seed 2 objective 0.3569 (34 s)
+[37/50] f4-surges              ps-anneal-adaptive@fa_weight=0.001 seed 3 objective 0.3401 (36 s)
+[38/50] f4-surges              ps-anneal-adaptive@fa_weight=0.001 seed 4 objective 0.3690 (36 s)
+[39/50] f4-surges              ps-anneal-adaptive@fa_weight=0.001 seed 6 objective 0.3257 (36 s)
+[40/50] f4-surges              ps-anneal-adaptive@fa_weight=0.001 seed 5 objective 0.3393 (36 s)
+[41/50] f5-infra               ps-anneal-adaptive     seed 2 objective 0.2742 (24 s)
+[42/50] f5-infra               ps-anneal-adaptive     seed 3 objective 0.0438 (35 s)
+[43/50] f5-infra               ps-anneal-adaptive     seed 4 objective 0.0742 (37 s)
+[44/50] f5-infra               ps-anneal-adaptive     seed 5 objective 0.0747 (36 s)
+[45/50] f5-infra               ps-anneal-adaptive@fa_weight=0.001 seed 2 objective 0.2783 (24 s)
+[46/50] f5-infra               ps-anneal-adaptive     seed 6 objective 0.3278 (35 s)
+[47/50] f5-infra               ps-anneal-adaptive@fa_weight=0.001 seed 3 objective 0.0408 (34 s)
+[48/50] f5-infra               ps-anneal-adaptive@fa_weight=0.001 seed 4 objective 0.0787 (37 s)
+[49/50] f5-infra               ps-anneal-adaptive@fa_weight=0.001 seed 5 objective 0.0766 (36 s)
+[50/50] f5-infra               ps-anneal-adaptive@fa_weight=0.001 seed 6 objective 0.3308 (35 s)
+## Variants (one parameter changed from x3)
+
+| Variant | greedy-v2 | value-greedy-alerts | ps-anneal-alerts | ps-anneal-alerts − value-greedy-alerts (paired) |
+|---|---|---|---|---|
+| f1-detectors | 0.399 ± 0.003 | — | 0.349 ± 0.040 | — |
+| f2-botnet | 0.442 ± 0.032 | — | 0.356 ± 0.029 | — |
+| f3-evasive | 0.465 ± 0.055 | — | 0.318 ± 0.017 | — |
+| f4-surges | 0.512 ± 0.021 | — | 0.379 ± 0.018 | — |
+| f5-infra | 0.269 ± 0.179 | — | 0.160 ± 0.170 | — |
+
+## Ablations of ps-anneal-alerts (x3)
+
+| Change | Objective | Missed low-rate | Missed flood | Decision, ms |
+|---|---|---|---|---|
+| none | — | — | — | — |
+| ps-anneal (no alerts) | — | — | — | — |
+| no pruning | — | — | — | — |
+| no repair | — | — | — | — |
+| budget 10 ms | — | — | — | — |
+| budget 25 ms | — | — | — | — |
+| budget 100 ms | — | — | — | — |
+| alert window 10 s | — | — | — | — |
+| alert window 20 s | — | — | — | — |
+| oracle values | — | — | — | — |
+390 runs kept, 50 to do
+[1/50] base                   ps-anneal-adaptive     seed 2 objective 0.2531 (33 s)
+[2/50] base                   ps-anneal-adaptive     seed 3 objective 0.2595 (35 s)
+[3/50] base                   ps-anneal-adaptive     seed 4 objective 0.2612 (34 s)
+[4/50] base                   ps-anneal-adaptive     seed 5 objective 0.2488 (34 s)
+[5/50] base                   ps-anneal-adaptive     seed 6 objective 0.2585 (34 s)
+[6/50] base                   ps-anneal-adaptive@fa_weight=0.001 seed 2 objective 0.2541 (33 s)
+[7/50] base                   ps-anneal-adaptive@fa_weight=0.001 seed 3 objective 0.2571 (35 s)
+[8/50] base                   ps-anneal-adaptive@fa_weight=0.001 seed 4 objective 0.2672 (34 s)
+[9/50] base                   ps-anneal-adaptive@fa_weight=0.001 seed 6 objective 0.2598 (34 s)
+[10/50] base                   ps-anneal-adaptive@fa_weight=0.001 seed 5 objective 0.2539 (34 s)
+[11/50] load-x1                ps-anneal-adaptive     seed 2 objective 0.0860 (33 s)
+[12/50] load-x1                ps-anneal-adaptive     seed 3 objective 0.0805 (35 s)
+[13/50] load-x1                ps-anneal-adaptive     seed 4 objective 0.0797 (34 s)
+[14/50] load-x1                ps-anneal-adaptive     seed 5 objective 0.0922 (35 s)
+[15/50] load-x1                ps-anneal-adaptive     seed 6 objective 0.0902 (34 s)
+[16/50] load-x1                ps-anneal-adaptive@fa_weight=0.001 seed 2 objective 0.0909 (33 s)
+[17/50] load-x1                ps-anneal-adaptive@fa_weight=0.001 seed 3 objective 0.0812 (35 s)
+[18/50] load-x1                ps-anneal-adaptive@fa_weight=0.001 seed 4 objective 0.0907 (34 s)
+[19/50] load-x1                ps-anneal-adaptive@fa_weight=0.001 seed 5 objective 0.0802 (35 s)
+[20/50] load-x1                ps-anneal-adaptive@fa_weight=0.001 seed 6 objective 0.0907 (34 s)
+[21/50] load-x5                ps-anneal-adaptive     seed 2 objective 0.3600 (34 s)
+[22/50] load-x5                ps-anneal-adaptive     seed 3 objective 0.3752 (36 s)
+[23/50] load-x5                ps-anneal-adaptive     seed 4 objective 0.3768 (36 s)
+[24/50] load-x5                ps-anneal-adaptive     seed 5 objective 0.3556 (36 s)
+[25/50] load-x5                ps-anneal-adaptive     seed 6 objective 0.3718 (36 s)
+[26/50] load-x5                ps-anneal-adaptive@fa_weight=0.001 seed 2 objective 0.3665 (34 s)
+[27/50] load-x5                ps-anneal-adaptive@fa_weight=0.001 seed 3 objective 0.3731 (36 s)
+[28/50] load-x5                ps-anneal-adaptive@fa_weight=0.001 seed 4 objective 0.3728 (36 s)
+[29/50] load-x5                ps-anneal-adaptive@fa_weight=0.001 seed 5 objective 0.3706 (36 s)
+[30/50] load-x5                ps-anneal-adaptive@fa_weight=0.001 seed 6 objective 0.3710 (36 s)
+[31/50] separation-5           ps-anneal-adaptive     seed 2 objective 0.3387 (32 s)
+[32/50] separation-5           ps-anneal-adaptive     seed 3 objective 0.3608 (35 s)
+[33/50] separation-5           ps-anneal-adaptive     seed 4 objective 0.3604 (34 s)
+[34/50] separation-5           ps-anneal-adaptive     seed 5 objective 0.3493 (34 s)
+[35/50] separation-5           ps-anneal-adaptive     seed 6 objective 0.3643 (34 s)
+[36/50] separation-5           ps-anneal-adaptive@fa_weight=0.001 seed 2 objective 0.3528 (32 s)
+[37/50] separation-5           ps-anneal-adaptive@fa_weight=0.001 seed 3 objective 0.3617 (34 s)
+[38/50] separation-5           ps-anneal-adaptive@fa_weight=0.001 seed 4 objective 0.3691 (34 s)
+[39/50] separation-5           ps-anneal-adaptive@fa_weight=0.001 seed 5 objective 0.3495 (34 s)
+[40/50] separation-5           ps-anneal-adaptive@fa_weight=0.001 seed 6 objective 0.3688 (34 s)
+[41/50] drift                  ps-anneal-adaptive     seed 2 objective 0.3309 (34 s)
+[42/50] drift                  ps-anneal-adaptive     seed 3 objective 0.3314 (36 s)
+[43/50] drift                  ps-anneal-adaptive     seed 4 objective 0.3371 (36 s)
+[44/50] drift                  ps-anneal-adaptive     seed 5 objective 0.3378 (35 s)
+[45/50] drift                  ps-anneal-adaptive     seed 6 objective 0.3344 (36 s)
+[46/50] drift                  ps-anneal-adaptive@fa_weight=0.001 seed 2 objective 0.3402 (34 s)
+[47/50] drift                  ps-anneal-adaptive@fa_weight=0.001 seed 4 objective 0.3393 (36 s)
+[48/50] drift                  ps-anneal-adaptive@fa_weight=0.001 seed 3 objective 0.3396 (36 s)
+[49/50] drift                  ps-anneal-adaptive@fa_weight=0.001 seed 5 objective 0.3368 (35 s)
+[50/50] drift                  ps-anneal-adaptive@fa_weight=0.001 seed 6 objective 0.3414 (36 s)
+## Variants (one parameter changed from x3)
+
+| Variant | greedy-v2 | value-greedy-alerts | ps-anneal-alerts | ps-anneal-alerts − value-greedy-alerts (paired) |
+|---|---|---|---|---|
+| base | 0.386 ± 0.007 | 0.321 ± 0.013 | 0.255 ± 0.008 | -0.066 ± 0.019 |
+| load-x1 | 0.167 ± 0.012 | 0.200 ± 0.019 | 0.086 ± 0.008 | -0.113 ± 0.023 |
+| load-x1.5 | 0.245 ± 0.015 | 0.231 ± 0.015 | 0.094 ± 0.008 | -0.137 ± 0.017 |
+| load-x2 | 0.309 ± 0.013 | 0.252 ± 0.007 | 0.149 ± 0.010 | -0.103 ± 0.010 |
+| load-x2.5 | 0.349 ± 0.018 | 0.275 ± 0.008 | 0.199 ± 0.010 | -0.076 ± 0.011 |
+| load-x4 | 0.424 ± 0.016 | 0.368 ± 0.015 | 0.340 ± 0.007 | -0.027 ± 0.014 |
+| load-x5 | 0.456 ± 0.015 | 0.412 ± 0.010 | 0.379 ± 0.007 | -0.033 ± 0.009 |
+| extract-1us | 0.408 ± 0.016 | 0.323 ± 0.019 | 0.088 ± 0.010 | -0.235 ± 0.019 |
+| extract-3us | 0.411 ± 0.012 | 0.347 ± 0.010 | 0.154 ± 0.009 | -0.193 ± 0.006 |
+| separation-0 | 0.353 ± 0.005 | 0.285 ± 0.014 | 0.251 ± 0.008 | -0.034 ± 0.015 |
+| separation-5 | 0.497 ± 0.015 | 0.421 ± 0.016 | 0.350 ± 0.010 | -0.071 ± 0.016 |
+| large | 0.378 ± 0.006 | 0.315 ± 0.005 | 0.260 ± 0.003 | -0.055 ± 0.005 |
+| drift | — | — | — | — |
+
+## Ablations of ps-anneal-alerts (x3)
+
+| Change | Objective | Missed low-rate | Missed flood | Decision, ms |
+|---|---|---|---|---|
+| none | 0.255 ± 0.008 | 0.018 ± 0.002 | 0.597 ± 0.017 | 58.378 ± 2.292 |
+| ps-anneal (no alerts) | 0.341 ± 0.010 | 0.216 ± 0.013 | 0.519 ± 0.013 | 60.078 ± 2.324 |
+| no pruning | 0.256 ± 0.008 | 0.018 ± 0.002 | 0.598 ± 0.022 | 54.807 ± 1.686 |
+| no repair | 0.256 ± 0.008 | 0.018 ± 0.003 | 0.599 ± 0.018 | 57.944 ± 1.790 |
+| budget 10 ms | 0.258 ± 0.008 | 0.022 ± 0.004 | 0.597 ± 0.019 | 16.408 ± 0.620 |
+| budget 25 ms | 0.257 ± 0.007 | 0.021 ± 0.001 | 0.597 ± 0.019 | 32.036 ± 1.108 |
+| budget 100 ms | 0.255 ± 0.008 | 0.016 ± 0.002 | 0.599 ± 0.020 | 110.519 ± 3.134 |
+| alert window 10 s | 0.255 ± 0.009 | 0.018 ± 0.003 | 0.596 ± 0.021 | 58.191 ± 1.892 |
+| alert window 20 s | 0.257 ± 0.007 | 0.019 ± 0.003 | 0.599 ± 0.016 | 58.174 ± 1.822 |
+| oracle values | 0.229 ± 0.005 | 0.018 ± 0.001 | 0.540 ± 0.014 | 41.962 ± 2.988 |
+
+=== B. decision-focused weights, feature set v2, on the families (22:06)
+--- artifacts/train-dfl2-without-f1-detectors.log
+  step 70                      f2-botnet 0.1231  f3-evasive 0.1619  f4-surges 0.0409  f5-infra 0.0515
+    1056 s
+  step 80                      f2-botnet 0.1205  f3-evasive 0.1357  f4-surges 0.0459  f5-infra 0.0509
+    1164 s
+kept the weights with the lowest validation regret (0.0883)
+/Users/yedige.mussabayev/Documents/ChatGPT/mahmud/artifacts/models/dfl2-without-f1-detectors.json
+--- artifacts/train-dfl2-without-f2-botnet.log
+  step 70                      f1-detectors 0.0287  f3-evasive 0.1531  f4-surges 0.0390  f5-infra 0.0502
+    978 s
+  step 80                      f1-detectors 0.0274  f3-evasive 0.1715  f4-surges 0.0357  f5-infra 0.0466
+    1082 s
+kept the weights with the lowest validation regret (0.0678)
+/Users/yedige.mussabayev/Documents/ChatGPT/mahmud/artifacts/models/dfl2-without-f2-botnet.json
+--- artifacts/train-dfl2-without-f3-evasive.log
+  step 70                      f1-detectors 0.0290  f2-botnet 0.1228  f4-surges 0.0466  f5-infra 0.0488
+    994 s
+  step 80                      f1-detectors 0.0284  f2-botnet 0.1217  f4-surges 0.0360  f5-infra 0.0522
+    1099 s
+kept the weights with the lowest validation regret (0.0596)
+/Users/yedige.mussabayev/Documents/ChatGPT/mahmud/artifacts/models/dfl2-without-f3-evasive.json
+--- artifacts/train-dfl2-without-f4-surges.log
+  step 70                      f1-detectors 0.0305  f2-botnet 0.1254  f3-evasive 0.1592  f5-infra 0.0420
+    784 s
+  step 80                      f1-detectors 0.0329  f2-botnet 0.1236  f3-evasive 0.1525  f5-infra 0.0411
+    870 s
+kept the weights with the lowest validation regret (0.0875)
+/Users/yedige.mussabayev/Documents/ChatGPT/mahmud/artifacts/models/dfl2-without-f4-surges.json
+--- artifacts/train-dfl2-without-f5-infra.log
+  step 70                      f1-detectors 0.0338  f2-botnet 0.1194  f3-evasive 0.1696  f4-surges 0.0323
+    902 s
+  step 80                      f1-detectors 0.0331  f2-botnet 0.1174  f3-evasive 0.1559  f4-surges 0.0303
+    1003 s
+kept the weights with the lowest validation regret (0.0842)
+/Users/yedige.mussabayev/Documents/ChatGPT/mahmud/artifacts/models/dfl2-without-f5-infra.json
+--- artifacts/train-dfl2.log
+  step 70                      f1-detectors 0.0306  f2-botnet 0.1176  f3-evasive 0.1570  f4-surges 0.0328  f5-infra 0.0493
+    1052 s
+  step 80                      f1-detectors 0.0290  f2-botnet 0.1176  f3-evasive 0.1484  f4-surges 0.0300  f5-infra 0.0469
+    1157 s
+kept the weights with the lowest validation regret (0.0744)
+/Users/yedige.mussabayev/Documents/ChatGPT/mahmud/artifacts/models/dfl2.json
+
+=== C. evaluate, seeds 2-6 (23:01)
+225 runs kept, 50 to do
+[1/50] f1-detectors           ps-anneal-dfl2         seed 2 objective 0.2550 (34 s)
+[2/50] f1-detectors           ps-anneal-dfl2         seed 3 objective 0.2611 (36 s)
+[3/50] f1-detectors           ps-anneal-dfl2         seed 4 objective 0.2729 (36 s)
+[4/50] f1-detectors           ps-anneal-dfl2         seed 5 objective 0.2519 (36 s)
+[5/50] f1-detectors           ps-anneal-dfl2         seed 6 objective 0.2671 (35 s)
+[6/50] f1-detectors           ps-anneal-dfl2-loo     seed 2 objective 0.3082 (34 s)
+[7/50] f1-detectors           ps-anneal-dfl2-loo     seed 3 objective 0.3171 (36 s)
+[8/50] f1-detectors           ps-anneal-dfl2-loo     seed 4 objective 0.3660 (36 s)
+[9/50] f1-detectors           ps-anneal-dfl2-loo     seed 6 objective 0.3620 (35 s)
+[10/50] f1-detectors           ps-anneal-dfl2-loo     seed 5 objective 0.3096 (36 s)
+[11/50] f2-botnet              ps-anneal-dfl2         seed 2 objective 0.3526 (34 s)
+[12/50] f2-botnet              ps-anneal-dfl2         seed 3 objective 0.3619 (36 s)
+[13/50] f2-botnet              ps-anneal-dfl2         seed 4 objective 0.3908 (36 s)
+[14/50] f2-botnet              ps-anneal-dfl2         seed 5 objective 0.3304 (36 s)
+[15/50] f2-botnet              ps-anneal-dfl2         seed 6 objective 0.3560 (36 s)
+[16/50] f2-botnet              ps-anneal-dfl2-loo     seed 2 objective 0.3569 (34 s)
+[17/50] f2-botnet              ps-anneal-dfl2-loo     seed 3 objective 0.3625 (36 s)
+[18/50] f2-botnet              ps-anneal-dfl2-loo     seed 4 objective 0.3877 (36 s)
+[19/50] f2-botnet              ps-anneal-dfl2-loo     seed 5 objective 0.3372 (36 s)
+[20/50] f2-botnet              ps-anneal-dfl2-loo     seed 6 objective 0.3563 (36 s)
+[21/50] f3-evasive             ps-anneal-dfl2         seed 2 objective 0.3028 (34 s)
+[22/50] f3-evasive             ps-anneal-dfl2         seed 3 objective 0.3538 (36 s)
+[23/50] f3-evasive             ps-anneal-dfl2         seed 4 objective 0.3214 (35 s)
+[24/50] f3-evasive             ps-anneal-dfl2         seed 5 objective 0.3239 (36 s)
+[25/50] f3-evasive             ps-anneal-dfl2         seed 6 objective 0.3106 (35 s)
+[26/50] f3-evasive             ps-anneal-dfl2-loo     seed 2 objective 0.3185 (34 s)
+[27/50] f3-evasive             ps-anneal-dfl2-loo     seed 3 objective 0.3630 (36 s)
+[28/50] f3-evasive             ps-anneal-dfl2-loo     seed 4 objective 0.3297 (36 s)
+[29/50] f3-evasive             ps-anneal-dfl2-loo     seed 5 objective 0.3435 (36 s)
+[30/50] f3-evasive             ps-anneal-dfl2-loo     seed 6 objective 0.3193 (35 s)
+[31/50] f4-surges              ps-anneal-dfl2         seed 2 objective 0.3856 (36 s)
+[32/50] f4-surges              ps-anneal-dfl2         seed 3 objective 0.3922 (38 s)
+[33/50] f4-surges              ps-anneal-dfl2         seed 4 objective 0.3775 (38 s)
+[34/50] f4-surges              ps-anneal-dfl2         seed 5 objective 0.3637 (38 s)
+[35/50] f4-surges              ps-anneal-dfl2         seed 6 objective 0.3516 (37 s)
+[36/50] f4-surges              ps-anneal-dfl2-loo     seed 2 objective 0.3757 (36 s)
+[37/50] f4-surges              ps-anneal-dfl2-loo     seed 3 objective 0.3946 (38 s)
+[38/50] f4-surges              ps-anneal-dfl2-loo     seed 4 objective 0.3766 (39 s)
+[39/50] f4-surges              ps-anneal-dfl2-loo     seed 5 objective 0.3595 (39 s)
+[40/50] f4-surges              ps-anneal-dfl2-loo     seed 6 objective 0.3580 (38 s)
+[41/50] f5-infra               ps-anneal-dfl2         seed 2 objective 0.2724 (25 s)
+[42/50] f5-infra               ps-anneal-dfl2         seed 3 objective 0.0385 (36 s)
+[43/50] f5-infra               ps-anneal-dfl2         seed 4 objective 0.0771 (38 s)
+[44/50] f5-infra               ps-anneal-dfl2         seed 5 objective 0.0764 (37 s)
+[45/50] f5-infra               ps-anneal-dfl2-loo     seed 2 objective 0.2749 (25 s)
+[46/50] f5-infra               ps-anneal-dfl2         seed 6 objective 0.3096 (36 s)
+[47/50] f5-infra               ps-anneal-dfl2-loo     seed 3 objective 0.0318 (35 s)
+[48/50] f5-infra               ps-anneal-dfl2-loo     seed 4 objective 0.0612 (38 s)
+[49/50] f5-infra               ps-anneal-dfl2-loo     seed 5 objective 0.0661 (37 s)
+[50/50] f5-infra               ps-anneal-dfl2-loo     seed 6 objective 0.3368 (36 s)
+## Variants (one parameter changed from x3)
+
+| Variant | greedy-v2 | value-greedy-alerts | ps-anneal-alerts | ps-anneal-alerts − value-greedy-alerts (paired) |
+|---|---|---|---|---|
+| f1-detectors | 0.399 ± 0.003 | — | 0.349 ± 0.040 | — |
+| f2-botnet | 0.442 ± 0.032 | — | 0.356 ± 0.029 | — |
+| f3-evasive | 0.465 ± 0.055 | — | 0.318 ± 0.017 | — |
+| f4-surges | 0.512 ± 0.021 | — | 0.379 ± 0.018 | — |
+| f5-infra | 0.269 ± 0.179 | — | 0.160 ± 0.170 | — |
+
+## Ablations of ps-anneal-alerts (x3)
+
+| Change | Objective | Missed low-rate | Missed flood | Decision, ms |
+|---|---|---|---|---|
+| none | — | — | — | — |
+| ps-anneal (no alerts) | — | — | — | — |
+| no pruning | — | — | — | — |
+| no repair | — | — | — | — |
+| budget 10 ms | — | — | — | — |
+| budget 25 ms | — | — | — | — |
+| budget 100 ms | — | — | — | — |
+| alert window 10 s | — | — | — | — |
+| alert window 20 s | — | — | — | — |
+| oracle values | — | — | — | — |
+
+=== done (23:16)

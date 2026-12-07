@@ -1,0 +1,25 @@
+4144 epochs from 24 runs (f2-botnet, f3-evasive, f4-surges, f5-infra); 216 s
+cross-fitted attack-flow estimates; 229 s
+3424 training and 720 validation epochs; x* solved; 259 s
+validation regret in the epoch model (exact values, lower is better):
+  alert formula (as recorded)  f2-botnet 0.0956  f3-evasive 0.1419  f4-surges 0.1041  f5-infra 0.1352
+  learned, fa 1e-3 (start)     f2-botnet 0.1423  f3-evasive 0.1536  f4-surges 0.0691  f5-infra 0.0831
+  step 10                      f2-botnet 0.1363  f3-evasive 0.1569  f4-surges 0.0447  f5-infra 0.0615
+    391 s
+  step 20                      f2-botnet 0.1310  f3-evasive 0.1514  f4-surges 0.0333  f5-infra 0.0610
+    501 s
+  step 30                      f2-botnet 0.1295  f3-evasive 0.1678  f4-surges 0.0254  f5-infra 0.0527
+    608 s
+  step 40                      f2-botnet 0.1281  f3-evasive 0.1506  f4-surges 0.0386  f5-infra 0.0518
+    721 s
+  step 50                      f2-botnet 0.1302  f3-evasive 0.1493  f4-surges 0.0492  f5-infra 0.0576
+    835 s
+  step 60                      f2-botnet 0.1270  f3-evasive 0.1561  f4-surges 0.0384  f5-infra 0.0523
+    945 s
+  step 70                      f2-botnet 0.1231  f3-evasive 0.1619  f4-surges 0.0409  f5-infra 0.0515
+    1056 s
+  step 80                      f2-botnet 0.1205  f3-evasive 0.1357  f4-surges 0.0459  f5-infra 0.0509
+    1164 s
+kept the weights with the lowest validation regret (0.0883)
+weights: bias s=-0.15 l=-6.90, flood s=-0.03 l=+0.21, prefilter_score s=+0.03 l=+0.09, log_flows s=-0.08 l=+0.16, log_packets s=+0.02 l=+0.09, criticality s=-0.19 l=+0.05, deadline_s s=+0.00 l=-0.14, share_10 s=+0.16 l=-0.13, share_20 s=+0.11 l=-0.05, share_40 s=+0.03 l=-0.06, z_10 s=-0.03 l=-0.08, z_20 s=-0.05 l=-0.08, z_40 s=-0.05 l=-0.07, log_alerts_40 s=-0.09 l=+0.02, log_expected_false_40 s=-0.06 l=+0.07, log_attack s=+0.12 l=-0.05, device_camera s=-0.02 l=-0.01, device_hub s=+0.03 l=+0.05, device_sensor s=+0.07 l=+0.01, nb_share_40 s=+0.05 l=+0.03, log_bytes_per_packet s=-0.11 l=-0.11
+/Users/yedige.mussabayev/Documents/ChatGPT/mahmud/artifacts/models/dfl2-without-f1-detectors.json

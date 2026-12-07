@@ -1,0 +1,60 @@
+Starting VRGame...
+Placement of operator client on device m-0-0 successful.
+Placement of operator concentration_calculator on device d-0 successful.
+Placement of operator client on device m-0-1 successful.
+Placement of operator client on device m-0-2 successful.
+Placement of operator client on device m-0-3 successful.
+Placement of operator client on device m-0-4 successful.
+d-0 is shifting concentration_calculator north.
+Placement of operator client on device m-1-0 successful.
+Placement of operator client on device m-1-1 successful.
+Placement of operator client on device m-1-2 successful.
+proxy-server is shifting concentration_calculator north.
+Placement of operator client on device m-1-3 successful.
+Placement of operator client on device m-1-4 successful.
+Creating client on device m-1-4
+Creating connector on device cloud
+Creating concentration_calculator on device cloud
+Creating client on device m-0-0
+Creating client on device m-0-1
+Creating client on device m-0-2
+Creating client on device m-0-3
+Creating client on device m-0-4
+Creating client on device m-1-0
+Creating client on device m-1-1
+Creating client on device m-1-2
+Creating client on device m-1-3
+0.0 Submitted application vr_game
+=========================================
+============== RESULTS ==================
+=========================================
+EXECUTION TIME : 395
+=========================================
+APPLICATION LOOP DELAYS
+=========================================
+[EEG, client, concentration_calculator, client, DISPLAY] ---> 226.4403870511129
+=========================================
+TUPLE CPU EXECUTION DELAY
+=========================================
+PLAYER_GAME_STATE ---> 0.3233440766551224
+EEG ---> 3.909500245171582
+CONCENTRATION ---> 0.15919186725422796
+_SENSOR ---> 0.6201856641347443
+GLOBAL_GAME_STATE ---> 0.05600000000004002
+=========================================
+cloud : Energy Consumed = 3239677.4747856744
+proxy-server : Energy Consumed = 166866.59999999995
+d-0 : Energy Consumed = 166866.59999999995
+m-0-0 : Energy Consumed = 174771.34800874867
+m-0-1 : Energy Consumed = 174789.7210000001
+m-0-2 : Energy Consumed = 174760.37205999938
+m-0-3 : Energy Consumed = 174654.7812824995
+m-0-4 : Energy Consumed = 174664.8429399999
+d-1 : Energy Consumed = 166866.59999999995
+m-1-0 : Energy Consumed = 174511.19619999966
+m-1-1 : Energy Consumed = 174784.63099999898
+m-1-2 : Energy Consumed = 174708.10921249993
+m-1-3 : Energy Consumed = 174701.7861599998
+m-1-4 : Energy Consumed = 174789.72099999947
+Cost of execution in cloud = 816150.3440000187
+Total network usage = 196604.0

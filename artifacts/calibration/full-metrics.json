@@ -1,0 +1,117 @@
+{
+  "model": "full",
+  "context": 16,
+  "seed": 2023,
+  "epochs": 10,
+  "device": "cpu",
+  "parameters": 36296,
+  "train_rho_max": 0.5,
+  "train_s": 129.77567395899678,
+  "split_sizes": [
+    362600,
+    77700,
+    77515
+  ],
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.8115879427893544,
+      "val_balanced_accuracy": 0.7517915092511867
+    },
+    {
+      "epoch": 2,
+      "loss": 0.5053471420669976,
+      "val_balanced_accuracy": 0.7708916981497627
+    },
+    {
+      "epoch": 3,
+      "loss": 0.4416648212711389,
+      "val_balanced_accuracy": 0.7856966240433982
+    },
+    {
+      "epoch": 4,
+      "loss": 0.3913834345209224,
+      "val_balanced_accuracy": 0.7904808437469728
+    },
+    {
+      "epoch": 5,
+      "loss": 0.3639093860663305,
+      "val_balanced_accuracy": 0.7958408408408408
+    },
+    {
+      "epoch": 6,
+      "loss": 0.3411658499741252,
+      "val_balanced_accuracy": 0.8102680906713164
+    },
+    {
+      "epoch": 7,
+      "loss": 0.3239355880077939,
+      "val_balanced_accuracy": 0.8164289692918725
+    },
+    {
+      "epoch": 8,
+      "loss": 0.3072092544822093,
+      "val_balanced_accuracy": 0.8220680761406567
+    },
+    {
+      "epoch": 9,
+      "loss": 0.2997969531960337,
+      "val_balanced_accuracy": 0.821238617649908
+    },
+    {
+      "epoch": 10,
+      "loss": 0.2879927471202839,
+      "val_balanced_accuracy": 0.8211009396493267
+    }
+  ],
+  "test": {
+    "rho": 0.5,
+    "class_recall": {
+      "benign": 0.8731531531531531,
+      "ddos": 0.7784984984984985,
+      "dos": 0.9228828828828829,
+      "mirai": 0.9967567567567568,
+      "recon": 0.7162605228178999,
+      "spoofing": 0.7405405405405405,
+      "web": 0.6113798008534851,
+      "bruteforce": 0.7957957957957958
+    },
+    "recall": {
+      "ddos": 0.99996996996997,
+      "dos": 1.0,
+      "mirai": 1.0,
+      "recon": 0.8435976960567124,
+      "spoofing": 0.8627027027027027,
+      "web": 0.9169274537695591,
+      "bruteforce": 0.9087087087087087
+    },
+    "benign_false_positive_rate": 0.12684684684684686,
+    "balanced_accuracy": 0.8044084939123766,
+    "accuracy": 0.8070179965168032
+  },
+  "test_clean_context": {
+    "rho": 0.0,
+    "class_recall": {
+      "benign": 0.8944144144144144,
+      "ddos": 0.8246246246246246,
+      "dos": 0.9535135135135135,
+      "mirai": 0.9998798798798799,
+      "recon": 0.813823659725299,
+      "spoofing": 0.8291891891891892,
+      "web": 0.7186344238975818,
+      "bruteforce": 0.8900900900900901
+    },
+    "recall": {
+      "ddos": 1.0,
+      "dos": 1.0,
+      "mirai": 1.0,
+      "recon": 0.8713336287106779,
+      "spoofing": 0.905045045045045,
+      "web": 0.9678520625889047,
+      "bruteforce": 0.9501501501501501
+    },
+    "benign_false_positive_rate": 0.10558558558558559,
+    "balanced_accuracy": 0.8655212244168241,
+    "accuracy": 0.8597561762239566
+  }
+}

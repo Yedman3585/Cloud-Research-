@@ -1,0 +1,434 @@
+{
+ "all": {
+  "f1-detectors/flood": {
+   "tasks": 10567,
+   "mae_model": 0.3153476623071743,
+   "mae_formula": 59.255916524816975,
+   "spearman_model": 0.9996294464826477,
+   "spearman_formula": 0.44972065742950673
+  },
+  "f1-detectors/residual": {
+   "tasks": 5323,
+   "mae_model": 1.8481857881863692,
+   "mae_formula": 58.33915541497062,
+   "spearman_model": 0.8569844327348133,
+   "spearman_formula": 0.0769524949324842
+  },
+  "f2-botnet/flood": {
+   "tasks": 11668,
+   "mae_model": 0.5976657846874461,
+   "mae_formula": 58.46599300881778,
+   "spearman_model": 0.9997424714897178,
+   "spearman_formula": 0.5252432439544903
+  },
+  "f2-botnet/residual": {
+   "tasks": 5227,
+   "mae_model": 1.6110155362049627,
+   "mae_formula": 5.277286001842226,
+   "spearman_model": 0.6005465724742064,
+   "spearman_formula": 0.3854493378568842
+  },
+  "f3-evasive/flood": {
+   "tasks": 10564,
+   "mae_model": 0.2389739302928896,
+   "mae_formula": 58.495628184354025,
+   "spearman_model": 0.9996810336083676,
+   "spearman_formula": 0.43585413629427233
+  },
+  "f3-evasive/residual": {
+   "tasks": 5286,
+   "mae_model": 0.4397913250345282,
+   "mae_formula": 3.110887669622298,
+   "spearman_model": 0.06326792891829688,
+   "spearman_formula": -0.03334733617571817
+  },
+  "f4-surges/flood": {
+   "tasks": 12117,
+   "mae_model": 1.2237993245038505,
+   "mae_formula": 67.04839397446744,
+   "spearman_model": 0.9989179693350998,
+   "spearman_formula": 0.6122073397900676
+  },
+  "f4-surges/residual": {
+   "tasks": 7738,
+   "mae_model": 1.0393177606398933,
+   "mae_formula": 4.994231983382215,
+   "spearman_model": 0.8999565391477894,
+   "spearman_formula": 0.5055392542388879
+  },
+  "f5-infra/flood": {
+   "tasks": 17015,
+   "mae_model": 0.26900223544384294,
+   "mae_formula": 59.35571055259277,
+   "spearman_model": 0.9998322152836012,
+   "spearman_formula": 0.4203622031445809
+  },
+  "f5-infra/residual": {
+   "tasks": 7359,
+   "mae_model": 1.4898641642360153,
+   "mae_formula": 6.2406858137828,
+   "spearman_model": 0.9114428906275206,
+   "spearman_formula": 0.4976984998425399
+  }
+ },
+ "without-f1-detectors": {
+  "f1-detectors/flood": {
+   "tasks": 52911,
+   "mae_model": 31.01231205448645,
+   "mae_formula": 58.088310255175294,
+   "spearman_model": 0.804096101541607,
+   "spearman_formula": 0.4467947148648611
+  },
+  "f1-detectors/residual": {
+   "tasks": 26452,
+   "mae_model": 7.139758522975413,
+   "mae_formula": 60.43838842016102,
+   "spearman_model": 0.733466231952409,
+   "spearman_formula": 0.06946059381977408
+  },
+  "f2-botnet/flood": {
+   "tasks": 11668,
+   "mae_model": 0.5895553332967394,
+   "mae_formula": 58.46599300881778,
+   "spearman_model": 0.999638774715235,
+   "spearman_formula": 0.5252432439544903
+  },
+  "f2-botnet/residual": {
+   "tasks": 5227,
+   "mae_model": 1.5699620605127134,
+   "mae_formula": 5.277286001842226,
+   "spearman_model": 0.598677544408533,
+   "spearman_formula": 0.3854493378568842
+  },
+  "f3-evasive/flood": {
+   "tasks": 10564,
+   "mae_model": 0.3231492804376308,
+   "mae_formula": 58.495628184354025,
+   "spearman_model": 0.9996974056189101,
+   "spearman_formula": 0.43585413629427233
+  },
+  "f3-evasive/residual": {
+   "tasks": 5286,
+   "mae_model": 0.3674748728636384,
+   "mae_formula": 3.110887669622298,
+   "spearman_model": 0.275589650685837,
+   "spearman_formula": -0.03334733617571817
+  },
+  "f4-surges/flood": {
+   "tasks": 12117,
+   "mae_model": 1.0097189694648792,
+   "mae_formula": 67.04839397446744,
+   "spearman_model": 0.9990698838929897,
+   "spearman_formula": 0.6122073397900676
+  },
+  "f4-surges/residual": {
+   "tasks": 7738,
+   "mae_model": 1.0818352946368917,
+   "mae_formula": 4.994231983382215,
+   "spearman_model": 0.90226144278734,
+   "spearman_formula": 0.5055392542388879
+  },
+  "f5-infra/flood": {
+   "tasks": 17015,
+   "mae_model": 0.3672079467331799,
+   "mae_formula": 59.35571055259277,
+   "spearman_model": 0.9997986995697988,
+   "spearman_formula": 0.4203622031445809
+  },
+  "f5-infra/residual": {
+   "tasks": 7359,
+   "mae_model": 1.532633006010653,
+   "mae_formula": 6.2406858137828,
+   "spearman_model": 0.9107474568410342,
+   "spearman_formula": 0.4976984998425399
+  }
+ },
+ "without-f2-botnet": {
+  "f1-detectors/flood": {
+   "tasks": 10567,
+   "mae_model": 0.38440202248843847,
+   "mae_formula": 59.255916524816975,
+   "spearman_model": 0.9992499833902548,
+   "spearman_formula": 0.44972065742950673
+  },
+  "f1-detectors/residual": {
+   "tasks": 5323,
+   "mae_model": 1.905366950821614,
+   "mae_formula": 58.33915541497062,
+   "spearman_model": 0.8556337858260968,
+   "spearman_formula": 0.0769524949324842
+  },
+  "f2-botnet/flood": {
+   "tasks": 59754,
+   "mae_model": 10.856007886998636,
+   "mae_formula": 57.737684239579146,
+   "spearman_model": 0.9965353896746701,
+   "spearman_formula": 0.5580774041240931
+  },
+  "f2-botnet/residual": {
+   "tasks": 26306,
+   "mae_model": 2.9468761468957094,
+   "mae_formula": 5.985755990962824,
+   "spearman_model": 0.6121201247275063,
+   "spearman_formula": 0.33693231859432365
+  },
+  "f3-evasive/flood": {
+   "tasks": 10564,
+   "mae_model": 0.21814472356152534,
+   "mae_formula": 58.495628184354025,
+   "spearman_model": 0.999670119050892,
+   "spearman_formula": 0.43585413629427233
+  },
+  "f3-evasive/residual": {
+   "tasks": 5286,
+   "mae_model": 0.3248361466567571,
+   "mae_formula": 3.110887669622298,
+   "spearman_model": 0.20098946568491374,
+   "spearman_formula": -0.03334733617571817
+  },
+  "f4-surges/flood": {
+   "tasks": 12117,
+   "mae_model": 1.8588655666293765,
+   "mae_formula": 67.04839397446744,
+   "spearman_model": 0.9989210613151528,
+   "spearman_formula": 0.6122073397900676
+  },
+  "f4-surges/residual": {
+   "tasks": 7738,
+   "mae_model": 0.9901312893345617,
+   "mae_formula": 4.994231983382215,
+   "spearman_model": 0.9055913512402027,
+   "spearman_formula": 0.5055392542388879
+  },
+  "f5-infra/flood": {
+   "tasks": 17015,
+   "mae_model": 0.2873222547489535,
+   "mae_formula": 59.35571055259277,
+   "spearman_model": 0.9996485338285455,
+   "spearman_formula": 0.4203622031445809
+  },
+  "f5-infra/residual": {
+   "tasks": 7359,
+   "mae_model": 1.3663179894510677,
+   "mae_formula": 6.2406858137828,
+   "spearman_model": 0.9174956142654394,
+   "spearman_formula": 0.4976984998425399
+  }
+ },
+ "without-f3-evasive": {
+  "f1-detectors/flood": {
+   "tasks": 10567,
+   "mae_model": 0.33840002087391313,
+   "mae_formula": 59.255916524816975,
+   "spearman_model": 0.9996226697845113,
+   "spearman_formula": 0.44972065742950673
+  },
+  "f1-detectors/residual": {
+   "tasks": 5323,
+   "mae_model": 1.840826247458005,
+   "mae_formula": 58.33915541497062,
+   "spearman_model": 0.8594897448028025,
+   "spearman_formula": 0.0769524949324842
+  },
+  "f2-botnet/flood": {
+   "tasks": 11668,
+   "mae_model": 0.6443186146580003,
+   "mae_formula": 58.46599300881778,
+   "spearman_model": 0.9997690868901291,
+   "spearman_formula": 0.5252432439544903
+  },
+  "f2-botnet/residual": {
+   "tasks": 5227,
+   "mae_model": 1.74120238986815,
+   "mae_formula": 5.277286001842226,
+   "spearman_model": 0.5975171874568219,
+   "spearman_formula": 0.3854493378568842
+  },
+  "f3-evasive/flood": {
+   "tasks": 52894,
+   "mae_model": 0.2729678346185273,
+   "mae_formula": 58.79272825149786,
+   "spearman_model": 0.9996331029820688,
+   "spearman_formula": 0.4325698202815002
+  },
+  "f3-evasive/residual": {
+   "tasks": 26256,
+   "mae_model": 0.8452054035787576,
+   "mae_formula": 3.1043420129589743,
+   "spearman_model": 0.05308048585406586,
+   "spearman_formula": -0.010519326092240837
+  },
+  "f4-surges/flood": {
+   "tasks": 12117,
+   "mae_model": 1.08138906907654,
+   "mae_formula": 67.04839397446744,
+   "spearman_model": 0.9990088382821163,
+   "spearman_formula": 0.6122073397900676
+  },
+  "f4-surges/residual": {
+   "tasks": 7738,
+   "mae_model": 1.036797707873068,
+   "mae_formula": 4.994231983382215,
+   "spearman_model": 0.8992099625244123,
+   "spearman_formula": 0.5055392542388879
+  },
+  "f5-infra/flood": {
+   "tasks": 17015,
+   "mae_model": 0.33053061653219484,
+   "mae_formula": 59.35571055259277,
+   "spearman_model": 0.9996464313330007,
+   "spearman_formula": 0.4203622031445809
+  },
+  "f5-infra/residual": {
+   "tasks": 7359,
+   "mae_model": 1.4342235165743318,
+   "mae_formula": 6.2406858137828,
+   "spearman_model": 0.9133326607365017,
+   "spearman_formula": 0.4976984998425399
+  }
+ },
+ "without-f4-surges": {
+  "f1-detectors/flood": {
+   "tasks": 10567,
+   "mae_model": 0.23727473022807694,
+   "mae_formula": 59.255916524816975,
+   "spearman_model": 0.9995373056499958,
+   "spearman_formula": 0.44972065742950673
+  },
+  "f1-detectors/residual": {
+   "tasks": 5323,
+   "mae_model": 1.8735529958275126,
+   "mae_formula": 58.33915541497062,
+   "spearman_model": 0.8544623200343359,
+   "spearman_formula": 0.0769524949324842
+  },
+  "f2-botnet/flood": {
+   "tasks": 11668,
+   "mae_model": 0.47567220669018445,
+   "mae_formula": 58.46599300881778,
+   "spearman_model": 0.999251552888128,
+   "spearman_formula": 0.5252432439544903
+  },
+  "f2-botnet/residual": {
+   "tasks": 5227,
+   "mae_model": 1.487004025644359,
+   "mae_formula": 5.277286001842226,
+   "spearman_model": 0.6030653375723001,
+   "spearman_formula": 0.3854493378568842
+  },
+  "f3-evasive/flood": {
+   "tasks": 10564,
+   "mae_model": 0.1721256973281892,
+   "mae_formula": 58.495628184354025,
+   "spearman_model": 0.9996934134487789,
+   "spearman_formula": 0.43585413629427233
+  },
+  "f3-evasive/residual": {
+   "tasks": 5286,
+   "mae_model": 0.41082378713933315,
+   "mae_formula": 3.110887669622298,
+   "spearman_model": 0.0628606558079092,
+   "spearman_formula": -0.03334733617571817
+  },
+  "f4-surges/flood": {
+   "tasks": 60473,
+   "mae_model": 17.137162612639152,
+   "mae_formula": 66.19697863407445,
+   "spearman_model": 0.9398018032183612,
+   "spearman_formula": 0.6208661078714613
+  },
+  "f4-surges/residual": {
+   "tasks": 38968,
+   "mae_model": 1.9107902097585348,
+   "mae_formula": 5.069635656489056,
+   "spearman_model": 0.8272700252557933,
+   "spearman_formula": 0.4665809035265324
+  },
+  "f5-infra/flood": {
+   "tasks": 17015,
+   "mae_model": 0.23331748479629566,
+   "mae_formula": 59.35571055259277,
+   "spearman_model": 0.9995448120702474,
+   "spearman_formula": 0.4203622031445809
+  },
+  "f5-infra/residual": {
+   "tasks": 7359,
+   "mae_model": 1.7181892956999523,
+   "mae_formula": 6.2406858137828,
+   "spearman_model": 0.9004818704229179,
+   "spearman_formula": 0.4976984998425399
+  }
+ },
+ "without-f5-infra": {
+  "f1-detectors/flood": {
+   "tasks": 10567,
+   "mae_model": 0.2840685215302023,
+   "mae_formula": 59.255916524816975,
+   "spearman_model": 0.999665914928873,
+   "spearman_formula": 0.44972065742950673
+  },
+  "f1-detectors/residual": {
+   "tasks": 5323,
+   "mae_model": 1.9103391899200486,
+   "mae_formula": 58.33915541497062,
+   "spearman_model": 0.8548023429198737,
+   "spearman_formula": 0.0769524949324842
+  },
+  "f2-botnet/flood": {
+   "tasks": 11668,
+   "mae_model": 0.6259821813281555,
+   "mae_formula": 58.46599300881778,
+   "spearman_model": 0.9997076428316184,
+   "spearman_formula": 0.5252432439544903
+  },
+  "f2-botnet/residual": {
+   "tasks": 5227,
+   "mae_model": 1.4523682062884342,
+   "mae_formula": 5.277286001842226,
+   "spearman_model": 0.6026086352474895,
+   "spearman_formula": 0.3854493378568842
+  },
+  "f3-evasive/flood": {
+   "tasks": 10564,
+   "mae_model": 0.2777047480322707,
+   "mae_formula": 58.495628184354025,
+   "spearman_model": 0.9996953669651517,
+   "spearman_formula": 0.43585413629427233
+  },
+  "f3-evasive/residual": {
+   "tasks": 5286,
+   "mae_model": 0.3009467632478022,
+   "mae_formula": 3.110887669622298,
+   "spearman_model": 0.28471350296343784,
+   "spearman_formula": -0.03334733617571817
+  },
+  "f4-surges/flood": {
+   "tasks": 12117,
+   "mae_model": 1.2416953353135782,
+   "mae_formula": 67.04839397446744,
+   "spearman_model": 0.9991097410268734,
+   "spearman_formula": 0.6122073397900676
+  },
+  "f4-surges/residual": {
+   "tasks": 7738,
+   "mae_model": 1.1052053949949092,
+   "mae_formula": 4.994231983382215,
+   "spearman_model": 0.9014430538246455,
+   "spearman_formula": 0.5055392542388879
+  },
+  "f5-infra/flood": {
+   "tasks": 66224,
+   "mae_model": 1.9799219375618715,
+   "mae_formula": 58.18580871403834,
+   "spearman_model": 0.9958258677301858,
+   "spearman_formula": 0.43559641740725424
+  },
+  "f5-infra/residual": {
+   "tasks": 30612,
+   "mae_model": 2.7149191737463227,
+   "mae_formula": 6.470860379662692,
+   "spearman_model": 0.8655772614830761,
+   "spearman_formula": 0.5434478371142468
+  }
+ }
+}

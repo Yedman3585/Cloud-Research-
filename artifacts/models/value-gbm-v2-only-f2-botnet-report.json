@@ -1,0 +1,18 @@
+{
+ "all": {
+  "f2-botnet/flood": {
+   "tasks": 11668,
+   "mae_model": 0.6050284644181605,
+   "mae_formula": 58.46599300881778,
+   "spearman_model": 0.9990181040528303,
+   "spearman_formula": 0.5252432439544903
+  },
+  "f2-botnet/residual": {
+   "tasks": 5227,
+   "mae_model": 1.3461488007736,
+   "mae_formula": 5.277286001842226,
+   "spearman_model": 0.592823379730788,
+   "spearman_formula": 0.3854493378568842
+  }
+ }
+}

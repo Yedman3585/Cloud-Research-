@@ -1,0 +1,7 @@
+task_id,node,completed,latency_s,deadline_s,missed
+0,fog,true,0.970000000,0.800000000,true
+1,fog,true,1.570000000,1.400000000,true
+2,edge,true,1.000000000,1.000000000,false
+3,cloud,true,2.500000000,1.800000000,true
+4,cloud,true,2.300000000,2.000000000,true
+5,cloud,true,2.700000000,2.500000000,true

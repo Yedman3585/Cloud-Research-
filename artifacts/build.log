@@ -1,0 +1,49 @@
+/Users/yedige.mussabayev/Documents/ChatGPT/mahmud/vendor/ifogsim/src/org/cloudbus/cloudsim/InfoPacket.java:404: warning: [removal] Double(double) in Double has been deprecated and marked for removal
+		baudRates.add(new Double(baudRate));
+		              ^
+/Users/yedige.mussabayev/Documents/ChatGPT/mahmud/vendor/ifogsim/src/org/cloudbus/cloudsim/sdn/example/topogenerators/PhysicalTopologyGenerator.java:162: warning: [removal] Integer(int) in Integer has been deprecated and marked for removal
+			obj.put("ram", new Integer(o.ram));
+			               ^
+/Users/yedige.mussabayev/Documents/ChatGPT/mahmud/vendor/ifogsim/src/org/cloudbus/cloudsim/sdn/example/topogenerators/VirtualTopologyGenerator.java:91: warning: [removal] Integer(int) in Integer has been deprecated and marked for removal
+			obj.put("ram", new Integer(vm.ram));
+			               ^
+/Users/yedige.mussabayev/Documents/ChatGPT/mahmud/vendor/ifogsim/src/org/cloudbus/cloudsim/sdn/request/VMRequestGenerator.java:77: warning: [removal] Integer(int) in Integer has been deprecated and marked for removal
+			obj.put("ram", new Integer(vm.ram));
+			               ^
+/Users/yedige.mussabayev/Documents/ChatGPT/mahmud/vendor/ifogsim/src/org/cloudbus/cloudsim/util/WorkloadFileReader.java:307: warning: [removal] Integer(String) in Integer has been deprecated and marked for removal
+				obj = new Integer(array[JOB_NUM].trim());
+				      ^
+/Users/yedige.mussabayev/Documents/ChatGPT/mahmud/vendor/ifogsim/src/org/cloudbus/cloudsim/util/WorkloadFileReader.java:312: warning: [removal] Long(String) in Long has been deprecated and marked for removal
+			final Long l = new Long(array[SUBMIT_TIME].trim());
+			               ^
+/Users/yedige.mussabayev/Documents/ChatGPT/mahmud/vendor/ifogsim/src/org/cloudbus/cloudsim/util/WorkloadFileReader.java:316: warning: [removal] Integer(String) in Integer has been deprecated and marked for removal
+			obj = new Integer(array[REQ_RUN_TIME].trim());
+			      ^
+/Users/yedige.mussabayev/Documents/ChatGPT/mahmud/vendor/ifogsim/src/org/cloudbus/cloudsim/util/WorkloadFileReader.java:321: warning: [removal] Integer(String) in Integer has been deprecated and marked for removal
+			obj = new Integer(array[RUN_TIME].trim());
+			      ^
+/Users/yedige.mussabayev/Documents/ChatGPT/mahmud/vendor/ifogsim/src/org/cloudbus/cloudsim/util/WorkloadFileReader.java:324: warning: [removal] Integer(String) in Integer has been deprecated and marked for removal
+			final int userID = new Integer(array[USER_ID].trim()).intValue();
+			                   ^
+/Users/yedige.mussabayev/Documents/ChatGPT/mahmud/vendor/ifogsim/src/org/cloudbus/cloudsim/util/WorkloadFileReader.java:325: warning: [removal] Integer(String) in Integer has been deprecated and marked for removal
+			final int groupID = new Integer(array[GROUP_ID].trim()).intValue();
+			                    ^
+/Users/yedige.mussabayev/Documents/ChatGPT/mahmud/vendor/ifogsim/src/org/cloudbus/cloudsim/util/WorkloadFileReader.java:334: warning: [removal] Integer(String) in Integer has been deprecated and marked for removal
+			obj = new Integer(array[REQ_NUM_PROC].trim());
+			      ^
+/Users/yedige.mussabayev/Documents/ChatGPT/mahmud/vendor/ifogsim/src/org/cloudbus/cloudsim/util/WorkloadFileReader.java:340: warning: [removal] Integer(String) in Integer has been deprecated and marked for removal
+				obj = new Integer(array[NUM_PROC].trim());
+				      ^
+/Users/yedige.mussabayev/Documents/ChatGPT/mahmud/vendor/ifogsim/src/org/fog/entities/ControllerComponent.java:165: warning: [removal] Integer(int) in Integer has been deprecated and marked for removal
+        if (serviceDiscoveryInfo.containsKey(microserviceName) && serviceDiscoveryInfo.get(microserviceName).contains(new Integer(deviceID))) {
+                                                                                                                      ^
+/Users/yedige.mussabayev/Documents/ChatGPT/mahmud/vendor/ifogsim/src/org/fog/entities/ControllerComponent.java:167: warning: [removal] Integer(int) in Integer has been deprecated and marked for removal
+            serviceDiscoveryInfo.get(microserviceName).remove(new Integer(deviceID));
+                                                              ^
+/Users/yedige.mussabayev/Documents/ChatGPT/mahmud/vendor/ifogsim/src/org/fog/entities/FogDevice.java:1091: warning: [removal] Integer(int) in Integer has been deprecated and marked for removal
+        Integer childIDobject = new Integer(childId);
+                                ^
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+15 warnings
+Compiled 327 source files into /Users/yedige.mussabayev/Documents/ChatGPT/mahmud/build/ifogsim/classes

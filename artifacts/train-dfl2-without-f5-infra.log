@@ -1,0 +1,25 @@
+4194 epochs from 24 runs (f1-detectors, f2-botnet, f3-evasive, f4-surges); 100 s
+cross-fitted attack-flow estimates; 132 s
+3501 training and 693 validation epochs; x* solved; 156 s
+validation regret in the epoch model (exact values, lower is better):
+  alert formula (as recorded)  f1-detectors 0.0612  f2-botnet 0.0956  f3-evasive 0.1419  f4-surges 0.1041
+  learned, fa 1e-3 (start)     f1-detectors 0.0364  f2-botnet 0.1369  f3-evasive 0.1497  f4-surges 0.0724
+  step 10                      f1-detectors 0.0349  f2-botnet 0.1356  f3-evasive 0.1457  f4-surges 0.0344
+    278 s
+  step 20                      f1-detectors 0.0368  f2-botnet 0.1352  f3-evasive 0.1584  f4-surges 0.0424
+    382 s
+  step 30                      f1-detectors 0.0323  f2-botnet 0.1317  f3-evasive 0.1580  f4-surges 0.0452
+    485 s
+  step 40                      f1-detectors 0.0338  f2-botnet 0.1229  f3-evasive 0.1507  f4-surges 0.0305
+    589 s
+  step 50                      f1-detectors 0.0353  f2-botnet 0.1238  f3-evasive 0.1548  f4-surges 0.0478
+    695 s
+  step 60                      f1-detectors 0.0349  f2-botnet 0.1183  f3-evasive 0.1608  f4-surges 0.0315
+    800 s
+  step 70                      f1-detectors 0.0338  f2-botnet 0.1194  f3-evasive 0.1696  f4-surges 0.0323
+    902 s
+  step 80                      f1-detectors 0.0331  f2-botnet 0.1174  f3-evasive 0.1559  f4-surges 0.0303
+    1003 s
+kept the weights with the lowest validation regret (0.0842)
+weights: bias s=-0.08 l=-6.98, flood s=+0.07 l=+0.07, prefilter_score s=+0.01 l=+0.12, log_flows s=-0.09 l=+0.05, log_packets s=+0.05 l=+0.09, criticality s=-0.29 l=+0.04, deadline_s s=+0.05 l=-0.09, share_10 s=+0.05 l=+0.01, share_20 s=+0.06 l=+0.03, share_40 s=+0.08 l=+0.03, z_10 s=+0.05 l=+0.02, z_20 s=-0.03 l=-0.02, z_40 s=-0.04 l=+0.00, log_alerts_40 s=-0.11 l=-0.03, log_expected_false_40 s=-0.09 l=-0.06, log_attack s=+0.15 l=+0.09, device_camera s=+0.01 l=-0.05, device_hub s=+0.03 l=+0.01, device_sensor s=+0.01 l=+0.01, nb_share_40 s=+0.02 l=-0.04, log_bytes_per_packet s=-0.06 l=-0.11
+/Users/yedige.mussabayev/Documents/ChatGPT/mahmud/artifacts/models/dfl2-without-f5-infra.json

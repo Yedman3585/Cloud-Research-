@@ -1,0 +1,138 @@
+{
+  "dataset": "TON-IoT Train_Test_Network",
+  "models": {
+    "light": {
+      "recall": {
+        "ddos": 0.9854208084824387,
+        "dos": 0.9846050870147256,
+        "mirai": 1.0,
+        "recon": 0.9949776176438476,
+        "spoofing": 1.0,
+        "web": 0.9980053191489362,
+        "bruteforce": 0.9993308798929408
+      },
+      "fpr": 0.2848387956301625,
+      "timing": {
+        "fixed_s": 1.6839112939638675e-05,
+        "per_flow_s": 3.5435238408198157e-08,
+        "raw": {
+          "1": 1.4356933146094283e-05,
+          "10": 1.5441667831813295e-05,
+          "100": 2.5104166707023978e-05,
+          "1000": 5.18222339451313e-05
+        }
+      },
+      "features": [
+        "duration",
+        "src_bytes",
+        "dst_bytes",
+        "src_pkts",
+        "dst_pkts",
+        "missed_bytes",
+        "src_ip_bytes",
+        "dst_ip_bytes",
+        "proto_tcp",
+        "proto_udp",
+        "proto_icmp",
+        "conn_S0",
+        "conn_SF",
+        "conn_REJ",
+        "conn_OTH",
+        "conn_SH",
+        "conn_S1",
+        "conn_S3",
+        "conn_SHR",
+        "conn_RSTR",
+        "conn_RSTRH"
+      ],
+      "n_features": 21
+    },
+    "full": {
+      "recall": {
+        "ddos": 0.9857521537442014,
+        "dos": 0.998995983935743,
+        "mirai": 1.0,
+        "recon": 0.9993449066491975,
+        "spoofing": 1.0,
+        "web": 0.9976728723404256,
+        "bruteforce": 0.9984944797591168
+      },
+      "fpr": 0.12962962962962962,
+      "timing": {
+        "fixed_s": 2.6614532435702904e-05,
+        "per_flow_s": 2.9038044399959216e-07,
+        "raw": {
+          "1": 2.5777767101923626e-05,
+          "10": 2.8169434517621995e-05,
+          "100": 5.838750124288102e-05,
+          "1000": 0.00031673610016393164
+        }
+      },
+      "features": [
+        "duration",
+        "src_bytes",
+        "dst_bytes",
+        "src_pkts",
+        "dst_pkts",
+        "missed_bytes",
+        "src_ip_bytes",
+        "dst_ip_bytes",
+        "proto_tcp",
+        "proto_udp",
+        "proto_icmp",
+        "conn_S0",
+        "conn_SF",
+        "conn_REJ",
+        "conn_OTH",
+        "conn_SH",
+        "conn_S1",
+        "conn_S3",
+        "conn_SHR",
+        "conn_RSTR",
+        "conn_RSTRH",
+        "svc_-",
+        "svc_dns",
+        "svc_http",
+        "svc_ftp",
+        "svc_ssl",
+        "svc_gssapi",
+        "svc_dce_rpc",
+        "svc_smb",
+        "svc_smb;gssapi",
+        "has_dns_query",
+        "has_ssl_version",
+        "has_http_method",
+        "log_http_request_body_len",
+        "log_http_response_body_len",
+        "log_http_status_code"
+      ],
+      "n_features": 36
+    }
+  },
+  "packet_stats": {
+    "benign": {
+      "packets_per_flow": 2.0,
+      "bytes_per_packet": 65.0
+    },
+    "ddos": {
+      "packets_per_flow": 3.0,
+      "bytes_per_packet": 32.0
+    },
+    "dos": {
+      "packets_per_flow": 2.0,
+      "bytes_per_packet": 32.0
+    },
+    "recon": {
+      "packets_per_flow": 1.0,
+      "bytes_per_packet": 32.0
+    },
+    "web": {
+      "packets_per_flow": 1.0,
+      "bytes_per_packet": 32.0
+    },
+    "bruteforce": {
+      "packets_per_flow": 10.0,
+      "bytes_per_packet": 198.6098484848485
+    }
+  }
+}

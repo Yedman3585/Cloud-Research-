@@ -1,0 +1,369 @@
+
+=== A. headroom per family, seeds 2-6 (12:30)
+0 runs kept, 125 to do
+[1/125] f1-detectors           greedy-v2              seed 3 objective 0.4001 (10 s)
+[2/125] f1-detectors           greedy-v2              seed 2 objective 0.3991 (11 s)
+[3/125] f1-detectors           greedy-v2              seed 5 objective 0.4017 (10 s)
+[4/125] f1-detectors           greedy-v2              seed 4 objective 0.3957 (11 s)
+[5/125] f1-detectors           greedy-v2              seed 6 objective 0.3990 (11 s)
+[6/125] f1-detectors           ps-anneal-alerts       seed 2 objective 0.3341 (34 s)
+[7/125] f1-detectors           ps-anneal-alerts       seed 3 objective 0.3700 (36 s)
+[8/125] f1-detectors           ps-anneal-alerts       seed 4 objective 0.3913 (34 s)
+[9/125] f1-detectors           ps-anneal-alerts       seed 5 objective 0.3098 (35 s)
+[10/125] f1-detectors           ps-anneal-alerts       seed 6 objective 0.3380 (34 s)
+[11/125] f1-detectors           ps-anneal-alerts@fa_weight=0.01 seed 2 objective 0.3673 (34 s)
+[12/125] f1-detectors           ps-anneal-alerts@fa_weight=0.01 seed 3 objective 0.4224 (36 s)
+[13/125] f1-detectors           ps-anneal-alerts@fa_weight=0.01 seed 4 objective 0.4590 (35 s)
+[14/125] f1-detectors           ps-anneal-alerts@fa_weight=0.01 seed 5 objective 0.3453 (35 s)
+[15/125] f1-detectors           ps-anneal-alerts@fa_weight=0.01 seed 6 objective 0.3826 (34 s)
+[16/125] f1-detectors           ps-anneal-true-a       seed 2 objective 0.2472 (33 s)
+[17/125] f1-detectors           ps-anneal-true-a       seed 3 objective 0.2580 (35 s)
+[18/125] f1-detectors           ps-anneal-true-a       seed 4 objective 0.2685 (34 s)
+[19/125] f1-detectors           ps-anneal-true-a       seed 5 objective 0.2488 (34 s)
+[20/125] f1-detectors           ps-anneal-true-a       seed 6 objective 0.2587 (34 s)
+[21/125] f1-detectors           ps-anneal-oracle-value seed 2 objective 0.2349 (24 s)
+[22/125] f1-detectors           ps-anneal-oracle-value seed 3 objective 0.2406 (23 s)
+[23/125] f1-detectors           ps-anneal-oracle-value seed 4 objective 0.2452 (26 s)
+[24/125] f1-detectors           ps-anneal-oracle-value seed 5 objective 0.2319 (25 s)
+[25/125] f1-detectors           ps-anneal-oracle-value seed 6 objective 0.2398 (25 s)
+[26/125] f2-botnet              greedy-v2              seed 2 objective 0.4471 (11 s)
+[27/125] f2-botnet              greedy-v2              seed 3 objective 0.4552 (11 s)
+[28/125] f2-botnet              greedy-v2              seed 4 objective 0.4709 (12 s)
+[29/125] f2-botnet              greedy-v2              seed 5 objective 0.4029 (11 s)
+[30/125] f2-botnet              greedy-v2              seed 6 objective 0.4353 (12 s)
+[31/125] f2-botnet              ps-anneal-alerts       seed 2 objective 0.3451 (32 s)
+[32/125] f2-botnet              ps-anneal-alerts       seed 3 objective 0.3661 (35 s)
+[33/125] f2-botnet              ps-anneal-alerts       seed 4 objective 0.3891 (34 s)
+[34/125] f2-botnet              ps-anneal-alerts       seed 5 objective 0.3263 (34 s)
+[35/125] f2-botnet              ps-anneal-alerts       seed 6 objective 0.3517 (34 s)
+[36/125] f2-botnet              ps-anneal-alerts@fa_weight=0.01 seed 2 objective 0.3564 (33 s)
+[37/125] f2-botnet              ps-anneal-alerts@fa_weight=0.01 seed 3 objective 0.3584 (35 s)
+[38/125] f2-botnet              ps-anneal-alerts@fa_weight=0.01 seed 4 objective 0.3879 (34 s)
+[39/125] f2-botnet              ps-anneal-alerts@fa_weight=0.01 seed 5 objective 0.3336 (34 s)
+[40/125] f2-botnet              ps-anneal-alerts@fa_weight=0.01 seed 6 objective 0.3551 (34 s)
+[41/125] f2-botnet              ps-anneal-true-a       seed 2 objective 0.3479 (33 s)
+[42/125] f2-botnet              ps-anneal-true-a       seed 3 objective 0.3639 (35 s)
+[43/125] f2-botnet              ps-anneal-true-a       seed 4 objective 0.3913 (34 s)
+[44/125] f2-botnet              ps-anneal-true-a       seed 5 objective 0.3273 (35 s)
+[45/125] f2-botnet              ps-anneal-oracle-value seed 2 objective 0.3024 (20 s)
+[46/125] f2-botnet              ps-anneal-true-a       seed 6 objective 0.3521 (34 s)
+[47/125] f2-botnet              ps-anneal-oracle-value seed 3 objective 0.3261 (24 s)
+[48/125] f2-botnet              ps-anneal-oracle-value seed 4 objective 0.3496 (26 s)
+[49/125] f2-botnet              ps-anneal-oracle-value seed 5 objective 0.2821 (24 s)
+[50/125] f2-botnet              ps-anneal-oracle-value seed 6 objective 0.3151 (22 s)
+[51/125] f3-evasive             greedy-v2              seed 2 objective 0.4546 (11 s)
+[52/125] f3-evasive             greedy-v2              seed 3 objective 0.5409 (11 s)
+[53/125] f3-evasive             greedy-v2              seed 4 objective 0.4432 (11 s)
+[54/125] f3-evasive             greedy-v2              seed 5 objective 0.4629 (11 s)
+[55/125] f3-evasive             greedy-v2              seed 6 objective 0.4247 (11 s)
+[56/125] f3-evasive             ps-anneal-alerts       seed 2 objective 0.3017 (32 s)
+[57/125] f3-evasive             ps-anneal-alerts       seed 3 objective 0.3337 (34 s)
+[58/125] f3-evasive             ps-anneal-alerts       seed 4 objective 0.3303 (34 s)
+[59/125] f3-evasive             ps-anneal-alerts       seed 5 objective 0.3131 (34 s)
+[60/125] f3-evasive             ps-anneal-alerts       seed 6 objective 0.3104 (34 s)
+[61/125] f3-evasive             ps-anneal-alerts@fa_weight=0.01 seed 2 objective 0.5224 (32 s)
+[62/125] f3-evasive             ps-anneal-alerts@fa_weight=0.01 seed 3 objective 0.5511 (34 s)
+[63/125] f3-evasive             ps-anneal-alerts@fa_weight=0.01 seed 4 objective 0.5326 (34 s)
+[64/125] f3-evasive             ps-anneal-alerts@fa_weight=0.01 seed 5 objective 0.5355 (34 s)
+[65/125] f3-evasive             ps-anneal-alerts@fa_weight=0.01 seed 6 objective 0.5214 (34 s)
+[66/125] f3-evasive             ps-anneal-true-a       seed 2 objective 0.2972 (32 s)
+[67/125] f3-evasive             ps-anneal-true-a       seed 3 objective 0.3287 (34 s)
+[68/125] f3-evasive             ps-anneal-true-a       seed 4 objective 0.3191 (34 s)
+[69/125] f3-evasive             ps-anneal-true-a       seed 5 objective 0.3179 (34 s)
+[70/125] f3-evasive             ps-anneal-oracle-value seed 2 objective 0.2485 (17 s)
+[71/125] f3-evasive             ps-anneal-true-a       seed 6 objective 0.3128 (34 s)
+[72/125] f3-evasive             ps-anneal-oracle-value seed 3 objective 0.2712 (20 s)
+[73/125] f3-evasive             ps-anneal-oracle-value seed 4 objective 0.2687 (18 s)
+[74/125] f3-evasive             ps-anneal-oracle-value seed 5 objective 0.2605 (20 s)
+[75/125] f3-evasive             ps-anneal-oracle-value seed 6 objective 0.2589 (19 s)
+[76/125] f4-surges              greedy-v2              seed 2 objective 0.5249 (17 s)
+[77/125] f4-surges              greedy-v2              seed 3 objective 0.5224 (17 s)
+[78/125] f4-surges              greedy-v2              seed 4 objective 0.5096 (18 s)
+[79/125] f4-surges              greedy-v2              seed 5 objective 0.5208 (18 s)
+[80/125] f4-surges              greedy-v2              seed 6 objective 0.4831 (16 s)
+[81/125] f4-surges              ps-anneal-alerts       seed 2 objective 0.3888 (34 s)
+[82/125] f4-surges              ps-anneal-alerts       seed 3 objective 0.3914 (37 s)
+[83/125] f4-surges              ps-anneal-alerts       seed 4 objective 0.3860 (37 s)
+[84/125] f4-surges              ps-anneal-alerts       seed 5 objective 0.3710 (37 s)
+[85/125] f4-surges              ps-anneal-alerts       seed 6 objective 0.3566 (36 s)
+[86/125] f4-surges              ps-anneal-alerts@fa_weight=0.01 seed 2 objective 0.3197 (33 s)
+[87/125] f4-surges              ps-anneal-alerts@fa_weight=0.01 seed 3 objective 0.3198 (36 s)
+[88/125] f4-surges              ps-anneal-alerts@fa_weight=0.01 seed 4 objective 0.3267 (36 s)
+[89/125] f4-surges              ps-anneal-alerts@fa_weight=0.01 seed 5 objective 0.3502 (36 s)
+[90/125] f4-surges              ps-anneal-alerts@fa_weight=0.01 seed 6 objective 0.3174 (35 s)
+[91/125] f4-surges              ps-anneal-true-a       seed 2 objective 0.3420 (34 s)
+[92/125] f4-surges              ps-anneal-true-a       seed 3 objective 0.3681 (36 s)
+[93/125] f4-surges              ps-anneal-true-a       seed 4 objective 0.3598 (36 s)
+[94/125] f4-surges              ps-anneal-true-a       seed 5 objective 0.3462 (36 s)
+[95/125] f4-surges              ps-anneal-true-a       seed 6 objective 0.3443 (36 s)
+[96/125] f4-surges              ps-anneal-oracle-value seed 2 objective 0.3426 (24 s)
+[97/125] f4-surges              ps-anneal-oracle-value seed 3 objective 0.3497 (23 s)
+[98/125] f4-surges              ps-anneal-oracle-value seed 4 objective 0.3485 (26 s)
+[99/125] f4-surges              ps-anneal-oracle-value seed 5 objective 0.3350 (26 s)
+[100/125] f4-surges              ps-anneal-oracle-value seed 6 objective 0.3312 (26 s)
+[101/125] f5-infra               greedy-v2              seed 2 objective 0.4346 (7 s)
+[102/125] f5-infra               greedy-v2              seed 3 objective 0.1644 (3 s)
+[103/125] f5-infra               greedy-v2              seed 4 objective 0.1689 (6 s)
+[104/125] f5-infra               greedy-v2              seed 5 objective 0.1586 (6 s)
+[105/125] f5-infra               greedy-v2              seed 6 objective 0.4190 (13 s)
+[106/125] f5-infra               ps-anneal-alerts       seed 2 objective 0.2731 (24 s)
+[107/125] f5-infra               ps-anneal-alerts       seed 3 objective 0.0423 (34 s)
+[108/125] f5-infra               ps-anneal-alerts       seed 4 objective 0.0727 (37 s)
+[109/125] f5-infra               ps-anneal-alerts       seed 5 objective 0.0713 (36 s)
+[110/125] f5-infra               ps-anneal-alerts       seed 6 objective 0.3412 (35 s)
+[111/125] f5-infra               ps-anneal-alerts@fa_weight=0.01 seed 2 objective 0.2779 (25 s)
+[112/125] f5-infra               ps-anneal-alerts@fa_weight=0.01 seed 3 objective 0.0557 (35 s)
+[113/125] f5-infra               ps-anneal-alerts@fa_weight=0.01 seed 4 objective 0.0889 (36 s)
+[114/125] f5-infra               ps-anneal-alerts@fa_weight=0.01 seed 5 objective 0.0913 (36 s)
+[115/125] f5-infra               ps-anneal-alerts@fa_weight=0.01 seed 6 objective 0.3153 (35 s)
+[116/125] f5-infra               ps-anneal-true-a       seed 2 objective 0.2686 (24 s)
+[117/125] f5-infra               ps-anneal-true-a       seed 3 objective 0.0405 (34 s)
+[118/125] f5-infra               ps-anneal-true-a       seed 4 objective 0.0742 (37 s)
+[119/125] f5-infra               ps-anneal-true-a       seed 5 objective 0.0807 (36 s)
+[120/125] f5-infra               ps-anneal-true-a       seed 6 objective 0.3230 (35 s)
+[121/125] f5-infra               ps-anneal-oracle-value seed 2 objective 0.2497 (20 s)
+[122/125] f5-infra               ps-anneal-oracle-value seed 3 objective 0.0497 (21 s)
+[123/125] f5-infra               ps-anneal-oracle-value seed 4 objective 0.0912 (29 s)
+[124/125] f5-infra               ps-anneal-oracle-value seed 5 objective 0.0904 (28 s)
+[125/125] f5-infra               ps-anneal-oracle-value seed 6 objective 0.2862 (26 s)
+## Variants (one parameter changed from x3)
+
+| Variant | greedy-v2 | value-greedy-alerts | ps-anneal-alerts | ps-anneal-alerts − value-greedy-alerts (paired) |
+|---|---|---|---|---|
+| f1-detectors | 0.399 ± 0.003 | — | 0.349 ± 0.040 | — |
+| f2-botnet | 0.442 ± 0.032 | — | 0.356 ± 0.029 | — |
+| f3-evasive | 0.465 ± 0.055 | — | 0.318 ± 0.017 | — |
+| f4-surges | 0.512 ± 0.021 | — | 0.379 ± 0.018 | — |
+| f5-infra | 0.269 ± 0.179 | — | 0.160 ± 0.170 | — |
+
+## Ablations of ps-anneal-alerts (x3)
+
+| Change | Objective | Missed low-rate | Missed flood | Decision, ms |
+|---|---|---|---|---|
+| none | — | — | — | — |
+| ps-anneal (no alerts) | — | — | — | — |
+| no pruning | — | — | — | — |
+| no repair | — | — | — | — |
+| budget 10 ms | — | — | — | — |
+| budget 25 ms | — | — | — | — |
+| budget 100 ms | — | — | — | — |
+| alert window 10 s | — | — | — | — |
+| alert window 20 s | — | — | — | — |
+| oracle values | — | — | — | — |
+
+=== B. value data per family, seeds 7-16 (12:59)
+0 seeds kept, 10 to do
+seed 7: objective 0.3396, 590 epochs (38 s)
+seed 8: objective 0.3532, 590 epochs (38 s)
+seed 9: objective 0.3635, 531 epochs (35 s)
+seed 10: objective 0.3460, 590 epochs (38 s)
+seed 11: objective 0.3550, 472 epochs (31 s)
+seed 12: objective 0.3228, 590 epochs (38 s)
+seed 13: objective 0.3447, 590 epochs (38 s)
+seed 14: objective 0.4328, 472 epochs (31 s)
+seed 15: objective 0.3513, 590 epochs (38 s)
+seed 16: objective 0.3583, 590 epochs (37 s)
+0 seeds kept, 10 to do
+seed 7: objective 0.3201, 590 epochs (38 s)
+seed 8: objective 0.3520, 590 epochs (39 s)
+seed 9: objective 0.2730, 531 epochs (35 s)
+seed 10: objective 0.3502, 590 epochs (38 s)
+seed 11: objective 0.3741, 472 epochs (32 s)
+seed 12: objective 0.3562, 590 epochs (38 s)
+seed 13: objective 0.2886, 590 epochs (39 s)
+seed 14: objective 0.3555, 472 epochs (32 s)
+seed 15: objective 0.3585, 590 epochs (38 s)
+seed 16: objective 0.3686, 590 epochs (37 s)
+0 seeds kept, 10 to do
+seed 7: objective 0.2930, 590 epochs (38 s)
+seed 8: objective 0.3117, 590 epochs (38 s)
+seed 9: objective 0.3326, 531 epochs (35 s)
+seed 10: objective 0.3163, 590 epochs (38 s)
+seed 11: objective 0.3094, 472 epochs (31 s)
+seed 12: objective 0.3180, 590 epochs (38 s)
+seed 13: objective 0.3123, 590 epochs (38 s)
+seed 14: objective 0.3202, 472 epochs (31 s)
+seed 15: objective 0.3217, 590 epochs (38 s)
+seed 16: objective 0.3225, 590 epochs (37 s)
+0 seeds kept, 10 to do
+seed 7: objective 0.3965, 590 epochs (42 s)
+seed 8: objective 0.3435, 590 epochs (42 s)
+seed 9: objective 0.3368, 531 epochs (38 s)
+seed 10: objective 0.4189, 590 epochs (42 s)
+seed 11: objective 0.3860, 472 epochs (35 s)
+seed 12: objective 0.3879, 590 epochs (41 s)
+seed 13: objective 0.3812, 590 epochs (42 s)
+seed 14: objective 0.3750, 472 epochs (36 s)
+seed 15: objective 0.4058, 590 epochs (43 s)
+seed 16: objective 0.3725, 590 epochs (41 s)
+0 seeds kept, 10 to do
+seed 7: objective 0.3854, 472 epochs (30 s)
+seed 8: objective 0.1435, 590 epochs (37 s)
+seed 10: objective 0.1622, 472 epochs (30 s)
+seed 9: objective 0.2658, 590 epochs (43 s)
+seed 11: objective 0.0366, 472 epochs (29 s)
+seed 12: objective 0.4047, 590 epochs (50 s)
+seed 13: objective 0.1697, 590 epochs (36 s)
+seed 14: objective 0.1842, 531 epochs (31 s)
+seed 15: objective 0.2620, 590 epochs (43 s)
+seed 16: objective 0.3910, 472 epochs (31 s)
+
+=== C. attack-flow models, feature set v2 (13:14)
+440850 tasks from f1-detectors, f2-botnet, f3-evasive, f4-surges, f5-infra
+
+value-gbm-v2.pkl: trained on f1-detectors, f2-botnet, f3-evasive, f4-surges, f5-infra (440850 tasks)
+held-out               tasks  MAE model  MAE formula  rho model  rho formula
+f1-detectors/flood     10567       0.32        59.26      1.000        0.450
+f1-detectors/residual    5323       1.85        58.34      0.857        0.077
+f2-botnet/flood        11668       0.60        58.47      1.000        0.525
+f2-botnet/residual      5227       1.61         5.28      0.601        0.385
+f3-evasive/flood       10564       0.24        58.50      1.000        0.436
+f3-evasive/residual     5286       0.44         3.11      0.063       -0.033
+f4-surges/flood        12117       1.22        67.05      0.999        0.612
+f4-surges/residual      7738       1.04         4.99      0.900        0.506
+f5-infra/flood         17015       0.27        59.36      1.000        0.420
+f5-infra/residual       7359       1.49         6.24      0.911        0.498
+
+value-gbm-v2-without-f1-detectors.pkl: trained on f2-botnet, f3-evasive, f4-surges, f5-infra (361487 tasks)
+held-out               tasks  MAE model  MAE formula  rho model  rho formula
+f1-detectors/flood     52911      31.01        58.09      0.804        0.447  (unseen condition)
+f1-detectors/residual   26452       7.14        60.44      0.733        0.069  (unseen condition)
+f2-botnet/flood        11668       0.59        58.47      1.000        0.525
+f2-botnet/residual      5227       1.57         5.28      0.599        0.385
+f3-evasive/flood       10564       0.32        58.50      1.000        0.436
+f3-evasive/residual     5286       0.37         3.11      0.276       -0.033
+f4-surges/flood        12117       1.01        67.05      0.999        0.612
+f4-surges/residual      7738       1.08         4.99      0.902        0.506
+f5-infra/flood         17015       0.37        59.36      1.000        0.420
+f5-infra/residual       7359       1.53         6.24      0.911        0.498
+
+value-gbm-v2-without-f2-botnet.pkl: trained on f1-detectors, f3-evasive, f4-surges, f5-infra (354790 tasks)
+held-out               tasks  MAE model  MAE formula  rho model  rho formula
+f1-detectors/flood     10567       0.38        59.26      0.999        0.450
+f1-detectors/residual    5323       1.91        58.34      0.856        0.077
+f2-botnet/flood        59754      10.86        57.74      0.997        0.558  (unseen condition)
+f2-botnet/residual     26306       2.95         5.99      0.612        0.337  (unseen condition)
+f3-evasive/flood       10564       0.22        58.50      1.000        0.436
+f3-evasive/residual     5286       0.32         3.11      0.201       -0.033
+f4-surges/flood        12117       1.86        67.05      0.999        0.612
+f4-surges/residual      7738       0.99         4.99      0.906        0.506
+f5-infra/flood         17015       0.29        59.36      1.000        0.420
+f5-infra/residual       7359       1.37         6.24      0.917        0.498
+
+value-gbm-v2-without-f3-evasive.pkl: trained on f1-detectors, f2-botnet, f4-surges, f5-infra (361700 tasks)
+held-out               tasks  MAE model  MAE formula  rho model  rho formula
+f1-detectors/flood     10567       0.34        59.26      1.000        0.450
+f1-detectors/residual    5323       1.84        58.34      0.859        0.077
+f2-botnet/flood        11668       0.64        58.47      1.000        0.525
+f2-botnet/residual      5227       1.74         5.28      0.598        0.385
+f3-evasive/flood       52894       0.27        58.79      1.000        0.433  (unseen condition)
+f3-evasive/residual    26256       0.85         3.10      0.053       -0.011  (unseen condition)
+f4-surges/flood        12117       1.08        67.05      0.999        0.612
+f4-surges/residual      7738       1.04         4.99      0.899        0.506
+f5-infra/flood         17015       0.33        59.36      1.000        0.420
+f5-infra/residual       7359       1.43         6.24      0.913        0.498
+
+value-gbm-v2-without-f4-surges.pkl: trained on f1-detectors, f2-botnet, f3-evasive, f5-infra (341409 tasks)
+held-out               tasks  MAE model  MAE formula  rho model  rho formula
+f1-detectors/flood     10567       0.24        59.26      1.000        0.450
+f1-detectors/residual    5323       1.87        58.34      0.854        0.077
+f2-botnet/flood        11668       0.48        58.47      0.999        0.525
+f2-botnet/residual      5227       1.49         5.28      0.603        0.385
+f3-evasive/flood       10564       0.17        58.50      1.000        0.436
+f3-evasive/residual     5286       0.41         3.11      0.063       -0.033
+f4-surges/flood        60473      17.14        66.20      0.940        0.621  (unseen condition)
+f4-surges/residual     38968       1.91         5.07      0.827        0.467  (unseen condition)
+f5-infra/flood         17015       0.23        59.36      1.000        0.420
+f5-infra/residual       7359       1.72         6.24      0.900        0.498
+
+value-gbm-v2-without-f5-infra.pkl: trained on f1-detectors, f2-botnet, f3-evasive, f4-surges (344014 tasks)
+held-out               tasks  MAE model  MAE formula  rho model  rho formula
+f1-detectors/flood     10567       0.28        59.26      1.000        0.450
+f1-detectors/residual    5323       1.91        58.34      0.855        0.077
+f2-botnet/flood        11668       0.63        58.47      1.000        0.525
+f2-botnet/residual      5227       1.45         5.28      0.603        0.385
+f3-evasive/flood       10564       0.28        58.50      1.000        0.436
+f3-evasive/residual     5286       0.30         3.11      0.285       -0.033
+f4-surges/flood        12117       1.24        67.05      0.999        0.612
+f4-surges/residual      7738       1.11         4.99      0.901        0.506
+f5-infra/flood         66224       1.98        58.19      0.996        0.436  (unseen condition)
+f5-infra/residual      30612       2.71         6.47      0.866        0.543  (unseen condition)
+
+=== D. learned estimate on the families, seeds 2-6 (13:16)
+125 runs kept, 50 to do
+[1/50] f1-detectors           ps-anneal-learned2@fa_weight=0.001 seed 2 objective 0.2558 (35 s)
+[2/50] f1-detectors           ps-anneal-learned2@fa_weight=0.001 seed 3 objective 0.2666 (37 s)
+[3/50] f1-detectors           ps-anneal-learned2@fa_weight=0.001 seed 4 objective 0.2811 (36 s)
+[4/50] f1-detectors           ps-anneal-learned2@fa_weight=0.001 seed 5 objective 0.2506 (36 s)
+[5/50] f1-detectors           ps-anneal-learned2@fa_weight=0.001 seed 6 objective 0.2656 (35 s)
+[6/50] f1-detectors           ps-anneal-learned2-loo@fa_weight=0.001 seed 2 objective 0.2823 (34 s)
+[7/50] f1-detectors           ps-anneal-learned2-loo@fa_weight=0.001 seed 3 objective 0.2898 (36 s)
+[8/50] f1-detectors           ps-anneal-learned2-loo@fa_weight=0.001 seed 4 objective 0.3016 (36 s)
+[9/50] f1-detectors           ps-anneal-learned2-loo@fa_weight=0.001 seed 6 objective 0.2945 (35 s)
+[10/50] f1-detectors           ps-anneal-learned2-loo@fa_weight=0.001 seed 5 objective 0.2713 (36 s)
+[11/50] f2-botnet              ps-anneal-learned2@fa_weight=0.001 seed 2 objective 0.3557 (34 s)
+[12/50] f2-botnet              ps-anneal-learned2@fa_weight=0.001 seed 3 objective 0.3638 (36 s)
+[13/50] f2-botnet              ps-anneal-learned2@fa_weight=0.001 seed 4 objective 0.3936 (36 s)
+[14/50] f2-botnet              ps-anneal-learned2@fa_weight=0.001 seed 5 objective 0.3325 (36 s)
+[15/50] f2-botnet              ps-anneal-learned2@fa_weight=0.001 seed 6 objective 0.3607 (35 s)
+[16/50] f2-botnet              ps-anneal-learned2-loo@fa_weight=0.001 seed 2 objective 0.3620 (34 s)
+[17/50] f2-botnet              ps-anneal-learned2-loo@fa_weight=0.001 seed 3 objective 0.3707 (36 s)
+[18/50] f2-botnet              ps-anneal-learned2-loo@fa_weight=0.001 seed 4 objective 0.3953 (36 s)
+[19/50] f2-botnet              ps-anneal-learned2-loo@fa_weight=0.001 seed 5 objective 0.3409 (36 s)
+[20/50] f2-botnet              ps-anneal-learned2-loo@fa_weight=0.001 seed 6 objective 0.3630 (35 s)
+[21/50] f3-evasive             ps-anneal-learned2@fa_weight=0.001 seed 2 objective 0.3018 (34 s)
+[22/50] f3-evasive             ps-anneal-learned2@fa_weight=0.001 seed 3 objective 0.3444 (36 s)
+[23/50] f3-evasive             ps-anneal-learned2@fa_weight=0.001 seed 4 objective 0.3239 (35 s)
+[24/50] f3-evasive             ps-anneal-learned2@fa_weight=0.001 seed 5 objective 0.3266 (35 s)
+[25/50] f3-evasive             ps-anneal-learned2@fa_weight=0.001 seed 6 objective 0.3133 (35 s)
+[26/50] f3-evasive             ps-anneal-learned2-loo@fa_weight=0.001 seed 2 objective 0.3112 (34 s)
+[27/50] f3-evasive             ps-anneal-learned2-loo@fa_weight=0.001 seed 3 objective 0.3752 (36 s)
+[28/50] f3-evasive             ps-anneal-learned2-loo@fa_weight=0.001 seed 4 objective 0.3356 (35 s)
+[29/50] f3-evasive             ps-anneal-learned2-loo@fa_weight=0.001 seed 5 objective 0.3367 (35 s)
+[30/50] f3-evasive             ps-anneal-learned2-loo@fa_weight=0.001 seed 6 objective 0.3168 (35 s)
+[31/50] f4-surges              ps-anneal-learned2@fa_weight=0.001 seed 2 objective 0.3916 (36 s)
+[32/50] f4-surges              ps-anneal-learned2@fa_weight=0.001 seed 3 objective 0.3809 (38 s)
+[33/50] f4-surges              ps-anneal-learned2@fa_weight=0.001 seed 4 objective 0.3719 (38 s)
+[34/50] f4-surges              ps-anneal-learned2@fa_weight=0.001 seed 5 objective 0.3544 (38 s)
+[35/50] f4-surges              ps-anneal-learned2@fa_weight=0.001 seed 6 objective 0.3572 (38 s)
+[36/50] f4-surges              ps-anneal-learned2-loo@fa_weight=0.001 seed 2 objective 0.3805 (36 s)
+[37/50] f4-surges              ps-anneal-learned2-loo@fa_weight=0.001 seed 3 objective 0.4045 (38 s)
+[38/50] f4-surges              ps-anneal-learned2-loo@fa_weight=0.001 seed 4 objective 0.3770 (38 s)
+[39/50] f4-surges              ps-anneal-learned2-loo@fa_weight=0.001 seed 6 objective 0.3556 (38 s)
+[40/50] f4-surges              ps-anneal-learned2-loo@fa_weight=0.001 seed 5 objective 0.3665 (38 s)
+[41/50] f5-infra               ps-anneal-learned2@fa_weight=0.001 seed 2 objective 0.2740 (25 s)
+[42/50] f5-infra               ps-anneal-learned2@fa_weight=0.001 seed 3 objective 0.0418 (36 s)
+[43/50] f5-infra               ps-anneal-learned2@fa_weight=0.001 seed 4 objective 0.0821 (38 s)
+[44/50] f5-infra               ps-anneal-learned2@fa_weight=0.001 seed 5 objective 0.0831 (37 s)
+[45/50] f5-infra               ps-anneal-learned2-loo@fa_weight=0.001 seed 2 objective 0.2787 (25 s)
+[46/50] f5-infra               ps-anneal-learned2@fa_weight=0.001 seed 6 objective 0.3062 (36 s)
+[47/50] f5-infra               ps-anneal-learned2-loo@fa_weight=0.001 seed 3 objective 0.0372 (36 s)
+[48/50] f5-infra               ps-anneal-learned2-loo@fa_weight=0.001 seed 4 objective 0.0704 (38 s)
+[49/50] f5-infra               ps-anneal-learned2-loo@fa_weight=0.001 seed 5 objective 0.0751 (37 s)
+[50/50] f5-infra               ps-anneal-learned2-loo@fa_weight=0.001 seed 6 objective 0.3397 (36 s)
+## Variants (one parameter changed from x3)
+
+| Variant | greedy-v2 | value-greedy-alerts | ps-anneal-alerts | ps-anneal-alerts − value-greedy-alerts (paired) |
+|---|---|---|---|---|
+| f1-detectors | 0.399 ± 0.003 | — | 0.349 ± 0.040 | — |
+| f2-botnet | 0.442 ± 0.032 | — | 0.356 ± 0.029 | — |
+| f3-evasive | 0.465 ± 0.055 | — | 0.318 ± 0.017 | — |
+| f4-surges | 0.512 ± 0.021 | — | 0.379 ± 0.018 | — |
+| f5-infra | 0.269 ± 0.179 | — | 0.160 ± 0.170 | — |
+
+## Ablations of ps-anneal-alerts (x3)
+
+| Change | Objective | Missed low-rate | Missed flood | Decision, ms |
+|---|---|---|---|---|
+| none | — | — | — | — |
+| ps-anneal (no alerts) | — | — | — | — |
+| no pruning | — | — | — | — |
+| no repair | — | — | — | — |
+| budget 10 ms | — | — | — | — |
+| budget 25 ms | — | — | — | — |
+| budget 100 ms | — | — | — | — |
+| alert window 10 s | — | — | — | — |
+| alert window 20 s | — | — | — | — |
+| oracle values | — | — | — | — |
+
+=== done (13:31)

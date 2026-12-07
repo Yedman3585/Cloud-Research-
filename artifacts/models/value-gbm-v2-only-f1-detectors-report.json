@@ -1,0 +1,18 @@
+{
+ "all": {
+  "f1-detectors/flood": {
+   "tasks": 10567,
+   "mae_model": 0.5338376932941379,
+   "mae_formula": 59.255916524816975,
+   "spearman_model": 0.998846953374923,
+   "spearman_formula": 0.44972065742950673
+  },
+  "f1-detectors/residual": {
+   "tasks": 5323,
+   "mae_model": 1.8797226716161393,
+   "mae_formula": 58.33915541497062,
+   "spearman_model": 0.8564499365326401,
+   "spearman_formula": 0.0769524949324842
+  }
+ }
+}

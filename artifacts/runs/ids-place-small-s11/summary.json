@@ -1,0 +1,51 @@
+[
+  {
+    "policy": "greedy-finish",
+    "instance": "ids-place-small",
+    "seed": 11,
+    "decision_time": "none",
+    "simulated_end_s": 29.71023356,
+    "all": {
+      "tasks": 350,
+      "unfinished": 0,
+      "deadline_miss_rate": 0.3457142857142857,
+      "latency_p50_s": 0.21526664299999965,
+      "latency_p95_s": 0.655028295000001,
+      "latency_p99_s": 0.699682396,
+      "latency_mean_s": 0.283858727414287
+    },
+    "short_deadline": {
+      "tasks": 154,
+      "unfinished": 0,
+      "deadline_miss_rate": 0.7857142857142857,
+      "latency_p50_s": 0.3889510549999997,
+      "latency_p95_s": 0.6885638440000008,
+      "latency_p99_s": 0.7061447709999982,
+      "latency_mean_s": 0.4251869170519487
+    },
+    "long_deadline": {
+      "tasks": 196,
+      "unfinished": 0,
+      "deadline_miss_rate": 0.0,
+      "latency_p50_s": 0.17430569900000137,
+      "latency_p95_s": 0.22832582300000936,
+      "latency_p99_s": 0.2853347970000044,
+      "latency_mean_s": 0.17281514984183854
+    },
+    "missed_attack_flow_fraction": 0.028409487339666903,
+    "weighted_missed_attack_flows": 3814.3250000000025,
+    "cold_starts": 0,
+    "placement": {
+      "cloud/full": 216,
+      "cloud/light": 52,
+      "edge/light": 30,
+      "fog/full": 5,
+      "fog/light": 47
+    },
+    "energy_edge_fog_j": 3246.508106,
+    "cloud_cost": 0.72902,
+    "decision_epochs": 140,
+    "decision_mean_s": 2.2081228131095744e-05,
+    "decision_max_s": 7.52079940866679e-05
+  }
+]

@@ -1,0 +1,434 @@
+{
+ "all": {
+  "base/flood": {
+   "tasks": 10581,
+   "mae_model": 0.3404299126184719,
+   "mae_formula": 58.67618423079992,
+   "spearman_model": 0.9994825040134598,
+   "spearman_formula": 0.44449515547143126
+  },
+  "base/residual": {
+   "tasks": 5280,
+   "mae_model": 3.5409678660462043,
+   "mae_formula": 6.484141642422031,
+   "spearman_model": 0.8285847189937428,
+   "spearman_formula": 0.47980199358965364
+  },
+  "drift/flood": {
+   "tasks": 21318,
+   "mae_model": 0.7978720355806963,
+   "mae_formula": 57.80371083603082,
+   "spearman_model": 0.9984870000092623,
+   "spearman_formula": 0.41821385656564697
+  },
+  "drift/residual": {
+   "tasks": 5583,
+   "mae_model": 4.07519499452314,
+   "mae_formula": 6.2770781576774715,
+   "spearman_model": 0.7898669710965976,
+   "spearman_formula": 0.5931093120479649
+  },
+  "load-x1/flood": {
+   "tasks": 3723,
+   "mae_model": 1.0599608541512224,
+   "mae_formula": 56.520628578722814,
+   "spearman_model": 0.9990177288305871,
+   "spearman_formula": 0.4664147505703159
+  },
+  "load-x1/residual": {
+   "tasks": 3777,
+   "mae_model": 3.630422351090048,
+   "mae_formula": 7.851809092322755,
+   "spearman_model": 0.8438179576913528,
+   "spearman_formula": 0.7316385140773256
+  },
+  "load-x5/flood": {
+   "tasks": 17571,
+   "mae_model": 0.2114553451356733,
+   "mae_formula": 58.48602183858904,
+   "spearman_model": 0.9993585983232222,
+   "spearman_formula": 0.33099753276406535
+  },
+  "load-x5/residual": {
+   "tasks": 7952,
+   "mae_model": 2.7887498496400545,
+   "mae_formula": 4.64234787820724,
+   "spearman_model": 0.7846020644806462,
+   "spearman_formula": 0.4287917270821853
+  },
+  "separation-5/flood": {
+   "tasks": 10295,
+   "mae_model": 0.6200772156224545,
+   "mae_formula": 59.94401948504964,
+   "spearman_model": 0.9995662851793271,
+   "spearman_formula": 0.3367074121952918
+  },
+  "separation-5/residual": {
+   "tasks": 5618,
+   "mae_model": 3.6509653696799704,
+   "mae_formula": 6.0449462905913425,
+   "spearman_model": 0.8216630744842083,
+   "spearman_formula": 0.44692928002575927
+  }
+ },
+ "without-base": {
+  "base/flood": {
+   "tasks": 105795,
+   "mae_model": 0.5212216208567538,
+   "mae_formula": 58.31167255339799,
+   "spearman_model": 0.998819371950223,
+   "spearman_formula": 0.44452415023120095
+  },
+  "base/residual": {
+   "tasks": 52857,
+   "mae_model": 4.447601899060662,
+   "mae_formula": 6.462573257010546,
+   "spearman_model": 0.7497629151269062,
+   "spearman_formula": 0.5101282459119556
+  },
+  "drift/flood": {
+   "tasks": 21318,
+   "mae_model": 0.7143789252353081,
+   "mae_formula": 57.80371083603082,
+   "spearman_model": 0.9983102373052003,
+   "spearman_formula": 0.41821385656564697
+  },
+  "drift/residual": {
+   "tasks": 5583,
+   "mae_model": 3.8449079967061897,
+   "mae_formula": 6.2770781576774715,
+   "spearman_model": 0.8138935676439952,
+   "spearman_formula": 0.5931093120479649
+  },
+  "load-x1/flood": {
+   "tasks": 3723,
+   "mae_model": 1.0492582139872801,
+   "mae_formula": 56.520628578722814,
+   "spearman_model": 0.9989589360286225,
+   "spearman_formula": 0.4664147505703159
+  },
+  "load-x1/residual": {
+   "tasks": 3777,
+   "mae_model": 3.5802607644844326,
+   "mae_formula": 7.851809092322755,
+   "spearman_model": 0.842943780440487,
+   "spearman_formula": 0.7316385140773256
+  },
+  "load-x5/flood": {
+   "tasks": 17571,
+   "mae_model": 0.15514271030758098,
+   "mae_formula": 58.48602183858904,
+   "spearman_model": 0.9995727319365558,
+   "spearman_formula": 0.33099753276406535
+  },
+  "load-x5/residual": {
+   "tasks": 7952,
+   "mae_model": 2.7066049552605165,
+   "mae_formula": 4.64234787820724,
+   "spearman_model": 0.7893102978101432,
+   "spearman_formula": 0.4287917270821853
+  },
+  "separation-5/flood": {
+   "tasks": 10295,
+   "mae_model": 0.49288446306552247,
+   "mae_formula": 59.94401948504964,
+   "spearman_model": 0.9993305429679579,
+   "spearman_formula": 0.3367074121952918
+  },
+  "separation-5/residual": {
+   "tasks": 5618,
+   "mae_model": 3.799492425888407,
+   "mae_formula": 6.0449462905913425,
+   "spearman_model": 0.8031136205687254,
+   "spearman_formula": 0.44692928002575927
+  }
+ },
+ "without-drift": {
+  "base/flood": {
+   "tasks": 10581,
+   "mae_model": 0.28245448206559315,
+   "mae_formula": 58.67618423079992,
+   "spearman_model": 0.9994887049357559,
+   "spearman_formula": 0.44449515547143126
+  },
+  "base/residual": {
+   "tasks": 5280,
+   "mae_model": 3.481421566565129,
+   "mae_formula": 6.484141642422031,
+   "spearman_model": 0.827253994294531,
+   "spearman_formula": 0.47980199358965364
+  },
+  "drift/flood": {
+   "tasks": 106594,
+   "mae_model": 2.0397431698507957,
+   "mae_formula": 57.77028630949485,
+   "spearman_model": 0.9951997631570453,
+   "spearman_formula": 0.417725791536038
+  },
+  "drift/residual": {
+   "tasks": 27837,
+   "mae_model": 4.9839885977736325,
+   "mae_formula": 6.355009739715145,
+   "spearman_model": 0.6624356999054506,
+   "spearman_formula": 0.5899148076795736
+  },
+  "load-x1/flood": {
+   "tasks": 3723,
+   "mae_model": 1.0148965425543215,
+   "mae_formula": 56.520628578722814,
+   "spearman_model": 0.9993306312344187,
+   "spearman_formula": 0.4664147505703159
+  },
+  "load-x1/residual": {
+   "tasks": 3777,
+   "mae_model": 3.6029942873830016,
+   "mae_formula": 7.851809092322755,
+   "spearman_model": 0.8414650525953127,
+   "spearman_formula": 0.7316385140773256
+  },
+  "load-x5/flood": {
+   "tasks": 17571,
+   "mae_model": 0.33362754614154294,
+   "mae_formula": 58.48602183858904,
+   "spearman_model": 0.9944345354669704,
+   "spearman_formula": 0.33099753276406535
+  },
+  "load-x5/residual": {
+   "tasks": 7952,
+   "mae_model": 2.70623945029969,
+   "mae_formula": 4.64234787820724,
+   "spearman_model": 0.7906646688951267,
+   "spearman_formula": 0.4287917270821853
+  },
+  "separation-5/flood": {
+   "tasks": 10295,
+   "mae_model": 0.5693874830686223,
+   "mae_formula": 59.94401948504964,
+   "spearman_model": 0.9994738738527541,
+   "spearman_formula": 0.3367074121952918
+  },
+  "separation-5/residual": {
+   "tasks": 5618,
+   "mae_model": 3.5780903638846318,
+   "mae_formula": 6.0449462905913425,
+   "spearman_model": 0.8248376245509679,
+   "spearman_formula": 0.44692928002575927
+  }
+ },
+ "without-load-x1": {
+  "base/flood": {
+   "tasks": 10581,
+   "mae_model": 0.39088028395998076,
+   "mae_formula": 58.67618423079992,
+   "spearman_model": 0.999518378115142,
+   "spearman_formula": 0.44449515547143126
+  },
+  "base/residual": {
+   "tasks": 5280,
+   "mae_model": 3.511571599963856,
+   "mae_formula": 6.484141642422031,
+   "spearman_model": 0.8259768620000028,
+   "spearman_formula": 0.47980199358965364
+  },
+  "drift/flood": {
+   "tasks": 21318,
+   "mae_model": 0.8017439350636968,
+   "mae_formula": 57.80371083603082,
+   "spearman_model": 0.9983931759475275,
+   "spearman_formula": 0.41821385656564697
+  },
+  "drift/residual": {
+   "tasks": 5583,
+   "mae_model": 4.038033147497438,
+   "mae_formula": 6.2770781576774715,
+   "spearman_model": 0.7925752110119693,
+   "spearman_formula": 0.5931093120479649
+  },
+  "load-x1/flood": {
+   "tasks": 18607,
+   "mae_model": 76.34910712180918,
+   "mae_formula": 55.106030030113125,
+   "spearman_model": 0.8765578504392076,
+   "spearman_formula": 0.4575279837146371
+  },
+  "load-x1/residual": {
+   "tasks": 18881,
+   "mae_model": 8.146519339160234,
+   "mae_formula": 7.856752910588037,
+   "spearman_model": 0.5686296066896648,
+   "spearman_formula": 0.7373461458914423
+  },
+  "load-x5/flood": {
+   "tasks": 17571,
+   "mae_model": 0.24342014169443088,
+   "mae_formula": 58.48602183858904,
+   "spearman_model": 0.9952515594183331,
+   "spearman_formula": 0.33099753276406535
+  },
+  "load-x5/residual": {
+   "tasks": 7952,
+   "mae_model": 2.740827823591495,
+   "mae_formula": 4.64234787820724,
+   "spearman_model": 0.7854944125197395,
+   "spearman_formula": 0.4287917270821853
+  },
+  "separation-5/flood": {
+   "tasks": 10295,
+   "mae_model": 0.6868674639062896,
+   "mae_formula": 59.94401948504964,
+   "spearman_model": 0.9993761421591699,
+   "spearman_formula": 0.3367074121952918
+  },
+  "separation-5/residual": {
+   "tasks": 5618,
+   "mae_model": 3.5785044258107437,
+   "mae_formula": 6.0449462905913425,
+   "spearman_model": 0.8253156225260465,
+   "spearman_formula": 0.44692928002575927
+  }
+ },
+ "without-load-x5": {
+  "base/flood": {
+   "tasks": 10581,
+   "mae_model": 0.35228932397880985,
+   "mae_formula": 58.67618423079992,
+   "spearman_model": 0.9996578158709859,
+   "spearman_formula": 0.44449515547143126
+  },
+  "base/residual": {
+   "tasks": 5280,
+   "mae_model": 3.5262497184744186,
+   "mae_formula": 6.484141642422031,
+   "spearman_model": 0.8253470886016893,
+   "spearman_formula": 0.47980199358965364
+  },
+  "drift/flood": {
+   "tasks": 21318,
+   "mae_model": 0.6143104511937296,
+   "mae_formula": 57.80371083603082,
+   "spearman_model": 0.9977286953665189,
+   "spearman_formula": 0.41821385656564697
+  },
+  "drift/residual": {
+   "tasks": 5583,
+   "mae_model": 4.04185371871656,
+   "mae_formula": 6.2770781576774715,
+   "spearman_model": 0.7976062812392349,
+   "spearman_formula": 0.5931093120479649
+  },
+  "load-x1/flood": {
+   "tasks": 3723,
+   "mae_model": 0.9962455843691151,
+   "mae_formula": 56.520628578722814,
+   "spearman_model": 0.9981676839369651,
+   "spearman_formula": 0.4664147505703159
+  },
+  "load-x1/residual": {
+   "tasks": 3777,
+   "mae_model": 3.6123770086359213,
+   "mae_formula": 7.851809092322755,
+   "spearman_model": 0.8421245512132391,
+   "spearman_formula": 0.7316385140773256
+  },
+  "load-x5/flood": {
+   "tasks": 87857,
+   "mae_model": 0.3429917775013096,
+   "mae_formula": 58.471213508436236,
+   "spearman_model": 0.9995340784698301,
+   "spearman_formula": 0.33655065818544116
+  },
+  "load-x5/residual": {
+   "tasks": 39900,
+   "mae_model": 7.294296347712681,
+   "mae_formula": 4.586386750751781,
+   "spearman_model": 0.45642143479541,
+   "spearman_formula": 0.4316150851749252
+  },
+  "separation-5/flood": {
+   "tasks": 10295,
+   "mae_model": 0.6172849648553114,
+   "mae_formula": 59.94401948504964,
+   "spearman_model": 0.9990973336507377,
+   "spearman_formula": 0.3367074121952918
+  },
+  "separation-5/residual": {
+   "tasks": 5618,
+   "mae_model": 3.5821346176015183,
+   "mae_formula": 6.0449462905913425,
+   "spearman_model": 0.8270616575919081,
+   "spearman_formula": 0.44692928002575927
+  }
+ },
+ "without-separation-5": {
+  "base/flood": {
+   "tasks": 10581,
+   "mae_model": 0.35344808318374055,
+   "mae_formula": 58.67618423079992,
+   "spearman_model": 0.999638413927721,
+   "spearman_formula": 0.44449515547143126
+  },
+  "base/residual": {
+   "tasks": 5280,
+   "mae_model": 3.5374201971520836,
+   "mae_formula": 6.484141642422031,
+   "spearman_model": 0.8260558717241844,
+   "spearman_formula": 0.47980199358965364
+  },
+  "drift/flood": {
+   "tasks": 21318,
+   "mae_model": 0.6970074763067883,
+   "mae_formula": 57.80371083603082,
+   "spearman_model": 0.9985582058619333,
+   "spearman_formula": 0.41821385656564697
+  },
+  "drift/residual": {
+   "tasks": 5583,
+   "mae_model": 4.039599964642493,
+   "mae_formula": 6.2770781576774715,
+   "spearman_model": 0.7984218781643632,
+   "spearman_formula": 0.5931093120479649
+  },
+  "load-x1/flood": {
+   "tasks": 3723,
+   "mae_model": 0.9030202259505938,
+   "mae_formula": 56.520628578722814,
+   "spearman_model": 0.9991192804184528,
+   "spearman_formula": 0.4664147505703159
+  },
+  "load-x1/residual": {
+   "tasks": 3777,
+   "mae_model": 3.5755204605049884,
+   "mae_formula": 7.851809092322755,
+   "spearman_model": 0.8443940735675886,
+   "spearman_formula": 0.7316385140773256
+  },
+  "load-x5/flood": {
+   "tasks": 17571,
+   "mae_model": 0.2621208748072468,
+   "mae_formula": 58.48602183858904,
+   "spearman_model": 0.9992373893482507,
+   "spearman_formula": 0.33099753276406535
+  },
+  "load-x5/residual": {
+   "tasks": 7952,
+   "mae_model": 2.7145426158262302,
+   "mae_formula": 4.64234787820724,
+   "spearman_model": 0.7904664650802018,
+   "spearman_formula": 0.4287917270821853
+  },
+  "separation-5/flood": {
+   "tasks": 51483,
+   "mae_model": 2.24879622859416,
+   "mae_formula": 60.43454242036455,
+   "spearman_model": 0.9974833752332793,
+   "spearman_formula": 0.3345208741927232
+  },
+  "separation-5/residual": {
+   "tasks": 27893,
+   "mae_model": 4.5827039226555355,
+   "mae_formula": 6.096550749638651,
+   "spearman_model": 0.667590525739635,
+   "spearman_formula": 0.45612533171284936
+  }
+ }
+}

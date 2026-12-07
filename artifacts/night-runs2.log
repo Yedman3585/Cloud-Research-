@@ -1,0 +1,214 @@
+
+=== A. tune SA-TOCA on each condition (training seed 7), three in parallel (08:47)
+==> artifacts/tune-satoca-drift.log <==
+/Users/yedige.mussabayev/Documents/ChatGPT/mahmud/configs/sa-toca-x3-drift.json 0.3231931765973023
+
+==> artifacts/tune-satoca-extract-1us.log <==
+/Users/yedige.mussabayev/Documents/ChatGPT/mahmud/configs/sa-toca-x3-extract-1us.json 0.12577431780078865
+
+==> artifacts/tune-satoca-load-x2.log <==
+/Users/yedige.mussabayev/Documents/ChatGPT/mahmud/configs/sa-toca-x3-load-x2.json 0.14689554678090327
+
+=== B. Python simulator, seeds 2-6: static splits tuned at x3 and on each condition (08:52)
+0 runs kept, 20 to do
+[1/20] load-x2                sa-toca                seed 2 objective 0.2252 (0 s)
+[2/20] load-x2                sa-toca                seed 3 objective 0.2251 (0 s)
+[3/20] load-x2                sa-toca                seed 4 objective 0.2272 (0 s)
+[4/20] load-x2                sa-toca                seed 5 objective 0.2259 (0 s)
+[5/20] load-x2                sa-toca                seed 6 objective 0.2264 (0 s)
+[6/20] load-x2                sa-toca-own            seed 2 objective 0.1477 (0 s)
+[7/20] load-x2                sa-toca-own            seed 3 objective 0.1621 (0 s)
+[8/20] load-x2                sa-toca-own            seed 4 objective 0.1607 (0 s)
+[9/20] load-x2                sa-toca-own            seed 5 objective 0.1609 (0 s)
+[10/20] load-x2                sa-toca-own            seed 6 objective 0.1638 (0 s)
+[11/20] extract-1us            sa-toca                seed 2 objective 0.2402 (0 s)
+[12/20] extract-1us            sa-toca                seed 3 objective 0.2440 (0 s)
+[13/20] extract-1us            sa-toca                seed 4 objective 0.2457 (0 s)
+[14/20] extract-1us            sa-toca                seed 5 objective 0.2421 (0 s)
+[15/20] extract-1us            sa-toca                seed 6 objective 0.2418 (0 s)
+[16/20] extract-1us            sa-toca-own            seed 2 objective 0.1321 (0 s)
+[17/20] extract-1us            sa-toca-own            seed 3 objective 0.1510 (0 s)
+[18/20] extract-1us            sa-toca-own            seed 4 objective 0.1383 (0 s)
+[19/20] extract-1us            sa-toca-own            seed 5 objective 0.1497 (0 s)
+[20/20] extract-1us            sa-toca-own            seed 6 objective 0.1282 (0 s)
+## Variants (one parameter changed from x3)
+
+| Variant | greedy-v2 | value-greedy-alerts | ps-anneal-alerts | ps-anneal-alerts − value-greedy-alerts (paired) |
+|---|---|---|---|---|
+| load-x2 | — | — | — | — |
+| extract-1us | — | — | — | — |
+
+## Ablations of ps-anneal-alerts (x3)
+
+| Change | Objective | Missed low-rate | Missed flood | Decision, ms |
+|---|---|---|---|---|
+| none | — | — | — | — |
+| ps-anneal (no alerts) | — | — | — | — |
+| no pruning | — | — | — | — |
+| no repair | — | — | — | — |
+| budget 10 ms | — | — | — | — |
+| budget 25 ms | — | — | — | — |
+| budget 100 ms | — | — | — | — |
+| alert window 10 s | — | — | — | — |
+| alert window 20 s | — | — | — | — |
+| oracle values | — | — | — | — |
+20 runs kept, 25 to do
+[1/25] drift                  greedy-v2              seed 3 objective 0.4699 (19 s)
+[2/25] drift                  greedy-v2              seed 2 objective 0.4663 (20 s)
+[3/25] drift                  greedy-v2              seed 5 objective 0.4813 (19 s)
+[4/25] drift                  greedy-v2              seed 4 objective 0.4531 (22 s)
+[5/25] drift                  greedy-v2              seed 6 objective 0.4423 (21 s)
+[6/25] drift                  value-greedy-alerts    seed 2 objective 0.3914 (33 s)
+[7/25] drift                  value-greedy-alerts    seed 3 objective 0.4032 (34 s)
+[8/25] drift                  value-greedy-alerts    seed 4 objective 0.3827 (34 s)
+[9/25] drift                  value-greedy-alerts    seed 5 objective 0.4014 (35 s)
+[10/25] drift                  value-greedy-alerts    seed 6 objective 0.4090 (35 s)
+[11/25] drift                  ps-anneal-alerts       seed 2 objective 0.3392 (34 s)
+[12/25] drift                  ps-anneal-alerts       seed 3 objective 0.3335 (36 s)
+[13/25] drift                  ps-anneal-alerts       seed 4 objective 0.3436 (36 s)
+[14/25] drift                  ps-anneal-alerts       seed 5 objective 0.3424 (35 s)
+[15/25] drift                  sa-toca                seed 2 objective 0.3579 (0 s)
+[16/25] drift                  sa-toca                seed 3 objective 0.3444 (0 s)
+[17/25] drift                  sa-toca                seed 4 objective 0.3487 (0 s)
+[18/25] drift                  sa-toca                seed 5 objective 0.3620 (0 s)
+[19/25] drift                  sa-toca                seed 6 objective 0.3653 (0 s)
+[20/25] drift                  sa-toca-own            seed 2 objective 0.3225 (0 s)
+[21/25] drift                  sa-toca-own            seed 3 objective 0.3302 (0 s)
+[22/25] drift                  sa-toca-own            seed 4 objective 0.3321 (0 s)
+[23/25] drift                  sa-toca-own            seed 5 objective 0.3297 (0 s)
+[24/25] drift                  sa-toca-own            seed 6 objective 0.3307 (0 s)
+[25/25] drift                  ps-anneal-alerts       seed 6 objective 0.3421 (35 s)
+## Variants (one parameter changed from x3)
+
+| Variant | greedy-v2 | value-greedy-alerts | ps-anneal-alerts | ps-anneal-alerts − value-greedy-alerts (paired) |
+|---|---|---|---|---|
+| load-x2 | — | — | — | — |
+| extract-1us | — | — | — | — |
+| drift | 0.463 ± 0.019 | 0.398 ± 0.013 | 0.340 ± 0.005 | -0.057 ± 0.015 |
+
+## Ablations of ps-anneal-alerts (x3)
+
+| Change | Objective | Missed low-rate | Missed flood | Decision, ms |
+|---|---|---|---|---|
+| none | — | — | — | — |
+| ps-anneal (no alerts) | — | — | — | — |
+| no pruning | — | — | — | — |
+| no repair | — | — | — | — |
+| budget 10 ms | — | — | — | — |
+| budget 25 ms | — | — | — | — |
+| budget 100 ms | — | — | — | — |
+| alert window 10 s | — | — | — | — |
+| alert window 20 s | — | — | — | — |
+| oracle values | — | — | — | — |
+45 runs kept, 15 to do
+[1/15] base                   sa-toca                seed 2 objective 0.2477 (0 s)
+[2/15] base                   sa-toca                seed 3 objective 0.2548 (0 s)
+[3/15] base                   sa-toca                seed 5 objective 0.2501 (0 s)
+[4/15] base                   sa-toca                seed 4 objective 0.2554 (0 s)
+[5/15] base                   sa-toca                seed 6 objective 0.2502 (0 s)
+[6/15] base                   fog-qiea               seed 2 objective 0.4402 (29 s)
+[7/15] base                   fog-qiea               seed 3 objective 0.4505 (32 s)
+[8/15] base                   fog-qiea               seed 4 objective 0.4379 (32 s)
+[9/15] base                   fog-qiea               seed 5 objective 0.4228 (32 s)
+[10/15] base                   fog-qiea               seed 6 objective 0.4356 (32 s)
+[11/15] base                   qiea-ps                seed 2 objective 0.4315 (30 s)
+[12/15] base                   qiea-ps                seed 3 objective 0.4134 (32 s)
+[13/15] base                   qiea-ps                seed 4 objective 0.4215 (32 s)
+[14/15] base                   qiea-ps                seed 5 objective 0.4071 (32 s)
+[15/15] base                   qiea-ps                seed 6 objective 0.4231 (32 s)
+## Variants (one parameter changed from x3)
+
+| Variant | greedy-v2 | value-greedy-alerts | ps-anneal-alerts | ps-anneal-alerts − value-greedy-alerts (paired) |
+|---|---|---|---|---|
+| base | — | — | — | — |
+| load-x2 | — | — | — | — |
+| extract-1us | — | — | — | — |
+| drift | 0.463 ± 0.019 | 0.398 ± 0.013 | 0.340 ± 0.005 | -0.057 ± 0.015 |
+
+## Ablations of ps-anneal-alerts (x3)
+
+| Change | Objective | Missed low-rate | Missed flood | Decision, ms |
+|---|---|---|---|---|
+| none | — | — | — | — |
+| ps-anneal (no alerts) | — | — | — | — |
+| no pruning | — | — | — | — |
+| no repair | — | — | — | — |
+| budget 10 ms | — | — | — | — |
+| budget 25 ms | — | — | — | — |
+| budget 100 ms | — | — | — | — |
+| alert window 10 s | — | — | — | — |
+| alert window 20 s | — | — | — | — |
+| oracle values | — | — | — | — |
+
+=== C. iFogSim, x3, 20 seeds: SA-TOCA and FOG-QIEA (08:59)
+80 runs kept, 40 to do
+[1/40] base dt=none seed 2 sa-toca                  objective 0.2478 (shadow 0.2477) missed low-rate 0.028 flood 0.570 decision 0 ms (9 s)
+[2/40] base dt=none seed 3 sa-toca                  objective 0.2550 (shadow 0.2548) missed low-rate 0.029 flood 0.586 decision 0 ms (9 s)
+[3/40] base dt=none seed 2 fog-qiea                 objective 0.4460 (shadow 0.4390) missed low-rate 0.334 flood 0.603 decision 54 ms (35 s)
+[4/40] base dt=none seed 4 sa-toca                  objective 0.2556 (shadow 0.2554) missed low-rate 0.033 flood 0.582 decision 0 ms (9 s)
+[5/40] base dt=none seed 3 fog-qiea                 objective 0.4491 (shadow 0.4433) missed low-rate 0.333 flood 0.612 decision 53 ms (38 s)
+[6/40] base dt=none seed 5 sa-toca                  objective 0.2504 (shadow 0.2501) missed low-rate 0.027 flood 0.578 decision 0 ms (9 s)
+[7/40] base dt=none seed 4 fog-qiea                 objective 0.4432 (shadow 0.4356) missed low-rate 0.309 flood 0.632 decision 54 ms (38 s)
+[8/40] base dt=none seed 6 sa-toca                  objective 0.2504 (shadow 0.2502) missed low-rate 0.025 flood 0.581 decision 0 ms (9 s)
+[9/40] base dt=none seed 5 fog-qiea                 objective 0.4253 (shadow 0.4199) missed low-rate 0.306 flood 0.592 decision 53 ms (38 s)
+[10/40] base dt=none seed 7 sa-toca                  objective 0.2485 (shadow 0.2482) missed low-rate 0.027 flood 0.574 decision 0 ms (9 s)
+[11/40] base dt=none seed 6 fog-qiea                 objective 0.4381 (shadow 0.4325) missed low-rate 0.309 flood 0.619 decision 54 ms (38 s)
+[12/40] base dt=none seed 8 sa-toca                  objective 0.2445 (shadow 0.2442) missed low-rate 0.027 flood 0.563 decision 0 ms (9 s)
+[13/40] base dt=none seed 7 fog-qiea                 objective 0.4342 (shadow 0.4300) missed low-rate 0.330 flood 0.578 decision 53 ms (38 s)
+[14/40] base dt=none seed 9 sa-toca                  objective 0.2540 (shadow 0.2533) missed low-rate 0.026 flood 0.588 decision 0 ms (9 s)
+[15/40] base dt=none seed 8 fog-qiea                 objective 0.4284 (shadow 0.4247) missed low-rate 0.329 flood 0.565 decision 53 ms (38 s)
+[16/40] base dt=none seed 10 sa-toca                  objective 0.2503 (shadow 0.2499) missed low-rate 0.025 flood 0.580 decision 0 ms (9 s)
+[17/40] base dt=none seed 9 fog-qiea                 objective 0.4231 (shadow 0.4193) missed low-rate 0.287 flood 0.614 decision 54 ms (36 s)
+[18/40] base dt=none seed 11 sa-toca                  objective 0.2464 (shadow 0.2460) missed low-rate 0.027 flood 0.567 decision 0 ms (9 s)
+[19/40] base dt=none seed 10 fog-qiea                 objective 0.4423 (shadow 0.4371) missed low-rate 0.321 flood 0.612 decision 54 ms (38 s)
+[20/40] base dt=none seed 12 sa-toca                  objective 0.2511 (shadow 0.2506) missed low-rate 0.027 flood 0.580 decision 0 ms (9 s)
+[21/40] base dt=none seed 11 fog-qiea                 objective 0.4402 (shadow 0.4351) missed low-rate 0.329 flood 0.596 decision 54 ms (32 s)
+[22/40] base dt=none seed 13 sa-toca                  objective 0.2554 (shadow 0.2551) missed low-rate 0.027 flood 0.591 decision 0 ms (9 s)
+[23/40] base dt=none seed 12 fog-qiea                 objective 0.4254 (shadow 0.4214) missed low-rate 0.291 flood 0.614 decision 54 ms (38 s)
+[24/40] base dt=none seed 14 sa-toca                  objective 0.2528 (shadow 0.2526) missed low-rate 0.028 flood 0.582 decision 0 ms (9 s)
+[25/40] base dt=none seed 13 fog-qiea                 objective 0.4372 (shadow 0.4331) missed low-rate 0.323 flood 0.597 decision 53 ms (38 s)
+[26/40] base dt=none seed 15 sa-toca                  objective 0.2475 (shadow 0.2468) missed low-rate 0.027 flood 0.570 decision 0 ms (9 s)
+[27/40] base dt=none seed 14 fog-qiea                 objective 0.4389 (shadow 0.4352) missed low-rate 0.329 flood 0.591 decision 54 ms (32 s)
+[28/40] base dt=none seed 16 sa-toca                  objective 0.2451 (shadow 0.2450) missed low-rate 0.026 flood 0.567 decision 0 ms (9 s)
+[29/40] base dt=none seed 15 fog-qiea                 objective 0.4359 (shadow 0.4315) missed low-rate 0.330 flood 0.583 decision 54 ms (38 s)
+[30/40] base dt=none seed 17 sa-toca                  objective 0.2533 (shadow 0.2525) missed low-rate 0.025 flood 0.588 decision 0 ms (9 s)
+[31/40] base dt=none seed 16 fog-qiea                 objective 0.4407 (shadow 0.4348) missed low-rate 0.328 flood 0.597 decision 53 ms (39 s)
+[32/40] base dt=none seed 18 sa-toca                  objective 0.2581 (shadow 0.2576) missed low-rate 0.027 flood 0.597 decision 0 ms (9 s)
+[33/40] base dt=none seed 17 fog-qiea                 objective 0.4272 (shadow 0.4233) missed low-rate 0.301 flood 0.604 decision 53 ms (38 s)
+[34/40] base dt=none seed 19 sa-toca                  objective 0.2558 (shadow 0.2554) missed low-rate 0.029 flood 0.588 decision 0 ms (9 s)
+[35/40] base dt=none seed 18 fog-qiea                 objective 0.4427 (shadow 0.4373) missed low-rate 0.314 flood 0.623 decision 54 ms (38 s)
+[36/40] base dt=none seed 20 sa-toca                  objective 0.2544 (shadow 0.2542) missed low-rate 0.023 flood 0.594 decision 0 ms (9 s)
+[37/40] base dt=none seed 19 fog-qiea                 objective 0.4419 (shadow 0.4367) missed low-rate 0.306 flood 0.633 decision 54 ms (38 s)
+[38/40] base dt=none seed 21 sa-toca                  objective 0.2457 (shadow 0.2450) missed low-rate 0.024 flood 0.570 decision 0 ms (9 s)
+[39/40] base dt=none seed 20 fog-qiea                 objective 0.4497 (shadow 0.4454) missed low-rate 0.338 flood 0.606 decision 54 ms (38 s)
+[40/40] base dt=none seed 21 fog-qiea                 objective 0.4421 (shadow 0.4365) missed low-rate 0.331 flood 0.597 decision 54 ms (35 s)
+
+=== D. iFogSim, non-stationary scenario, seeds 2-6 (09:07)
+60 runs kept, 25 to do
+[1/25] drift dt=none seed 2 greedy-v2                objective 0.4702 (shadow 0.4663) missed low-rate 0.250 flood 0.789 decision 39 ms (38 s)
+[2/25] drift dt=none seed 2 value-greedy-alerts      objective 0.4010 (shadow 0.3935) missed low-rate 0.181 flood 0.720 decision 63 ms (50 s)
+[3/25] drift dt=none seed 2 sa-toca                  objective 0.3582 (shadow 0.3579) missed low-rate 0.054 flood 0.806 decision 0 ms (22 s)
+[4/25] drift dt=none seed 2 sa-toca-own              objective 0.3226 (shadow 0.3225) missed low-rate 0.046 flood 0.730 decision 0 ms (19 s)
+[5/25] drift dt=none seed 2 ps-anneal-alerts         objective 0.3376 (shadow 0.3363) missed low-rate 0.052 flood 0.752 decision 63 ms (67 s)
+[6/25] drift dt=none seed 3 greedy-v2                objective 0.4742 (shadow 0.4699) missed low-rate 0.239 flood 0.816 decision 33 ms (38 s)
+[7/25] drift dt=none seed 3 value-greedy-alerts      objective 0.4090 (shadow 0.4030) missed low-rate 0.201 flood 0.710 decision 57 ms (50 s)
+[8/25] drift dt=none seed 3 sa-toca                  objective 0.3448 (shadow 0.3444) missed low-rate 0.058 flood 0.767 decision 0 ms (22 s)
+[9/25] drift dt=none seed 3 sa-toca-own              objective 0.3304 (shadow 0.3302) missed low-rate 0.053 flood 0.739 decision 0 ms (20 s)
+[10/25] drift dt=none seed 3 ps-anneal-alerts         objective 0.3348 (shadow 0.3335) missed low-rate 0.061 flood 0.731 decision 61 ms (70 s)
+[11/25] drift dt=none seed 4 greedy-v2                objective 0.4572 (shadow 0.4531) missed low-rate 0.226 flood 0.792 decision 38 ms (40 s)
+[12/25] drift dt=none seed 4 value-greedy-alerts      objective 0.3914 (shadow 0.3831) missed low-rate 0.181 flood 0.696 decision 57 ms (50 s)
+[13/25] drift dt=none seed 4 sa-toca                  objective 0.3486 (shadow 0.3487) missed low-rate 0.060 flood 0.773 decision 0 ms (22 s)
+[14/25] drift dt=none seed 4 sa-toca-own              objective 0.3323 (shadow 0.3321) missed low-rate 0.056 flood 0.740 decision 0 ms (20 s)
+[15/25] drift dt=none seed 4 ps-anneal-alerts         objective 0.3467 (shadow 0.3476) missed low-rate 0.071 flood 0.747 decision 60 ms (68 s)
+[16/25] drift dt=none seed 5 greedy-v2                objective 0.4855 (shadow 0.4813) missed low-rate 0.266 flood 0.804 decision 34 ms (37 s)
+[17/25] drift dt=none seed 5 value-greedy-alerts      objective 0.4059 (shadow 0.4008) missed low-rate 0.200 flood 0.704 decision 59 ms (51 s)
+[18/25] drift dt=none seed 5 sa-toca                  objective 0.3622 (shadow 0.3620) missed low-rate 0.063 flood 0.803 decision 0 ms (22 s)
+[19/25] drift dt=none seed 5 ps-anneal-alerts         objective 0.3467 (shadow 0.3454) missed low-rate 0.065 flood 0.755 decision 60 ms (68 s)
+[20/25] drift dt=none seed 5 sa-toca-own              objective 0.3298 (shadow 0.3297) missed low-rate 0.056 flood 0.732 decision 0 ms (19 s)
+[21/25] drift dt=none seed 6 greedy-v2                objective 0.4471 (shadow 0.4423) missed low-rate 0.210 flood 0.791 decision 37 ms (40 s)
+[22/25] drift dt=none seed 6 value-greedy-alerts      objective 0.4153 (shadow 0.4087) missed low-rate 0.211 flood 0.710 decision 60 ms (51 s)
+[23/25] drift dt=none seed 6 sa-toca                  objective 0.3658 (shadow 0.3653) missed low-rate 0.064 flood 0.810 decision 0 ms (22 s)
+[24/25] drift dt=none seed 6 sa-toca-own              objective 0.3309 (shadow 0.3307) missed low-rate 0.057 flood 0.735 decision 0 ms (19 s)
+[25/25] drift dt=none seed 6 ps-anneal-alerts         objective 0.3439 (shadow 0.3440) missed low-rate 0.059 flood 0.758 decision 60 ms (68 s)
+
+=== done (09:15)

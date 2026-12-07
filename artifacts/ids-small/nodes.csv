@@ -1,0 +1,4 @@
+name,mips,uplink_bytes_s,uplink_latency_s
+edge,1000,2000000,0.02
+fog,2000,1000000,0.08
+cloud,4000,1000000,0.0
