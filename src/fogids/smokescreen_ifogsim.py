@@ -47,7 +47,8 @@ def _assignment(task, stages):
     return [task.id, gw_mi, node, size, mi]
 
 
-def simulate_ifogsim(sc, policy, decision_time='none', drain_s=10.0, timeout_s=7200, log_path=None):
+def simulate_ifogsim(sc, policy, decision_time='none', drain_s=10.0, timeout_s=7200, log_path=None,
+                     return_trace=False):
     """``decision_time``: 'none' (decisions take effect at the epoch), 'measured' (the
     policy's wall-clock decision time is charged to the simulated clock) or a number of
     seconds charged at every epoch."""
@@ -120,4 +121,9 @@ def simulate_ifogsim(sc, policy, decision_time='none', drain_s=10.0, timeout_s=7
     metrics['decision_mean_s'] = sum(decision_s) / len(decision_s) if decision_s else 0.0
     metrics['decision_p95_s'] = sorted(decision_s)[int(0.95 * (len(decision_s) - 1))] if decision_s else 0.0
     metrics['decision_max_s'] = max(decision_s) if decision_s else 0.0
+    if return_trace:
+        # Kept opt-in: regular experiment JSONL remains compact.  This trace permits
+        # an independent estimator-fidelity calculation against iFogSim completion
+        # times rather than the Python shadow Engine.
+        metrics['ifogsim_finish'] = finish
     return metrics

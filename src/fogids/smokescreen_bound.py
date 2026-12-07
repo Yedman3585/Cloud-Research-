@@ -36,7 +36,7 @@ def ps_window_bound(sc, time_limit_s=10.0, verbose=False):
     total, gap_windows, solved = 0.0, 0, 0
     det = {c: 0.0 for c in counts}
     fa = 0.0
-    for (gw, _), tasks in windows.items():
+    for window_index, ((gw, _), tasks) in enumerate(windows.items(), 1):
         mips = sc.node(gw).mips
         opts, cost, load, budget, owner = [], [], [], [], []
         for i, t in enumerate(tasks):
@@ -88,8 +88,11 @@ def ps_window_bound(sc, time_limit_s=10.0, verbose=False):
             gap_windows += 1
             bound = res.mip_dual_bound
         total += bound
-        if verbose and len(tasks) > 4:
-            print(f'{gw} {len(tasks)} tasks {n} options: {"optimal" if res.status == 0 else "dual bound"}', flush=True)
+        if verbose and (len(tasks) > 4 or window_index % 100 == 0 or window_index == len(windows)):
+            print(
+                f'PS-window {window_index}/{len(windows)}: {gw} {len(tasks)} tasks, {n} options; '
+                f'{"optimal" if res.status == 0 else "dual bound"}', flush=True
+            )
         if res.x is not None:
             for k in np.flatnonzero(res.x > 0.5):
                 t, o = opts[k]

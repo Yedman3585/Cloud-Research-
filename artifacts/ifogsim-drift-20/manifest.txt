@@ -1,0 +1,7 @@
+6edb9d37b711281199c67ec4cbb8e95f8c01fc20
+Хэш SHA256 configs\ids-place-smokescreen-x3.json:
+aded615c0e7bc9dd30d8aad0b5267627962576f343ffe9aba986012d3e89af83
+CertUtil: -hashfile — команда успешно выполнена.
+Хэш SHA256 configs\sa-toca-x3-drift.json:
+fea6e74ab714767936519f6331efd1ac0fe9ec87ecef50b51ed2c0d47b4467f6
+CertUtil: -hashfile — команда успешно выполнена.

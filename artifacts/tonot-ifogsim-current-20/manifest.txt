@@ -1,0 +1,4 @@
+6edb9d37b711281199c67ec4cbb8e95f8c01fc20
+Хэш SHA256 configs\ids-place-smokescreen-tonot-x3.json:
+f4b171356dfe8b6fe410b6d3ad62de4b6eb26403c25cbac3f94e4b260cb74eae
+CertUtil: -hashfile — команда успешно выполнена.

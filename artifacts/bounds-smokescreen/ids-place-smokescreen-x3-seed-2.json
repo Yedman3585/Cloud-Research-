@@ -1,0 +1,49 @@
+{
+  "bounds": {
+    "fluid": {
+      "label": "fluid_bound",
+      "result": {
+        "constraints": 247531,
+        "detected_by_class": {
+          "bruteforce": 0.9936587316080652,
+          "ddos": 0.8000760629668511,
+          "dos": 0.9937347674026832,
+          "recon": 0.9943801240418431,
+          "web": 0.993482270799796
+        },
+        "false_alert_rate": 0.03793589413160279,
+        "missed_flood": 0.10309458481523293,
+        "missed_macro": 0.044933608636152256,
+        "missed_quiet": 0.006159624516765216,
+        "objective": 0.04683046131381084,
+        "options": 227731
+      },
+      "wall_seconds": 3645.217383999843
+    },
+    "ps_window": {
+      "label": "ps_window_bound",
+      "result": {
+        "false_alert_rate": 0.03657299289427082,
+        "missed_flood": 0.021510223505860404,
+        "missed_quiet": 0.008182426044285762,
+        "not_optimal": 74,
+        "objective": 0.007659952005919055,
+        "solved": 1814,
+        "windows": 1888
+      },
+      "wall_seconds": 3550.2242465999443
+    }
+  },
+  "config_name": "ids-place-smokescreen-x3",
+  "config_path": "configs/ids-place-smokescreen-x3.json",
+  "config_sha256": "aded615c0e7bc9dd30d8aad0b5267627962576f343ffe9aba986012d3e89af83",
+  "created_utc": "2026-11-30T08:03:17.130664+00:00",
+  "fluid_scope": "gateway",
+  "git_revision": "6edb9d37b711281199c67ec4cbb8e95f8c01fc20",
+  "ps_window_time_limit_s": 10.0,
+  "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+  "schema": "smokescreen-bound-v1",
+  "scipy_version": "1.18.1",
+  "seed": 2,
+  "updated_utc": "2026-12-03T21:31:07.778398+00:00"
+}

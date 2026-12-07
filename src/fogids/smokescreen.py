@@ -858,8 +858,11 @@ def fluid_bound(sc, lengths=(0.3, 0.5, 1.0, 2.0, 4.0), time_limit_s=900, scope='
         groups.setdefault(sc.node(t.gateway).parent if scope == 'fog' else t.gateway, []).append(i)
     det = {c: 0.0 for c in counts}
     total = {'objective': 0.0, 'fa': 0.0, 'options': 0, 'constraints': 0}
-    for members in groups.values():
+    import sys, time
+    started = time.perf_counter()
+    for k, members in enumerate(groups.values(), 1):
         _solve_group(sc, members, counts, lengths, time_limit_s, det, total, scope)
+        print(f'fluid_bound: group {k}/{len(groups)} done, {time.perf_counter() - started:.0f} s', file=sys.stderr, flush=True)
     detected = {c: det[c] / counts[c] for c in counts}
     benign = sum(t.benign_flows for t in sc.tasks)
     quiet = [c for c in counts if c not in FLOOD]

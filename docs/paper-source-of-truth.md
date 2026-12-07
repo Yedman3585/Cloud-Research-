@@ -1,0 +1,451 @@
+# IDS-PLACE — paper source of truth
+
+**Status:** 7 December 2026  
+**Purpose:** the conservative, centralized hand-off for the article. It contains verified facts, artifact paths, interpretation limits, and exclusions. If documents conflict, use the named raw artifact first, matching code/config second, and this file third.
+
+**Archival requirement:** all new artifacts listed here are currently local. Add the JSONL/JSON, manifests, matching configs, and run scripts to Git before submission.
+
+## 0. Document governance (read first)
+
+This file is the **single source of truth for the article**. Anything that reaches the paper must be here, with its raw artifact path. Other documents in `docs/` are historical working notes written before the final iFogSim reruns; their numbers (for example fog-qiea 0.440, “identical to the third decimal” TON results, DFL gains) are superseded and must not be quoted.
+
+- Sections 1–3 (paper sentence, contributions, research question) and section 7 (claim guardrails) are **locked by the author**. No tool or collaborator (including automated assistants) may reword the contributions, promote excluded material (DFL, specialists, families, mixture) into the main narrative, or relax a guardrail without the author's explicit approval. Edits there must be proposed, not applied.
+- Numbers in sections 5 and Appendix A are recomputed from raw JSONL by `scripts/make_paper_figures.py` and by the checks listed in section 15; a change in a raw artifact requires re-running that script and updating this file.
+- Last verification: 7 December 2026. All tables in section 5 were recomputed from the raw JSONL files and match to the printed precision (means, 95 % t half-widths, paired differences, seeds `2–6, 27–41`, config SHA-256 `aded615c…`).
+
+## 1. Paper in one sentence
+
+IDS-PLACE is an online edge–fog–cloud scheduler for sampled IDS inference: it uses recent gateway-level alert evidence to value residual traffic and a processor-sharing (PS)-aware simulated annealer to place work, without runtime ground-truth labels or per-condition offline tuning.
+
+The paper is **not** about quantum advantage or global optimality. Its solver is classical, Numba-accelerated simulated annealing over a QUBO-like epoch objective. DFL is a valid secondary methodological contribution, but must be framed with its measured transfer limits rather than as a universally superior learner.
+
+## 2. Locked contribution narrative
+
+### C1 — main contribution: online alert-evidence values
+
+Each gateway maintains a 40-second window of observed IDS alerts. For residual traffic, it estimates valuable attack flows as:
+
+a_hat(t) = max(floor, alert_share(gateway, 40 s) × n_flows(t)).
+
+The estimate values candidate inference tasks at decision time. It needs no runtime attack labels; calibration does use labels and must never be described simply as label-free. In primary iFogSim smokescreen experiments, removing alert evidence from the otherwise comparable PS annealer worsens the objective by **8.95 +/- 0.28 percentage points** at base and **8.44 +/- 0.26 points** under drift (20 paired seeds in each condition; lower is better). This is the central causal evidence.
+
+### C2 — enabling systems contribution: PS-aware epoch scheduling
+
+Every 100 ms the scheduler chooses either drop or a destination/model/sampling/feature-extraction option for each task. Its energy contains the within-epoch sum-of-completion-times form for a processor-sharing CPU,
+
+sum_i a_i y_i + 2 sum_(i<j) min(a_i, a_j) y_i y_j,
+
+along with FIFO-link and soft-deadline terms. Dominance pruning, repair, and Numba simulated annealing make the heuristic usable. This is enabling systems work, not a new queueing theorem and not a proof of deadline-exact scheduling across a complete simulation.
+
+### C3 — secondary contribution: decision-focused QUBO coefficients
+
+The learned estimator uses scheduler-visible features. DFL then learns task-dependent value and false-alert weights for the QUBO from decision regret rather than optimising prediction accuracy alone. Its implementation uses standardised task features, zeroth-order antithetic optimisation of annealer regret, cross-fitted attack-flow estimates, and held-out validation epochs; see `src/fogids/dfl.py`, `scripts/train_dfl.py`, and `docs/learned-values.md`.
+
+On the documented 20-seed iFogSim x3/drift study, DFL improves on two-stage learning by 0.2–0.3 points: x3 **0.245 +/- 0.002** versus **0.247 +/- 0.002**, and drift **0.312 +/- 0.002** versus **0.315 +/- 0.002**. Its contribution is not “DFL wins everywhere”: on the unseen detector-shift family F1 it transfers worse than two-stage learning (0.345 versus 0.287). This is a meaningful decision-quality contribution and boundary result. Archive the complete training/model/data bundle with the final paper artifacts.
+
+## 3. Research question and supported answer
+
+**Question.** Can alert-derived online values improve an otherwise identical PS-aware scheduler, remain close to a static schedule tuned offline with labels at its tuning condition, and transfer better when that static schedule is exposed to drift?
+
+**Supported answer.** Under stated simulation/calibration assumptions, yes: alerts improve PS scheduling strongly; at base the online policy is close to SA-TOCA, which was label-tuned on base; during drift it improves on the *base-tuned* SA-TOCA but trails a static schedule retuned with drift labels. Do not call this formal equivalence, universal superiority, or optimal adaptation.
+
+## 4. System and experimental protocol
+
+### 4.1 Decision setting
+
+- Topology: 32 edge gateways, 4 fog nodes, 1 cloud node.
+- Scheduling epoch: 100 ms.
+- Task option: DROP, or destination + light/full detector + sampling fraction + feature-extraction location. Fractions are {1, .5, .2, .05, .01}.
+- Objective (lower is better): macro-averaged missed detection across attack classes + 0.05 × benign false-alert rate.
+- Primary workload: **smokescreen**—DDoS/DoS flood traffic masks low-rate recon, web, and bruteforce attacks.
+- iFogSim2 is the paper simulator. The Python Engine is diagnostics/appendix material only unless explicitly labelled.
+
+The principal x3 config is `configs/ids-place-smokescreen-x3.json`, SHA-256 `aded615c0e7bc9dd30d8aad0b5267627962576f343ffe9aba986012d3e89af83` for the main 20-seed run. Its manifest reports Git revision `6edb9d37…`; archive the full manifest in the release.
+
+### 4.2 Construction details that captions must carry
+
+Paper iFogSim `ps-anneal-alerts` is built with `floor=3`, a 40-s alert horizon, and normally a 50-ms annealing budget. `ps-anneal` is the matched no-alert control. Every final caption needs policy constructor, floor, false-alert weight, alert horizon, annealing budget, seeds, simulator, and whether decision time is charged.
+
+`AlertPSAnneal` itself defaults to `floor=1`; some old screening/hand-tuning work may use it. Never mix that work with paper tables.
+
+The paper runs use `decision_time=none`: measured decision wall time is a computational diagnostic, **not charged into simulation time**. It is not a deployed real-time latency claim.
+
+### 4.3 Datasets and calibration scope
+
+**CICIoT2023 is the primary calibration.** The calibration uses 559,800 rows from 309 CSV files, maps 34 labels to seven attack classes plus benign, and derives a light MLP and full GRU detector profile. The x3 values are 2,566 MIPS at gateway, 37,793 MIPS at fog, and 64,000 MIPS in cloud. These are calibrated simulation values, not a physical deployment benchmark.
+
+**TON-IoT is alternative-calibration sensitivity evidence.** It uses the authors’ preprocessed `Train_Test_Network.csv` Zeek-flow file (211,043 rows in the project copy), project-specific class mapping/detectors, and packet-level DDoS/DoS statistics. The full detector is an MLP rather than CICIoT's GRU. TON therefore changes more than dataset identity or detector quality; it is not clean cross-dataset generalisation evidence. Cite it as alternative detector-and-traffic calibration.
+
+Current TON iFogSim results use the current config/manifest. Old TON Python tables were created before config commit `3a125f9`, and must not be merged into current iFogSim tables.
+
+### 4.4 Baselines
+
+| Policy | Correct role |
+|---|---|
+| `greedy-v2` | rule-based scheduler, no epoch-wide optimisation |
+| `value-greedy-alerts` | greedy control using alert values |
+| `ps-anneal` | primary no-alert ablation |
+| `ps-anneal-alerts` | proposed online policy |
+| SA-TOCA | static split tuned offline with labels; favoured at its tuning point |
+| `fog-qiea`, `qiea-ps` | project quantum-inspired/evolutionary comparators; no quantum-advantage claim |
+| `ps-anneal-oracle-value` | same annealer with exact task values; diagnostic, not global optimum |
+
+
+## 4A. Problem and method details (for the Method section)
+
+### 4A.1 Scenario and task model (`src/fogids/smokescreen.py`)
+
+- Horizon 60 s; every gateway window (1 s) is split by a cheap header pass into a **flood stream** (heavy-hitter flows) and a **residual stream**. The split is imperfect (`separation_error` 0.02). Each stream is cut into tasks of at most 1,000 flows. The scheduler sees a pre-filter score (noise 0.15) per task, never attack labels.
+- Deadlines: 0.3 s for high-risk tasks (pre-filter score ≥ 0.5), 2.0 s otherwise. 25 % of gateways are critical (weight 3.0).
+- A decision is `DROP` or `(node, model ∈ {light, full}, sampling fraction f ∈ {1, .5, .2, .05, .01}, extraction site ∈ {gateway, node})`. At the gateway, features are extracted and shipped; at the node, sampled raw packets are shipped and the node extracts. Feature extraction costs 7.5 µs/packet (header hash 0.05 µs/packet) at a reference 8,000 MIPS, measured with dpkt on an M2 (`docs/calibration.md`).
+- Detection of attack class c in a task analysed at fraction f by a model with per-flow recall r_c over a_c flows of c: probability `1 − (1 − f·r_c)^{a_c}`, and zero if the task misses its deadline. Analysed benign flows raise false alerts at the model's FPR. Per-flow quality does not depend on f (measured, `scripts/sampling_eval.py`).
+- **Objective** (lower is better): macro-average over attack classes of the missed-detection fraction, plus **0.05 × false alerts per benign flow**. The 0.05 is the *objective* weight. It is different from the scheduler's internal option-value weight `fa_weight = 1e-4` (section 4A.3); captions must not confuse the two.
+- Missed low-rate (`missed_quiet`) = macro miss over the non-flood classes present in the scenario (recon, web, bruteforce); missed flood (`missed_flood`) = macro miss over DDoS and DoS. Both are stored beside the objective in each JSONL row.
+
+Attack schedule of the x3 CICIoT scenario (`configs/ids-place-smokescreen-x3.json`):
+
+| Class | Start–duration (s) | Gateways | Flows/s |
+|---|---|---|---:|
+| DDoS | 15, 25 | 12 (0–7, 16–19) | 14,254.5 |
+| DoS | 42, 12 | 8 (8–15) | 11,055.6 |
+| recon | 10, 46 | 6 | 40 |
+| web | 10, 46 | 6 | 15 |
+| bruteforce | 10, 46 | 6 | 15 |
+
+Topology: 4 fog nodes × 8 gateways + 1 cloud. Gateway 2,566 MIPS, 1 GB, uplink 1.25 MB/s, 5 ms; fog 37,793 MIPS, 8 GB, uplink 12.5 MB/s, 30 ms; cloud 64,000 MIPS. The light model is resident on gateways; fog and cloud host both. The x3 label is the load multiplier of the flood traffic; the load curve in Appendix A uses x1…x5.
+
+### 4A.2 Detector profiles (calibration inputs)
+
+| Profile | Light FPR | Full FPR | Low-rate recall (recon/web/brute), light | same, full | Packets/flow DDoS/DoS |
+|---|---:|---:|---|---|---|
+| CICIoT2023 (primary) | 0.2559 | 0.1268 | 0.855 / 0.871 / 0.857 | 0.844 / 0.917 / 0.909 | 100 / 100 |
+| TON-IoT (current config) | 0.2848 | 0.1296 | 0.995 / 0.998 / 0.999 | 0.999 / 0.998 / 0.999 | 3 / 2 |
+
+Inference cost per flow also differs (light 0.001194 vs 0.000283 MI; full 0.09873 vs 0.002323 MI). TON-IoT therefore gives near-perfect detectors, very light flood packets and cheap inference, so the scenario is *much easier* (objective about 0.01 instead of 0.25). That is the reason for the different scale in section 5.4, not a replication failure. Calibration uses labels offline; nothing in the table is available at runtime beyond the detectors' outputs.
+
+### 4A.3 Scheduler (`ps-anneal-alerts`; `src/fogids/smokescreen_qubo.py`, `fast_anneal.py`)
+
+1. **Per-epoch candidate set.** For every released task, enumerate options (node, model, f, site). Each option induces a load `a_{o,r}` (seconds of exclusive use) on every resource r it uses: gateway CPU, uplinks, fog/cloud CPU.
+2. **Processor-sharing contention term.** For jobs starting together on one CPU, the sum of PS finish times is `Σ_i a_i + 2 Σ_{i<j} min(a_i, a_j)`, an exact quadratic (QUBO) term in binary placement variables (`docs/ps-model.md`). The model of one job's latency is `F_o = Σ_{stages} Σ_p min(a_{o,r}, a_{p,r})` over all jobs on r. Uplinks use the same form as an approximate shortest-first FIFO queue plus transfer and propagation time plus the link's current backlog. Work already committed (running or in-flight jobs with deadlines still ahead) enters as fixed jobs.
+3. **Energy** (`EpochPS`): `E = − Σ_o V_o · 1[F_o ≤ B_o] + κ Σ_o max(0, F_o − B_o)/D_o`, with budget `B_o = release + 0.9·deadline − now − decision delay` (slack 0.1), horizon `D_o` the task deadline, κ = 2. This is deadline-exact **within the epoch** (jobs of the current epoch plus committed work); future epochs are unknown, so it is not an exactness claim for the full simulation. Section 5.5 quantifies the estimator's fidelity.
+4. **Dominance pruning** removes options that are dominated in (value, loads) per task. **Simulated annealing** (Numba kernel with incremental energy updates, about 120k moves in 50 ms on the development machine) starts from the most valuable option that fits each task alone, with geometric temperature `T0 = 0.5 → T1 = 0.005` over a move count calibrated to the 50-ms wall budget. **Repair**: after annealing, each task's annealed option is re-checked against the estimator with the slack; failing that, the remaining options in decreasing value; failing all, the task is dropped.
+5. **Option value (the alert-evidence part, contribution C1).** For option o of task t: `V = share · criticality · p − fa_weight · fa`, with `p = 1 − (1 − f·r_model)^{a}` and `fa = f · n_flows · (1 − prefilter_score) · FPR_model`; `share = 1/chunks` for flood tasks cut into several chunks. The attack-flow estimate `a` is:
+   - residual task: `a = max(floor, share_g · n_flows)` where, over the gateway's residual-stream alerts of the last 40 s, `A` = low-rate alerts, `E` = analysed flows × FPR (alerts expected from benign flows alone), `N` = analysed flows × mean recall, and `share_g = max(0, A − E)/N`;
+   - flood task: `a = max(5, n_flows · prefilter_score)` (pre-filter estimate; alerts are not used).
+   Paper constants: floor 3, horizon 40 s, `fa_weight = 1e-4`, `min_attack` 5, κ 2, slack 0.1, budget 50 ms. `ps-anneal` (no alerts) uses the same machinery with a fixed prior in place of `share_g`.
+6. **Labels.** The scheduler never reads ground-truth labels during a run. Detector calibration and SA-TOCA tuning use labels offline. The alert window is a *delayed, noisy observation* (alerts include false positives, which `E` subtracts on average).
+
+### 4A.4 Comparators (as implemented)
+
+- `greedy-v2`: rule-based, no epoch-wide optimisation.
+- `value-greedy-alerts`: one task at a time with the same alert values (isolates the value of epoch-wide optimisation).
+- `ps-anneal`: same annealer, no alert evidence (isolates C1).
+- `sa-toca` (Sudyana et al., IEEE TSC 2025, adapted): a static policy. For each of four traffic classes (flood/residual × high/low deadline) it fixes, offline, route shares over local, fog, fog-raw (sampled raw packets to fog), cloud and drop, plus one model and one sampling fraction; tasks are routed by deterministic weighted round robin with no feedback from system state. Parameters are annealed on training seeds with **our objective** and ground-truth labels at x3, which favours the baseline (the original optimises a cost model). `sa-toca-own` (drift): retuned with drift-condition labels.
+- `fog-qiea` / `qiea-ps`: quantum-inspired evolutionary search (population 12, rotation rate 0.2) over the *same* alert-based option values, deadline rule and repair; `fog-qiea` scores candidates with an additive contention model, `qiea-ps` with the PS energy (optimizer-only swap). **Both run in pure Python with full re-evaluation of every candidate inside the same 50-ms budget, whereas the annealer uses a compiled incremental kernel.** The 0.45 vs 0.255 gap therefore mixes the search algorithm and evaluation throughput; it must be described as “under an equal wall-time budget”, not as an algorithmic-quality proof. A QIEA run with a much larger budget (decision time not charged) would separate the two (section 13, open item 1). All paper iFogSim runs use floor 3 for both QIEA and `ps-anneal-alerts`; the class default `floor=1` of `AlertPSAnneal` is not used in paper runs.
+- `ps-anneal-oracle-value`: same annealer with task values computed from ground truth. Diagnostic only.
+
+### 4A.5 iFogSim closed loop (`scripts/smokescreen_ifogsim.py`, `src/fogids/smokescreen_ifogsim.py`, `java/org/fogids/IdsStaged.java`)
+
+The simulator is iFogSim2 (CloudSim CPUs with processor sharing, FIFO uplinks). The Python scheduler runs as a controller in a lock-step loop: iFogSim sends, every 100 ms, the tasks released and the completions so far (JSON lines over a pipe); Python decides, computes the work of each stage in MI, and replies with assignments `[task, gateway_mi, node, bytes, node_mi]` (node `null` = drop). iFogSim executes the stages and finally returns every task's actual finish time. Metrics use iFogSim's finish times; alerts fed back to the scheduler come from tasks iFogSim actually completed on time. A Python “shadow” model of the same decisions is also recorded (`shadow_objective`) to measure the scheduler's own prediction error. Work is executed at 1,000× resolution because tuple lengths are integers (times unchanged). The paper runs charge no decision time (`decision_time = none`).
+
+## 5. Verified paper evidence
+
+All reported intervals are 95% Student-t half-widths unless called paired. Lower objective is better. Twenty seeds means `2–6, 27–41`, not 20 consecutive seeds and not five seeds.
+
+### 5.1 Primary causal test: alert-evidence ablation in iFogSim
+
+Raw artifacts:
+
+- `artifacts/ifogsim-alert-ablation-20/base/runs.jsonl`
+- `artifacts/ifogsim-alert-ablation-20/drift/runs.jsonl`
+
+| Condition | PS anneal, no alerts | PS anneal, alerts | Paired alert improvement |
+|---|---:|---:|---:|
+| x3/base | 0.3442 | 0.2547 | **0.0895 +/- 0.0028**; 20/20 seeds |
+| drift | 0.4239 | 0.3396 | **0.0844 +/- 0.0026**; 20/20 seeds |
+
+This is the first main result. Plot paired seed-level slopes or paired differences, not only bars.
+
+### 5.2 Main iFogSim comparison: CICIoT-calibrated smokescreen x3
+
+Raw artifact: `artifacts/ifogsim-main-20/runs.jsonl` (140 valid rows: 7 policies × 20 seeds). Manifest: `artifacts/ifogsim-main-20/manifest.txt`.
+
+| Policy | Objective | Missed low-rate | Missed flood | Mean decision time |
+|---|---:|---:|---:|---:|
+| oracle task values | **0.2287 +/- 0.0026** | 0.020 | 0.537 | 108.6 ms |
+| SA-TOCA | **0.2508 +/- 0.0024** | 0.026 | 0.580 | 0.1 ms |
+| ps-anneal-alerts | 0.2547 +/- 0.0023 | **0.018** | 0.595 | 76.6 ms |
+| value-greedy-alerts | 0.3237 +/- 0.0059 | 0.137 | 0.591 | 103.6 ms |
+| greedy-v2 | 0.3877 +/- 0.0051 | 0.160 | 0.716 | 61.5 ms |
+| fog-qiea | 0.4498 +/- 0.0048 | 0.315 | 0.640 | 68.1 ms |
+| qiea-ps | 0.4511 +/- 0.0067 | 0.293 | 0.676 | 72.2 ms |
+
+Paired `ps-anneal-alerts − SA-TOCA` is **+0.0040 +/- 0.0021**; online is better on 3/20 seeds. Write “close to the offline label-tuned schedule at its tuning condition,” not superiority or formal equivalence. Oracle measures value-information headroom; it is not an optimum.
+
+Reading the columns: `ps-anneal-alerts` has the lowest low-rate miss of every feasible policy (0.018, below SA-TOCA's 0.026) and a slightly higher flood miss (0.595 vs 0.580). Most of the gap to value-greedy (0.137 low-rate miss) comes from epoch-wide optimisation, most of the gap to greedy-v2 from both factors, and the no-alert ablation (5.1) isolates the contribution of alert evidence. Mean decision times (61–109 ms) include model construction and are **not charged** to simulated time; the oracle's mean (108.6 ms) exceeds the 100-ms epoch, so none of these timings may be presented as deployable latency (section 7).
+
+### 5.3 Drift: the valid adaptation comparison
+
+Raw artifact: `artifacts/ifogsim-drift-20/runs.jsonl` (120 valid rows: 6 policies × 20 seeds).
+
+| Drift policy | Objective | Missed low-rate | Missed flood | Mean decision time |
+|---|---:|---:|---:|---:|
+| oracle task values | **0.2912 +/- 0.0024** | 0.053 | 0.645 | 71.8 ms |
+| SA-TOCA retuned with drift labels | **0.3290 +/- 0.0016** | 0.054 | 0.734 | — |
+| ps-anneal-alerts | 0.3396 +/- 0.0025 | 0.063 | 0.741 | 79.2 ms |
+| SA-TOCA fixed from x3 | 0.3527 +/- 0.0041 | 0.062 | 0.782 | — |
+| value-greedy-alerts | 0.4092 +/- 0.0057 | — | — | — |
+| greedy-v2 | 0.4607 +/- 0.0054 | — | — | — |
+
+`ps-anneal-alerts − fixed SA-TOCA = −0.0132 +/- 0.0029`: online alerts improve transferred static SA-TOCA by 1.32 points. They remain about 1.06 points behind SA-TOCA retuned using labels from the drift condition. The retuned row is the required honesty control.
+
+### 5.4 TON-IoT alternative calibration: current 20-seed iFogSim
+
+Raw artifact: `artifacts/tonot-ifogsim-current-20/runs.jsonl` (140 valid rows: 7 policies × 20 seeds; include matching current config and manifest in the caption).
+
+| Policy | Objective |
+|---|---:|
+| oracle task values | **0.0032 +/- 0.0003** |
+| ps-anneal-alerts | **0.0105 +/- 0.0005** |
+| value-greedy-alerts | 0.0337 +/- 0.0008 |
+| qiea-ps | 0.1385 +/- 0.0042 |
+| fog-qiea | 0.1577 +/- 0.0051 |
+| SA-TOCA | 0.2253 +/- 0.0005 |
+| greedy-v2 | 0.3286 +/- 0.0054 |
+
+The scale is radically different from CICIoT. This is sensitivity under a different combined detector/traffic calibration—not an “identical to third decimal” result or clean dataset-only replication.
+
+### 5.5 PS estimator fidelity against iFogSim
+
+Raw artifacts: `artifacts/ps-fidelity-ifogsim/runs.jsonl` and summary. For x3, five seeds (`2–6`), `floor=3`, and `ps-anneal-alerts`:
+
+| Measure | Value |
+|---|---:|
+| Spearman rank correlation | 0.637 +/- 0.026 |
+| MAE | 131.2 +/- 4.7 ms |
+| mean signed error | +102.9 +/- 2.6 ms |
+| deadline agreement | 0.932 +/- 0.007 |
+| broken-promise rate | 0.068 +/- 0.007 |
+
+Positive signed error is optimistic prediction in the artifact convention. This is **moderate rank fidelity with high deadline agreement**, not high-fidelity simulator equivalence. It supports a PS heuristic with a clear limitation.
+
+**Addendum: Python Engine (“shadow”) vs iFogSim objective**, recomputed from `ifogsim-main-20/runs.jsonl` (`objective − shadow_objective`, mean over 20 seeds): `ps-anneal-alerts` −0.0002, oracle −0.0001, SA-TOCA +0.0003, greedy-v2 +0.0053, qiea-ps +0.0046, fog-qiea +0.0054, value-greedy-alerts +0.0099 (maximum single-run gap 0.018). The Engine therefore reproduces iFogSim's objective for the proposed policy to within about 0.0004, and underestimates it by up to one point for myopic or throughput-limited policies. This supports using the Engine for diagnostics; it does not replace iFogSim for any reported table. Per-seed accepted predictions are about 4,600–4,700 (seed 2: 4,700); the summary table reports the pooled count.
+
+### 5.6 Bound diagnostics
+
+Raw artifact: `artifacts/bounds-smokescreen/ids-place-smokescreen-x3-seed-2.json`.
+
+- **Gateway-scope fluid LP lower bound:** 0.04683046; 227,731 options, 247,531 constraints, 3,645.2 s.
+- **PS-window lower bound:** 0.007659952; 1,888 windows, 1,814 solved optimal and 74 stopped at the 10-s limit using valid dual bounds; 3,550.2 s.
+- Exact fog-scope fluid LP failed with `MemoryError: std::bad_alloc`; this is not a numerical result.
+
+These are optimistic relaxations with different scopes and omitted interactions. The smaller PS-window value is not necessarily tighter. Neither proves closeness to a global optimum or represents a feasible policy.
+
+### 5.7 DFL: decision quality and transfer boundary
+
+The DFL protocol and full reported tables are in `docs/learned-values.md`; its executable method is `src/fogids/dfl.py` and `scripts/train_dfl.py`. Local seed-level Python evidence is in `artifacts/robustness/runs.jsonl` and `artifacts/families/runs.jsonl`. **Audit status, 7 December 2026:** this checkout does not contain `artifacts/value-data/`, `artifacts/models/`, or an independently identifiable 20-seed iFogSim DFL JSONL. The x3/drift 20-seed values below are therefore documented results, not locally re-computed raw-JSONL results. The archival release must add that run log, raw epoch/value data, model weights, and a manifest; if these files are held elsewhere, copy them into the canonical paths before release.
+
+| Policy / condition | x3 iFogSim | drift iFogSim | F1 unseen family | F4 unseen family | F3 unseen family |
+|---|---:|---:|---:|---:|---:|
+| alert formula | 0.254 +/- 0.002 | 0.341 +/- 0.003 | 0.356 +/- 0.017 | 0.386 +/- 0.012 | **0.316 +/- 0.004** |
+| two-stage learned | 0.247 +/- 0.002 | 0.315 +/- 0.002 | **0.287 +/- 0.005** | **0.386 +/- 0.013** | 0.334 +/- 0.006 |
+| DFL | **0.245 +/- 0.002** | **0.312 +/- 0.002** | 0.345 +/- 0.019 | 0.388 +/- 0.012 | 0.335 +/- 0.007 |
+
+DFL yields a small but consistent 0.2–0.3-point improvement on primary x3/drift cases versus two-stage learning. The unseen-family panel is equally important: it shows DFL is not uniformly transferable, especially under the F1 detector-profile shift. Present both parts together; the contribution is decision-focused coefficient learning and its measured boundary, not a leaderboard sweep.
+
+
+### 5.7 Python Engine robustness (appendix only; 5 seeds `2–6`, not iFogSim)
+
+Source: `artifacts/robustness/runs.jsonl`; `ps-anneal-alerts` built with floor 3. Mean ± 95 % t half-width, lower is better. Oracle is shown where recorded. The Python Engine tracks iFogSim closely for the proposed policy (section 5.5 addendum) but not exactly for the others, so use this table for trends, not for headline numbers. **Do not mix with the 20-seed iFogSim tables.**
+
+| Condition | greedy-v2 | value-greedy-alerts | ps-anneal-alerts | oracle values |
+|---|---:|---:|---:|---:|
+| load x1 | 0.167 ± 0.012 | 0.200 ± 0.019 | **0.087 ± 0.008** | 0.106 ± 0.005 |
+| load x1.5 | 0.245 ± 0.015 | 0.231 ± 0.015 | **0.094 ± 0.008** | — |
+| load x2 | 0.309 ± 0.013 | 0.252 ± 0.007 | **0.149 ± 0.010** | 0.144 ± 0.010 |
+| load x2.5 | 0.349 ± 0.018 | 0.275 ± 0.008 | **0.199 ± 0.010** | — |
+| load x4 | 0.424 ± 0.016 | 0.368 ± 0.015 | **0.340 ± 0.007** | — |
+| load x5 | 0.456 ± 0.015 | 0.412 ± 0.010 | **0.379 ± 0.008** | 0.327 ± 0.006 |
+| extraction 1 µs/packet | 0.408 ± 0.016 | 0.323 ± 0.019 | **0.088 ± 0.010** | 0.077 ± 0.007 |
+| extraction 3 µs/packet | 0.411 ± 0.013 | 0.347 ± 0.010 | **0.154 ± 0.009** | — |
+| separation error 0 | 0.353 ± 0.005 | 0.285 ± 0.014 | **0.251 ± 0.008** | — |
+| separation error 5 % | 0.497 ± 0.015 | 0.421 ± 0.016 | **0.350 ± 0.010** | 0.306 ± 0.009 |
+| large (8 × 16 gateways) | 0.378 ± 0.006 | 0.316 ± 0.005 | **0.260 ± 0.003** | 0.237 ± 0.003 |
+
+Notes: at x1 the “oracle” (0.106) is *worse* than alerts (0.087), confirming the oracle is a value-information reference scaled for the heavy regime, not an optimum. SA-TOCA rows of the older documents (x2 0.226/0.159, extraction 1 µs 0.243/0.140, and so on) have no raw artifact and are therefore **not** reproduced here; do not cite them.
+
+## 6. Scope constraints and excluded material
+
+| Material | Rule |
+|---|---|
+| Old Python robustness JSONL | Appendix/diagnostic only; explicitly label Python Engine and 5 seeds. |
+| Old TON Python robustness JSONL | Historical config before `3a125f9`; do not merge with current TON run. |
+| Specialist/cold-start | Scripts exist; outcomes/models do not. Exclude. |
+| Mixture-DFL | Reduced-budget preliminary exploration. Exclude. |
+| F1–F5 scenario families | Use to assess transfer, not to claim a universal winner. F1 is the DFL transfer counterexample; F3 has a fixed, non-reactive schedule. |
+| Decision-time charging studies | Provenance incomplete and paper runs use `decision_time=none`; do not make an end-to-end latency claim. |
+
+## 7. Claim guardrails
+
+**Justified:**
+
+- “Online alert evidence substantially improved an otherwise comparable PS-aware scheduler in the smokescreen simulation.”
+- “At base, the online policy was close to an offline label-tuned static schedule.”
+- “After drift, online alert values improved transfer over the base-fixed schedule; a static schedule retuned with drift labels remained better.”
+- “The PS estimator had moderate rank fidelity and high deadline agreement against iFogSim on five seeds.”
+- “The method is an effective online heuristic under the stated simulation assumptions.”
+
+**Not justified:**
+
+- “optimal,” “near-optimal,” or a numerical optimality gap;
+- “quantum advantage,” or universal SA superiority over quantum-inspired methods;
+- “dataset-independent,” “cross-dataset proof,” or detector-quality-only validation;
+- “label-free” without the **runtime** qualifier;
+- “DFL generalises uniformly” or “DFL is best on every family”;
+- reactive-adversary conclusions from the fixed F3 schedule;
+- deployed edge real-time conclusions from desktop decision timings.
+
+## 8. Mandatory writing and reproducibility checks
+
+1. State simulation scope and calibration dependence in abstract and conclusion.
+2. Every table/figure caption must name simulator, seeds, mean/95% interval, lower-is-better, policy construction, and supplementary artifact path.
+3. Use paired intervals/tests for alert vs no-alert, alert vs fixed SA-TOCA under drift, and alert vs SA-TOCA at base.
+4. State that base SA-TOCA is offline tuned with labels and drift-retuned SA-TOCA uses future-condition labels unavailable online.
+5. Keep oracle rows diagnostic, never a feasible baseline.
+6. For DFL, archive raw epoch/value data, model weights, train/validation/test condition split, feature version, and exact training command in addition to evaluation JSONL.
+7. Archive raw JSONL, manifests, configs, dependency versions, iFogSim source/version, and batch scripts. Resolve the `.venv`/Numba mismatch: paper runs use the Python environment where Numba exists, not the current `.venv` without Numba.
+8. Do not call a bound fog-scope unless a fog-scope artifact succeeds.
+
+## 9. Recommended paper figures
+
+1. **System architecture (main, vector).** Traffic flows enter a flood/header prefilter; residual observations and 40-s alerts feed the value estimator; PS/QUBO construction and classical SA choose placement; edge/fog/cloud execute inference; observed alerts feed back. Visually distinguish estimated scheduler quantities from actual iFogSim outcomes and mark runtime labels unavailable.
+2. **Main comparison (main).** Forest/dot plot with 95% intervals for all seven x3 policies. Separate diagnostic oracle from feasible policies.
+3. **Alert-evidence ablation (main, most important).** Two paired-seed slope panels—base and drift—contrasting `ps-anneal` and `ps-anneal-alerts`; annotate 8.95 and 8.44 points plus 20/20 direction.
+4. **Drift transfer (main).** Condition-by-policy plot retaining PS alerts, base-fixed SA-TOCA, and drift-retuned SA-TOCA. It makes the honest adaptation claim immediately visible.
+5. **Estimator fidelity (main or appendix).** Compact metric figure/table for Spearman, MAE, signed error, deadline agreement, and broken-promise rate. No scatter plot unless raw task-pair data are archived.
+6. **Learning and transfer (main if full DFL archive is released).** A two-panel forest/paired-difference figure: x3 and drift show formula → two-stage learned → DFL, while a family panel contrasts DFL and two-stage learning on seen versus unseen F1/F3/F4. Its message is decision-quality gain and its transfer boundary, not a leaderboard sweep.
+7. **TON sensitivity (appendix; optional main).** Its own forest plot titled “alternative detector-and-traffic calibration”; do not put it on a direct numerical scale comparison with CICIoT.
+8. **Bounds (appendix table).** List scope and relaxation separately; bars would falsely imply comparability.
+
+Avoid quantum-marketing figures and unlabeled five-seed Python plots in the main paper. Do not show DFL solely on x3/drift: its transfer counterexample belongs in the same figure or adjacent result paragraph.
+
+## 10. Architecture figure specification
+
+Create a clean vector schematic in TikZ, SVG, or diagrams.net, not a decorative AI image:
+
+network flows → flood/header prefilter → residual tasks + alert window → value estimator → PS-aware QUBO builder → 50-ms classical simulated annealer → edge/fog/cloud placement → IDS completions and alerts → alert-window feedback.
+
+Include:
+
+- a dashed “no runtime ground-truth labels” boundary around the online loop;
+- “estimated completion/deadline” on the scheduling side and “actual simulated completion” on execution;
+- detector calibration/training as an offline dashed input, not runtime input;
+- labels: 32 gateways / 4 fog / 1 cloud and 100-ms epochs;
+- a key: alerts are delayed observations, not attack labels.
+
+Do not draw a quantum processor, a neural controller, or any link implying the annealer sees attack ground truth.
+
+## 11. Anchor references
+
+- CICIoT2023: Neto et al., *Sensors* (2023), DOI `10.3390/s23135941`.
+- iFogSim2: Mahmud et al., *Journal of Systems and Software* (2022), DOI `10.1016/j.jss.2021.111139`.
+- SA-TOCA: Sudyana et al., *IEEE Transactions on Services Computing* (2025), DOI `10.1109/TSC.2025.3563680`.
+- FOG-QIEA: Hammouda and Shalaby et al., *Scientific Reports* (2025), DOI `10.1038/s41598-025-33627-x`.
+- TON-IoT: Moustafa et al., *TON_IoT: The Internet of Things and Non-Internet of Things Datasets*, UNSW Canberra / IEEE Dataport. Cite the exact landing page; cite Kaggle only as a download mirror if that is how the file was acquired.
+
+These are anchors, not a complete related-work review.
+
+## 12. Artifact map
+
+| Purpose | Canonical local path |
+|---|---|
+| Main iFogSim 20-seed table | `artifacts/ifogsim-main-20/runs.jsonl` |
+| Main manifest | `artifacts/ifogsim-main-20/manifest.txt` |
+| Alert/no-alert ablation | `artifacts/ifogsim-alert-ablation-20/{base,drift}/runs.jsonl` |
+| Drift comparison | `artifacts/ifogsim-drift-20/runs.jsonl` |
+| Current TON iFogSim sensitivity | `artifacts/tonot-ifogsim-current-20/runs.jsonl` |
+| iFogSim PS fidelity | `artifacts/ps-fidelity-ifogsim/runs.jsonl` |
+| Bound output | `artifacts/bounds-smokescreen/ids-place-smokescreen-x3-seed-2.json` |
+| Drift scenario manifest and drift-retuned SA-TOCA | `artifacts/ifogsim-drift-20/manifest.txt`; `configs/sa-toca-x3-drift.json` (SHA-256 `fea6e74ab714767936519f6331efd1ac0fe9ec87ecef50b51ed2c0d47b4467f6`) |
+| TON current config and manifest | `configs/ids-place-smokescreen-tonot-x3.json`; `artifacts/tonot-ifogsim-current-20/manifest.txt` |
+| Alert/no-alert pairing | no-alert arm: `artifacts/ifogsim-alert-ablation-20/{base,drift}/runs.jsonl`; alert arm: the `ps-anneal-alerts` rows of `ifogsim-main-20` (base) and `ifogsim-drift-20` (drift), same seeds. The ablation directories have no manifest of their own. |
+| Python Engine robustness (appendix only) | `artifacts/robustness/runs.jsonl` (5 seeds, `2–6`) |
+| Figure generator | `scripts/make_paper_figures.py` → `docs/paper-figures/*.pdf, *.png` |
+| DFL Python seed-level runs | `artifacts/robustness/runs.jsonl`, `artifacts/families/runs.jsonl` |
+| DFL implementation/training | `src/fogids/dfl.py`, `scripts/train_dfl.py` |
+| DFL protocol and reported iFogSim tables | `docs/learned-values.md` |
+| DFL model/value archive | **Not found in this checkout:** expected default paths are `artifacts/models/` and `artifacts/value-data/` |
+| Scenario/fluid/PS implementation | `src/fogids/smokescreen.py`, `src/fogids/smokescreen_bound.py` |
+| iFogSim wrapper | `src/fogids/smokescreen_ifogsim.py` |
+| iFogSim runner | `scripts/smokescreen_ifogsim.py` |
+| PS-fidelity runner | `scripts/smokescreen_ps_fidelity.py` |
+| Bound runner | `scripts/run_smokescreen_bounds.py` |
+
+
+## 13. Open items and reviewer-risk register
+
+Open experimental items, in priority order (each one answers a likely reviewer objection):
+
+1. **QIEA budget control.** Run `fog-qiea` and `qiea-ps` with much larger per-epoch budgets (for example 0.5 s and 2 s, `decision_time = none`) on x3 to show whether the gap to `ps-anneal-alerts` is search quality or evaluation throughput. Until then, state the comparison as “equal wall-time budget”.
+2. **Decision time charged.** One 20-seed x3 run with `--decision-time measured` for `ps-anneal-alerts` and `sa-toca`, or an explicit limitation. Mean decision times exceed 50 ms and sometimes the epoch.
+3. **Detector-sensitivity test** (replaces the discarded “dataset-independent” claim): degrade the light/full FPR and recall of the CICIoT profile in steps and plot the objective of `ps-anneal-alerts`, `ps-anneal`, `sa-toca`.
+4. **Hardware timing** on an ARM single-board computer for one epoch's decision, or an explicit statement that timings come from a development machine (record CPU/OS in the manifest).
+5. **PS fidelity beyond five seeds**, with the paired-task scatter archived if the paper wants one.
+6. Archive in Git: all JSONL, manifests, configs, scripts and the Numba-enabled environment listing (section 8).
+
+Reviewer-risk register (current honest assessment):
+
+| Risk | Where it bites | Status / mitigation |
+|---|---|---|
+| Ties offline label-tuned SA-TOCA at its tuning point; trails drift-retuned SA-TOCA | Main claim | Framed as “close without labels at runtime”; drift row kept as honesty control |
+| Single scenario family, synthetic generator calibrated from datasets, simulation only | Generality | State scope in abstract and conclusion; TON is sensitivity, not replication |
+| QIEA comparison mixes algorithm and throughput | Optimizer claim | Section 13 open item 1; wording in 4A.4 |
+| Oracle and bounds are weak references | “How close to optimal” | No optimality claim; bounds reported as optimistic relaxations (5.6) |
+| PS fidelity moderate (ρ ≈ 0.64) | Method validity | Report with deadline agreement 0.93; present as heuristic |
+| Hyper-parameters (floor 3, slack 0.1, κ 2, 40 s) chosen on development runs | Overfitting | State the selection protocol and seeds in Method; report floor/horizon sensitivity if run |
+| Decision time not charged; no edge hardware | Deployment claim | Section 13 open items 2 and 4; limitation text |
+| Fixed-schedule evasive attacker only | Security claim | No reactive-adversary claim |
+| Few comparators (no bandit/RL/learning-based placement) | Baseline strength | Acknowledge; related work must discuss them |
+| Related work not yet written | Novelty framing | Needs a literature pass; only the anchor references of section 11 are verified |
+
+## 13A. Hand-drawn diagrams to prepare
+
+1. Architecture and feedback loop (specification in section 10).
+2. Topology: 32 gateways, 4 fog nodes, cloud, uplinks, resident models and MIPS.
+3. Smokescreen timeline: flood intervals above, low-rate attacks below, gateway CPU saturated during the flood.
+4. One 100-ms epoch: release, QUBO build, 50-ms annealing, repair, assignment, iFogSim execution, completions and alerts.
+5. Option space of one task (node, model, fraction, extraction site) with the DROP branch.
+6. iFogSim–Python closed loop (message sequence per epoch).
+7. Alert window: 40-s sliding window, `A`, `E`, `N`, `share_g`, floor, on an attacked and a clean gateway.
+
+## 13B. Generated figures (`docs/paper-figures/`, from `scripts/make_paper_figures.py`)
+
+| File | Content | Section |
+|---|---|---|
+| `fig2_main_x3` | Forest plot of seven policies, x3, 20 seeds | 5.2 |
+| `fig3_alert_ablation` | Paired seed slopes, no-alert vs alerts, base and drift | 5.1 |
+| `fig4_drift_transfer` | PS alerts vs base-tuned and drift-retuned SA-TOCA | 5.3 |
+| `fig5_ps_fidelity` | Five fidelity metrics, five seeds | 5.5 |
+| `fig6_ton_sensitivity` | TON forest plot on its own scale | 5.4 |
+| `fig7_missed_tradeoff` | Missed flood vs missed low-rate by policy | 5.2 |
+
+Captions must follow section 8, item 2.
+
+## 14. Minimal paper structure
+
+1. Introduction: congestion, IDS placement, unavailable runtime labels.
+2. Background/problem: choices, objective, topology, execution assumptions.
+3. Method: alert-value estimator and PS-aware QUBO/SA heuristic.
+4. Experimental protocol: calibration, iFogSim, seeds/statistics, comparators.
+5. Results: causal ablation, main comparison, drift transfer.
+6. Analysis: estimator fidelity, TON sensitivity, diagnostic bounds.
+7. Discussion/limitations: simulation/calibration dependence, estimator bias, no global optimum, static fixed-schedule adversary, and DFL's seen-versus-unseen transfer boundary.
+8. Reproducibility/data availability: artifacts, manifests, environment.
+
+## 15. How this file was verified (7 December 2026)
+
+- All 14 paths of the artifact map exist.
+- Section 5.1–5.4 recomputed from raw JSONL: means, 95 % t half-widths (t₁₉ = 2.093, t₄ = 2.776), missed-low-rate/flood, mean decision time, paired differences (0.0895 ± 0.0028, 20/20; 0.0844 ± 0.0026, 20/20; online − SA-TOCA +0.0040 ± 0.0021 with 3/20 wins; drift online − fixed SA-TOCA −0.0132 ± 0.0029; online − drift-retuned SA-TOCA +0.0106 ± 0.0025), seeds `2–6, 27–41`, 20 per policy.
+- Config SHA-256 of `ids-place-smokescreen-x3.json` equals the value in the main and drift manifests and in the bounds JSON.
+- Bounds JSON: gateway-scope fluid LP 0.04683 (3,645 s) and PS-window 0.00766 (3,550 s).
+- Appendix A means recomputed from `artifacts/robustness/runs.jsonl`.

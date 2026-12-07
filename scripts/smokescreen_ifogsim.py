@@ -88,12 +88,23 @@ def main():
     path = args.output / 'runs.jsonl'
     done = set()
     if args.resume and path.exists():
-        for line in path.read_text(encoding='utf-8').splitlines():
+        # A machine crash can interrupt the final append half-way through one JSONL
+        # row.  Keep every valid completed row, discard only malformed fragments,
+        # and make the resumed artifact valid JSONL again before appending.
+        valid_lines = []
+        for line in path.read_text(encoding='utf-8', errors='replace').splitlines():
             try:
                 r = json.loads(line)
             except json.JSONDecodeError:
                 continue
+            valid_lines.append(json.dumps(r))
             done.add((r.get('variant', 'base'), r.get('decision_time', 'none'), r['seed'], r['policy']))
+        original = path.read_text(encoding='utf-8', errors='replace').splitlines()
+        if len(valid_lines) != len(original):
+            temporary = path.with_suffix('.resume.tmp')
+            temporary.write_text(''.join(line + '\n' for line in valid_lines), encoding='utf-8')
+            temporary.replace(path)
+            print(f'Removed {len(original) - len(valid_lines)} malformed interrupted JSONL row(s)', flush=True)
     jobs = [(str(args.config), args.variant, dt, seed, name)
             for dt in args.decision_time for seed in args.seeds for name in args.policies
             if (args.variant, str(dt), seed, name) not in done]
