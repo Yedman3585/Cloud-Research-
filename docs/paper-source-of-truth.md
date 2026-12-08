@@ -13,6 +13,15 @@ This file is the **single source of truth for the article**. Anything that reach
 - `scripts/make_paper_figures.py` recomputes Figures 2–7 from raw JSONL. The DFL and Appendix-A tables are separately recomputed from their named raw JSONL in the checks listed in section 15. A change in a raw artifact requires refreshing the corresponding result text and figures.
 - Last verification: 7 December 2026. The main, drift, alert-ablation, TON, DFL, family and Appendix-A tables were checked against their raw JSONL to printed precision; the configuration SHA-256 is `aded615c…` where applicable.
 
+## 0A. Pending author decisions (proposed, not applied)
+
+Found while reconciling the newly added artifacts (sections 5.9–5.10). Sections 1–3 and 7 are locked, so these are proposals only.
+
+1. **Add to section 7 “Not justified”:** “the online policy is close to or better than SA-TOCA *when decision latency is charged*” (charged results are in 5.10: the online policy trails SA-TOCA by 1.1–4.8 points at x3); “DFL or learned values beat simple tuned controls on unseen families” (5.9: a tuned false-alert weight wins F4, the online false-positive estimator wins F1).
+2. **Qualify the C3 sentence** “DFL improves on two-stage learning by 0.2–0.3 points”: give the paired intervals (x3 −0.18 ± 0.10, drift −0.32 ± 0.20 points; the x3 interval barely excludes zero) and the larger, more important comparison against the alert formula (x3 −0.87 ± 0.12, drift −2.85 ± 0.16 points, 20/20 seeds). Say that the formula and DFL arms of one table come from the same batch; the formula arm differs from the main table by about 0.1 point because annealing is wall-clock limited.
+3. **Decide how the online false-positive estimator (`ps-anneal-adaptive`) is treated.** It is the best feasible policy on F1 and beats the formula on F4 but loses 9.3 points on F3 (5.9). It is currently in no contribution. Either state it as a documented extension with these mixed results, or leave it out and say so.
+4. **Decide whether to run SA-TOCA in the families and under charged time.** Neither exists, so family results cannot be compared with the static baseline and the charged-time comparison uses SA-TOCA's uncharged figure (its decision time is about 0.1 ms).
+
 ## 1. Paper in one sentence
 
 IDS-PLACE is an online edge–fog–cloud scheduler for sampled IDS inference: it uses recent gateway-level alert evidence to value residual traffic and a processor-sharing (PS)-aware simulated annealer to place work, without runtime ground-truth labels or per-condition offline tuning.
@@ -274,7 +283,51 @@ Source: `artifacts/robustness/runs.jsonl`; `ps-anneal-alerts` built with floor 3
 | separation error 5 % | 0.497 ± 0.015 | 0.421 ± 0.016 | **0.350 ± 0.010** | 0.306 ± 0.009 |
 | large (8 × 16 gateways) | 0.378 ± 0.006 | 0.316 ± 0.005 | **0.260 ± 0.003** | 0.237 ± 0.003 |
 
-Notes: at x1 the “oracle” (0.106) is *worse* than alerts (0.087), confirming the oracle is a value-information reference scaled for the heavy regime, not an optimum. SA-TOCA rows of the older documents (x2 0.226/0.159, extraction 1 µs 0.243/0.140, and so on) have no raw artifact and are therefore **not** reproduced here; do not cite them.
+Notes: at x1 the “oracle” (0.106) is *worse* than alerts (0.087), confirming the oracle is a value-information reference scaled for the heavy regime, not an optimum. SA-TOCA rows for load x2 (0.226 tuned at x3, 0.159 retuned) and extraction 1 µs (0.243, 0.140) now have raw rows in `artifacts/baselines/runs.jsonl` (Python Engine, seeds 2–6); the head-to-head with paired differences is in `docs/literature.md` section 8.1. They have no iFogSim confirmation yet.
+
+### 5.9 Controls omitted from 5.7, and DFL against static schedules
+
+All rows below are iFogSim, decision time not charged, 20 seeds (`2–6, 27–41`), recomputed from `artifacts/learning-ifogsim/runs.jsonl` and `artifacts/families-ifogsim/runs.jsonl`. Learned/DFL arms are leave-one-out: trained without the evaluated condition or family. Conditions use feature set v1 (21 features, `dfl-without-*.json`, GBM `value-gbm-without-*.pkl`); families use v2 (30 features, `dfl2-without-*.json`). `ps-anneal-alerts@fa_weight=0.01` is the formula with the option-value false-alert weight raised from 1e-4 to 1e-2; `adaptive` is the formula with online false-positive estimation and change detection (`src/fogids/adaptive.py`).
+
+Paired differences against the plain formula (negative is better):
+
+| Arm | x3 | drift | F1 | F3 | F4 |
+|---|---:|---:|---:|---:|---:|
+| formula (objective, for scale) | 0.2539 | 0.3406 | 0.3556 | 0.3162 | 0.3862 |
+| oracle values | −0.0260 ± 0.0011 | −0.0502 ± 0.0014 | −0.1195 ± 0.0161 | −0.0564 ± 0.0024 | −0.0457 ± 0.0062 |
+| DFL (LOO) | −0.0087 ± 0.0012 | −0.0285 ± 0.0016 | −0.0101 ± 0.0103 | +0.0184 ± 0.0056 | +0.0021 ± 0.0066 |
+| two-stage learned (LOO) | −0.0069 ± 0.0011 | −0.0253 ± 0.0016 | −0.0685 ± 0.0130 | +0.0176 ± 0.0044 | +0.0002 ± 0.0071 |
+| formula, false-alert weight 0.01 | +0.0004 ± 0.0018 | −0.0156 ± 0.0020 | +0.0481 ± 0.0047 | +0.2146 ± 0.0044 | −0.0571 ± 0.0083 |
+| adaptive (online FPR) | — | — | −0.0761 ± 0.0125 | +0.0926 ± 0.0073 | −0.0256 ± 0.0046 |
+
+Reading: on x3 and drift DFL and learned values beat the formula on 20/20 seeds, and DFL beats two-stage learning by 0.18 ± 0.10 (x3) and 0.32 ± 0.20 (drift) points. On unseen families no learned arm is uniformly good: DFL is close to the formula on F1 and F4 and worse on F3; the simple controls win where the learned arms do not (adaptive on F1, the larger false-alert weight on F4, the plain formula on F3). Section 5.7's family table omits `adaptive` and the false-alert-weight control; any family table in the paper must include them, because they beat DFL on F1 (0.280 vs 0.346) and F4 (0.329 vs 0.388) and are within the raw JSONL a reviewer can open.
+
+Against the static baseline (SA-TOCA runs from `ifogsim-main-20` and `ifogsim-drift-20`, same seeds, different batch):
+
+| Comparison | Paired difference (objective points; negative favours DFL) |
+|---|---:|
+| DFL − SA-TOCA tuned at x3, base x3 | −0.55 ± 0.22 |
+| DFL − SA-TOCA tuned at x3, drift | −4.07 ± 0.30 |
+| DFL − SA-TOCA retuned with drift labels, drift | −1.70 ± 0.21 |
+
+These are uncharged-time numbers. DFL's offline training uses ground-truth-labelled simulation epochs from other conditions of the same generator (the leave-one-out models for x3 are trained on load-x1, load-x5, separation-5 and drift; for drift on base and the load/separation variants), so “unseen condition” here means a neighbouring variant, not a new scenario type. Training uses the first six seeds of each condition; the value cache is not tracked (section 16).
+
+### 5.10 Decision time charged to the simulated clock
+
+Raw: `artifacts/decision-time/runs.jsonl` (65 rows, x3, five seeds `2–6`, `ps-anneal-alerts` family) and the measured-time rows of `artifacts/learning-ifogsim/runs.jsonl` (ten seeds `2–6, 27–31`, 10-ms annealing budget). “measured” charges each epoch's wall-clock decision time to the iFogSim clock; 0.016 and 0.05 charge a fixed 16 ms or 50 ms. No manifest records the hardware.
+
+| Policy (x3, seeds 2–6) | uncharged | charged: measured | 16 ms | 50 ms |
+|---|---:|---:|---:|---:|
+| `ps-anneal-alerts` (50-ms budget, mean decision 58 ms) | 0.2564 | 0.3002 ± 0.0059 | 0.2671 ± 0.0078 | 0.2916 ± 0.0080 |
+| `ps-anneal-alerts` with 10-ms budget (16 ms) | — | 0.2696 ± 0.0074 | — | — |
+| `ps-anneal` (no alerts) | — | 0.3926 ± 0.0111 | 0.3525 ± 0.0105 | 0.3749 ± 0.0094 |
+| `value-greedy-alerts` | 0.3301 | 0.4109 ± 0.0121 | 0.3359 ± 0.0042 | 0.3580 ± 0.0175 |
+| `greedy-v2` | 0.3926 | 0.4131 ± 0.0069 | 0.3832 ± 0.0104 | 0.3911 ± 0.0097 |
+| SA-TOCA (uncharged; its decision time is about 0.1 ms) | 0.2518 | not run | not run | not run |
+
+Ten seeds, measured time, 10-ms budget: `ps-anneal-alerts` 0.2690 ± 0.0028, learned 0.2647 ± 0.0044, DFL 0.2623 ± 0.0042; SA-TOCA on the same seeds 0.2511. Paired differences to SA-TOCA: formula +1.80 ± 0.41, learned +1.36 ± 0.42, DFL +1.12 ± 0.39 points. With the 50-ms budget on seeds 2–6 the formula trails SA-TOCA by +4.84 ± 0.43 points.
+
+Consequences: (i) the advantage over greedy, value-greedy and the no-alert annealer survives charging, by at least 6.6 points at the same charge; (ii) the “close to SA-TOCA at x3” statement holds only for uncharged decisions. When latency is charged, a static schedule that decides in 0.1 ms wins at x3 by 1.1–4.8 points depending on the annealing budget; (iii) a shorter annealing budget is better when time is charged, which supports a budget-aware framing and the 10-ms variants; (iv) SA-TOCA was never run with charging, which is fine for a 0.1-ms policy but should be stated.
 
 ## 6. Scope constraints and excluded material
 
@@ -285,7 +338,7 @@ Notes: at x1 the “oracle” (0.106) is *worse* than alerts (0.087), confirming
 | Specialist/cold-start | Raw runs now exist: `artifacts/specialist-eval/runs.jsonl` (114 rows) and `artifacts/coldstart/runs.jsonl` (30 rows), both on five seeds. Treat them as supplementary/diagnostic only: coverage is partial and they do not alter the main C1–C3 story. |
 | Mixture-DFL | Reduced-budget preliminary exploration. Exclude. |
 | F1–F5 scenario families | Use to assess transfer, not to claim a universal winner. F1 is the DFL transfer counterexample; F3 has a fixed, non-reactive schedule. |
-| Decision-time charging studies | `artifacts/decision-time/runs.jsonl` now preserves a legacy five-seed, 65-row base study. Main paper runs still use `decision_time=none`; keep the legacy study supplementary and do not make an end-to-end deployment-latency claim. |
+| Decision-time charging studies | `artifacts/decision-time/runs.jsonl` now preserves a legacy five-seed, 65-row base study. Main paper runs still use `decision_time=none`; keep the legacy study supplementary and do not make an end-to-end deployment-latency claim. Its results change the SA-TOCA comparison and must be reported (section 5.10). |
 
 ## 7. Claim guardrails
 
@@ -351,8 +404,8 @@ Do not draw a quantum processor, a neural controller, or any link implying the a
 
 - CICIoT2023: Neto et al., *Sensors* (2023), DOI `10.3390/s23135941`.
 - iFogSim2: Mahmud et al., *Journal of Systems and Software* (2022), DOI `10.1016/j.jss.2021.111139`.
-- SA-TOCA: Sudyana et al., *IEEE Transactions on Services Computing* (2025), DOI `10.1109/TSC.2025.3563680`.
-- FOG-QIEA: Hammouda and Shalaby et al., *Scientific Reports* (2025), DOI `10.1038/s41598-025-33627-x`.
+- SA-TOCA: Sudyana, Lai, Lin and Chołda, *IEEE Transactions on Services Computing* 18(3), 2025, pp. 1557–, DOI `10.1109/TSC.2025.3563680`.
+- FOG-QIEA: Hammouda, Shalaby, Alfilh and Sawaran Singh, *Scientific Reports* 16, 6874 (2026), DOI `10.1038/s41598-025-33627-x` (the DOI carries 2025; cite 2026 and the article number). Baselines, background works and positioning are detailed in `docs/literature.md`.
 - TON-IoT: Moustafa et al., *TON_IoT: The Internet of Things and Non-Internet of Things Datasets*, UNSW Canberra / IEEE Dataport. Cite the exact landing page; cite Kaggle only as a download mirror if that is how the file was acquired.
 
 These are anchors, not a complete related-work review.
@@ -394,7 +447,7 @@ These are anchors, not a complete related-work review.
 Open experimental items, in priority order (each one answers a likely reviewer objection):
 
 1. **QIEA budget control.** Run `fog-qiea` and `qiea-ps` with much larger per-epoch budgets (for example 0.5 s and 2 s, `decision_time = none`) on x3 to show whether the gap to `ps-anneal-alerts` is search quality or evaluation throughput. Until then, state the comparison as “equal wall-time budget”.
-2. **Decision time charged.** One 20-seed x3 run with `--decision-time measured` for `ps-anneal-alerts` and `sa-toca`, or an explicit limitation. Mean decision times exceed 50 ms and sometimes the epoch.
+2. **Decision time charged.** A five-seed study and a ten-seed 10-ms study exist (section 5.10) and show the online policy trailing SA-TOCA at x3 by 1.1–4.8 points. Still open: a 20-seed charged run of `ps-anneal-alerts`, its 10-ms variant, DFL and `sa-toca` on one machine with the CPU/OS recorded, and a decision on how the paper frames the result (budget-aware online scheduling versus a static schedule).
 3. **Detector-sensitivity test** (replaces the discarded “dataset-independent” claim): degrade the light/full FPR and recall of the CICIoT profile in steps and plot the objective of `ps-anneal-alerts`, `ps-anneal`, `sa-toca`.
 4. **Hardware timing** on an ARM single-board computer for one epoch's decision, or an explicit statement that timings come from a development machine (record CPU/OS in the manifest).
 5. **PS fidelity beyond five seeds**, with the paired-task scatter archived if the paper wants one.
@@ -410,7 +463,8 @@ Reviewer-risk register (current honest assessment):
 | Oracle and bounds are weak references | “How close to optimal” | No optimality claim; bounds reported as optimistic relaxations (5.6) |
 | PS fidelity moderate (ρ ≈ 0.64) | Method validity | Report with deadline agreement 0.93; present as heuristic |
 | Hyper-parameters (floor 3, slack 0.1, κ 2, 40 s) chosen on development runs | Overfitting | State the selection protocol and seeds in Method; report floor/horizon sensitivity if run |
-| Decision time not charged; no edge hardware | Deployment claim | Section 13 open items 2 and 4; limitation text |
+| Decision time not charged in headline tables; charging reverses the x3 tie with SA-TOCA; no edge hardware | Deployment claim and main claim | Section 5.10; section 13 open items 2 and 4; proposal 1 in section 0A |
+| Learned/DFL arms omit tuned controls on unseen families; “unseen” conditions are neighbouring variants; value cache not tracked; formula arm differs from the main table by about 0.1 point between batches | DFL claim | Section 5.9; proposals 2–3 in section 0A; state training seeds and feature sets in captions |
 | Fixed-schedule evasive attacker only | Security claim | No reactive-adversary claim |
 | Few comparators (no bandit/RL/learning-based placement) | Baseline strength | Acknowledge; related work must discuss them |
 | Related work not yet written | Novelty framing | Needs a literature pass; only the anchor references of section 11 are verified |
@@ -435,6 +489,10 @@ Reviewer-risk register (current honest assessment):
 | `fig5_ps_fidelity` | Five fidelity metrics, five seeds | 5.5 |
 | `fig6_ton_sensitivity` | TON forest plot on its own scale | 5.4 |
 | `fig7_missed_tradeoff` | Missed flood vs missed low-rate by policy | 5.2 |
+| `fig8_dfl_x3_drift` | Alert formula, two-stage learned, DFL (leave-one-out, feature set v1), SA-TOCA tuned at x3 and retuned, oracle; x3 and drift, 20 seeds, decision time not charged. Formula/learned/DFL/oracle arms come from `learning-ifogsim`, SA-TOCA arms from `ifogsim-main-20` and `ifogsim-drift-20` | 5.7, 5.9 |
+| `fig9_families` | F1, F3, F4 forest plots with the tuned controls (false-alert weight 0.01, adaptive), learned and DFL (leave-one-out, feature set v2), oracle; 20 seeds, decision time not charged; F3 is a fixed schedule | 5.7, 5.9 |
+
+Not yet generated: a charged-time figure for section 5.10, to be built after `sa-toca` is run with decision time charged.
 
 Captions must follow section 8, item 2.
 
@@ -456,6 +514,7 @@ Captions must follow section 8, item 2.
 - Config SHA-256 of `ids-place-smokescreen-x3.json` equals the value in the main and drift manifests and in the bounds JSON.
 - Bounds JSON: gateway-scope fluid LP 0.04683 (3,645 s) and PS-window 0.00766 (3,550 s).
 - Appendix A means recomputed from `artifacts/robustness/runs.jsonl`.
+- Reconciliation of 5.7–5.10: the table of section 5.7 matches the raw JSONL; the omitted controls, paired differences, DFL-versus-SA-TOCA comparison and the charged-time table were recomputed from `learning-ifogsim`, `families-ifogsim`, `decision-time`, `ifogsim-main-20`, `ifogsim-drift-20`. The new artifacts have no manifests; their config hashes are not recorded in the rows.
 - DFL x3/drift means and 95 % intervals recomputed from `artifacts/learning-ifogsim/runs.jsonl` (230 rows, 20 seeds); F1/F3/F4 transfer means and intervals recomputed from `artifacts/families-ifogsim/runs.jsonl` (360 rows, 20 seeds). The values match section 5.7 at printed precision.
 
 ## 16. Additional artifacts added to the repository (7 December 2026)
@@ -478,6 +537,14 @@ Seed counts by evidence source (do not mix in the paper):
 - iFogSim main, drift, alert ablation, TON current, `learning-ifogsim`, `families-ifogsim`, `robustness-ifogsim`: 20 seeds.
 - Python-engine `artifacts/robustness`, `robustness-tonot`, `baselines`, `families`: 5 seeds (`2–6`).
 - CICIoT external baselines in `artifacts/baselines`: `fog-qiea` and `qiea-ps` on base only; `sa-toca` on base, load-x2, extract-1us, drift.
+
+### Known inconsistencies to resolve
+
+- The models row above says “train seeds 7–16”, while the data-availability paragraph says value-data seeds 7–26 with 7–16 per family, and `scripts/train_dfl.py` keeps `--seeds-per-condition 6` (the first six per condition). State once, in the Method, which seeds trained which model.
+- `artifacts/hand-tuning/summary.md` is an empty template (every cell “—”); the 400 rows of `runs.jsonl` are valid. Regenerate or delete the summary.
+- `artifacts/coldstart/runs.jsonl` rows contain only the `mid` and `late` phases (no early phase), although the script describes three phases; treat as incomplete.
+- No manifest accompanies `learning-ifogsim`, `families-ifogsim`, `decision-time`, `specialist-eval`, `coldstart`, `hand-tuning` or `oracle-20`: record config SHA-256, git revision, CPU/OS and Python/Numba versions for them.
+- The Python (`artifacts/families`) and iFogSim (`families-ifogsim`) family tables use different seed counts (5 versus 20) and cover different families (F1–F5 versus F1, F3, F4); F2 and F5 have no iFogSim run.
 
 ### Data availability
 

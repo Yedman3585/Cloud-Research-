@@ -132,6 +132,35 @@ pip install -e '.[calibration]'
 python scripts/calibrate.py all --profile mac
 ```
 
+## Overnight runs: decision time charged (20 seeds)
+
+Purpose: the headline tables use `decision_time=none`. These runs charge the policy's decision time to the simulated clock and answer whether the ordering against SA-TOCA changes (paper-source-of-truth.md section 5.10). The earlier run in `artifacts/charged-time-20/` was made on a machine with many other processes running; its decision times are inflated (mean 85-92 ms instead of about 58 ms) and it must **not** be used in the paper tables.
+
+**Before starting:** close everything else (browsers, IDEs, notebooks). The `measured` steps use one worker on purpose; any parallel load changes the result.
+
+**macOS (the quiet machine used for the earlier runs):**
+
+```bash
+caffeinate -i sh scripts/night_runs9_charged.sh > artifacts/night-runs9.log 2>&1 &
+```
+
+Writes `artifacts/charged-time-mac/` (measured decision time: x3 with 20 seeds; load-x2, extract-1us, drift with 5 seeds) and `artifacts/breakeven-latency/` (fixed delays 2-50 ms). The manifest records the commit, config hashes, CPU and macOS version. About 4-5 hours; every step resumes.
+
+**Windows (second machine):** first rename the polluted run so `--resume` does not reuse it:
+
+```
+ren artifacts\charged-time-20 charged-time-20-loaded
+scripts\run_charged_time_20.cmd
+scripts\run_breakeven_latency.cmd
+```
+
+Writes `artifacts\charged-time-20\` and `artifacts\breakeven-latency\`. Rename the output folders of the two machines before copying them together (for example `breakeven-latency-asus`), so the files do not overwrite each other.
+
+**Rules for the results:**
+- The fixed-delay runs (`breakeven-latency`) do not depend on machine load. The `measured` runs do: report the CPU and OS from the manifest next to every table.
+- Do not merge rows from different machines into one table.
+- After the runs, send the `runs.jsonl` files back so that section 5.10 and the charged-time figure can be rebuilt.
+
 ## Key Files
 
 ```
@@ -164,3 +193,4 @@ configs/                   Scenario configurations
 tests/                     Unit and integration tests
 docs/                      Documentation
 ```
+cd
